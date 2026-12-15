@@ -2562,7 +2562,7 @@
         var meta = dateBadgeHtml(v, false) + badgeFor(v, false) + (extraMetaHtml || "");
         li.innerHTML =
           '<a class="v-thumb" href="' + v.url + '" target="_blank" rel="noopener" aria-label="' + esc(titleOf(v)) + L("watchOnYt") + '">' +
-          '<img src="assets/thumbs/' + v.id + '.jpg" alt="' + esc(titleOf(v)) + L("thumbAlt") + '" loading="lazy" />' +
+          '<img src="https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg" alt="' + esc(titleOf(v)) + L("thumbAlt") + '" loading="lazy" />' +
           '<span class="play-mark" aria-hidden="true"><span class="play-circle"></span></span></a>' +
           '<div class="v-main"><div class="v-meta">' + meta + "</div>" +
           '<div class="v-title"><a href="' + v.url + '" target="_blank" rel="noopener" aria-label="' + esc(titleOf(v)) + '">' + esc(displayTitle(v)) + "</a></div></div>";
@@ -2599,7 +2599,7 @@
         var meta = dateBadgeHtml(v, false) + badgeFor(v, false) + "<span>" + esc(openedLabel(ts)) + "</span>";
         box.innerHTML =
           '<a class="rt-thumb" href="' + v.url + '" target="_blank" rel="noopener" aria-label="' + esc(titleOf(v)) + L("watchOnYt") + '">' +
-          '<img src="assets/thumbs/' + v.id + '.jpg" alt="' + esc(titleOf(v)) + L("thumbAlt") + '" loading="lazy" />' +
+          '<img src="https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg" alt="' + esc(titleOf(v)) + L("thumbAlt") + '" loading="lazy" />' +
           '<span class="play-mark" aria-hidden="true"><span class="play-circle"></span></span></a>' +
           '<div class="rt-meta">' + meta + "</div>" +
           '<div class="rt-title"><a href="' + v.url + '" target="_blank" rel="noopener" aria-label="' + esc(titleOf(v)) + '">' + esc(displayTitle(v)) + "</a></div>";
@@ -2649,7 +2649,7 @@
         var first = state.recent && state.recent[0];
         var v = first ? videoById(first.id) : null;
         if (v) {
-          btn.innerHTML = '<img src="assets/thumbs/' + v.id + '.jpg" alt="" loading="lazy" /><span><span class="rb-label">' +
+          btn.innerHTML = '<img src="https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg" alt="" loading="lazy" /><span><span class="rb-label">' +
             (state.lang === "en" ? "The video you were just watching" : "さっき見ていた動画") +
             '</span><span class="rb-title">' + esc(displayTitle(v)) + '</span><span class="rb-when">' +
             esc(openedLabel(first.t)) + (state.lang === "en" ? " · Tap to see the videos you opened" : " ・ 押すと、開いた動画の一覧が見られます") + "</span></span>";
@@ -2758,7 +2758,7 @@
           var meta = dateBadgeHtml(v, true) + badgeFor(v, true);
           card.innerHTML =
             '<a class="thumb-link" href="' + v.url + '" target="_blank" rel="noopener" aria-label="' + esc(titleOf(v)) + L("watchOnYt") + '">' +
-            '<img src="assets/thumbs/' + v.id + '.jpg" alt="' + esc(titleOf(v)) + L("thumbAlt") + '" loading="lazy" />' +
+            '<img src="https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg" alt="' + esc(titleOf(v)) + L("thumbAlt") + '" loading="lazy" />' +
             '<span class="play-mark" aria-hidden="true"><span class="play-circle"></span></span></a>' +
             '<div class="s-body"><div class="s-meta">' + meta + "</div>" +
             '<div class="s-title"><a href="' + v.url + '" target="_blank" rel="noopener" aria-label="' + esc(titleOf(v)) + '">' + esc(displayTitle(v)) + "</a></div></div>";
@@ -2936,7 +2936,7 @@
           var meta = dateBadgeHtml(v, false) + badgeFor(v, false);
           li.innerHTML =
             '<a class="v-thumb" href="' + v.url + '" target="_blank" rel="noopener" aria-label="' + esc(titleOf(v)) + L("watchOnYt") + '">' +
-            '<img src="assets/thumbs/' + v.id + '.jpg" alt="' + esc(titleOf(v)) + L("thumbAlt") + '" loading="lazy" />' +
+            '<img src="https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg" alt="' + esc(titleOf(v)) + L("thumbAlt") + '" loading="lazy" />' +
             '<span class="play-mark" aria-hidden="true"><span class="play-circle"></span></span></a>' +
             '<div class="v-main"><div class="v-meta">' + meta + "</div>" +
             '<div class="v-title"><a href="' + v.url + '" target="_blank" rel="noopener" aria-label="' + esc(titleOf(v)) + '">' + esc(displayTitle(v)) + "</a></div>" +
