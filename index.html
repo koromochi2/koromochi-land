@@ -112,11 +112,24 @@
         --anim-pill: #9775fa;
         --anim-pill-soft: #f1eaff;
         --anim-pill-ink: #6d45d6;
+        /* 朝の動画＝明るい青。枠も文字もこの色でそろえる。
+           地（--sky-soft）の上で読める濃さまで落とした明るい青 */
+        --asa-ink: #0a7ab5;
+        /* まとめは単品と色＋輝きで分ける（2026-12-17 本人指摘）。
+           朝まとめ＝朝の青より緑寄りの青緑、夜まとめ＝青紫、
+           1週間まとめ＝ローズ。枠はストアの金枠と同じ考え方の
+           金属光沢（濃い色→明るい色→白のハイライト→明るい色→濃い色） */
+        --matome-asa: #0b7d8f;
+        --matome-asa-ink: #065f73;
+        --matome-asa-frame: linear-gradient(155deg, #0b7d8f 0%, #6fe3d4 30%, #ffffff 48%, #6fe3d4 66%, #0b7d8f 100%);
         /* 夜まとめ＝青紫（ロイヤルブルー系）。夜の動画の群青とは
-           紫寄りで分け、朝まとめ＝水色、1週間まとめ＝ローズと色分けする */
+           紫寄りで分ける */
         --matome-yoru: #4f46e5;
         --matome-yoru-soft: #e7e7fc;
         --matome-yoru-ink: #3730a3;
+        --matome-yoru-frame: linear-gradient(155deg, #4f46e5 0%, #a5b4fc 30%, #ffffff 48%, #a5b4fc 66%, #4f46e5 100%);
+        --matome-week-ink: #a82e4e;
+        --matome-week-frame: linear-gradient(155deg, #bf3b5d 0%, #f9a8c0 30%, #ffffff 48%, #f9a8c0 66%, #bf3b5d 100%);
         --anim: #c25384;
         --anim-soft: #ffe4f1;
         /* 枠の線を減らす分（メモ87）、面と地の境目は影で示す。
@@ -206,9 +219,16 @@
           --anim-pill: #9775fa;
           --anim-pill-soft: #322257;
           --anim-pill-ink: #d3beff;
+          --asa-ink: #7cc7ff;
+          --matome-asa: #2dd4bf;
+          --matome-asa-ink: #99f6e4;
+          --matome-asa-frame: linear-gradient(155deg, #14b8a6 0%, #99f6e4 30%, #ffffff 48%, #99f6e4 66%, #14b8a6 100%);
           --matome-yoru: #8b8bf5;
           --matome-yoru-soft: #2b2b63;
           --matome-yoru-ink: #c6c6ff;
+          --matome-yoru-frame: linear-gradient(155deg, #7c7cf0 0%, #c6c6ff 30%, #ffffff 48%, #c6c6ff 66%, #7c7cf0 100%);
+          --matome-week-ink: #ffc2d4;
+          --matome-week-frame: linear-gradient(155deg, #e56b8c 0%, #ffc2d4 30%, #ffffff 48%, #ffc2d4 66%, #e56b8c 100%);
           --anim: #f9b8d9;
           --anim-soft: #523145;
           --shadow: 0 2px 10px rgba(0,0,0,.35);
@@ -357,7 +377,7 @@
         .b-en { background: #1e4023; color: #c9f5c9; }
         .b-mom { background: #17384f; color: #bfe6ff; }
         .b-garden { background: #1e3d26; color: #bdf0c6; }
-        .b-asa, .b-matome-asa { color: #7cc7ff; }
+        .b-asa { color: #7cc7ff; }
         .b-yoru { color: #93b4ff; }
         .mother-lead { background: rgba(84, 181, 242, .15); }
       }
@@ -514,6 +534,16 @@
         background: var(--surface); color: var(--ink-soft);
         border: none; border-radius: 999px;
         padding: 6px 14px; min-height: 38px; box-shadow: var(--shadow);
+      }
+      /* 「いっぱい見たい」チップには、かんたんモードのボタンと同じ
+         背景色付きの絵マークのタイル（🔁＋ティールの地）を付ける
+         （2026-12-17 本人指摘）。チップに収まる小さなタイルで、
+         大きさは文字サイズに比例する em 指定にする：文字を大きく
+         するとタイルも一緒に大きくなる */
+      .chip-mark {
+        flex: none; display: inline-flex; align-items: center; justify-content: center;
+        width: 2em; height: 1.6em; border-radius: .5em;
+        font-size: 1em; line-height: 1; vertical-align: middle; margin-right: .4em;
       }
       .d-menu-btn:hover { background: var(--rose-soft); }
       .d-menu-btn[aria-pressed="true"] { background: var(--rose); color: #fff; }
@@ -872,28 +902,52 @@
         font-size: .76rem; font-weight: 700; margin: 0 4px 4px 0; white-space: nowrap;
       }
       .badge.sm { font-size: .7rem; padding: 0 8px; margin: 0; }
-      .b-asa { background: var(--sky-soft); color: var(--sky); }
+      /* 朝の動画＝明るい青、夜の動画＝ロイヤルブルー。単品は平坦な
+         薄い地＋文字と同じ色の枠にする */
+      .b-asa { background: var(--sky-soft); color: var(--asa-ink); }
       .b-yoru { background: var(--night-soft); color: var(--night); }
-      /* まとめ＝ピンク系。おはようまとめ・おやすみまとめ・
-         1週間まとめとも濃淡で分けず、全部この標準ローズに統一する
-         （区別は文字で足りる）。ストア＝金。一番人気の稼ぎ頭なので、
-         金はストアに使う */
-      /* まとめは種類ごとに色分けする（2026-12-15決定。全部ピンクはやめる）：
-         朝まとめ＝朝の水色、夜まとめ＝青紫、1週間まとめ＝ローズ。
-         形は全部「丸い枠＋薄い背景＋文字」でそろえる */
-      .b-matome { background: var(--rose-soft); color: var(--rose-ink); }
-      .b-matome-asa { background: var(--sky-soft); color: var(--sky); }
-      .b-matome-yoru { background: var(--matome-yoru-soft); color: var(--matome-yoru-ink); }
-      .b-matome-week { background: var(--rose-soft); color: var(--rose-ink); }
-      /* 朝・夜とまとめ・お庭のバッジは、ストアの金枠のように背景より
-         はっきり見分けられる枠を付ける（2026-12-17 本人指摘）。
-         枠の色は文字と同じ色：朝＝明るい青、夜＝ロイヤルブルー、
-         1週間まとめ＝ピンク、朝まとめ・夜まとめも文字色に合わせ、
-         お庭＝緑。currentColor なので暗い画面でも文字と一緒に
-         明るくなる（お庭は暗い画面の明るい緑の文字色そのまま） */
+      /* まとめ（朝まとめ・夜まとめ・1週間まとめ）は、色分けに加えて
+         ストアの金バッジのように輝かせる（2026-12-17 本人指摘）：
+         金属光沢の枠＋光沢のある薄い地＋ほのかな発光で、単品の
+         平坦なバッジと一目で見分けられる形にする。
+         朝まとめ＝朝の明るい青とは違う青緑、夜まとめ＝青紫、
+         1週間まとめ（と種類なしのまとめ）＝ローズ */
+      .badge.b-matome-asa {
+        color: var(--matome-asa-ink);
+        border: 1.5px solid transparent;
+        background: linear-gradient(135deg, #e6fbf7, #c8f2ec 45%, #f2fffc 58%, #bdeee8) padding-box, var(--matome-asa-frame) border-box;
+        box-shadow: 0 0 8px rgba(20, 184, 196, .4);
+      }
+      .badge.b-matome-yoru {
+        color: var(--matome-yoru-ink);
+        border: 1.5px solid transparent;
+        background: linear-gradient(135deg, #eef0ff, #d5d5fa 45%, #ffffff 58%, #c9c9f7) padding-box, var(--matome-yoru-frame) border-box;
+        box-shadow: 0 0 8px rgba(99, 102, 241, .4);
+      }
+      .badge.b-matome, .badge.b-matome-week {
+        color: var(--matome-week-ink);
+        border: 1.5px solid transparent;
+        background: linear-gradient(135deg, #fff0f4, #fbdce6 45%, #fffafd 58%, #f8ccd9) padding-box, var(--matome-week-frame) border-box;
+        box-shadow: 0 0 8px rgba(232, 90, 130, .38);
+      }
+      @media (prefers-color-scheme: dark) {
+        .badge.b-matome-asa {
+          background: linear-gradient(135deg, #0f3d42, #155e63 45%, #1a6b6b 58%, #0d343a) padding-box, var(--matome-asa-frame) border-box;
+          box-shadow: 0 0 10px rgba(45, 212, 191, .5);
+        }
+        .badge.b-matome-yoru {
+          background: linear-gradient(135deg, #23235c, #35317e 45%, #453a8f 58%, #2b2b63) padding-box, var(--matome-yoru-frame) border-box;
+          box-shadow: 0 0 10px rgba(139, 139, 245, .55);
+        }
+        .badge.b-matome, .badge.b-matome-week {
+          background: linear-gradient(135deg, #4a2c38, #63384a 45%, #7a4258 58%, #50333f) padding-box, var(--matome-week-frame) border-box;
+          box-shadow: 0 0 10px rgba(239, 157, 180, .5);
+        }
+      }
+      /* 朝・夜・お庭の単品バッジは、背景よりはっきり見分けられる
+         枠を付ける。枠の色は文字と同じ色（currentColor）なので、
+         暗い画面でも文字と一緒に明るくなる */
       .badge.b-asa, .badge.b-yoru,
-      .badge.b-matome, .badge.b-matome-asa,
-      .badge.b-matome-yoru, .badge.b-matome-week,
       .badge.b-garden {
         border: 1.5px solid currentColor;
       }
@@ -1158,14 +1212,27 @@
         animation: celePop 2.8s ease forwards;
       }
       .greet-label.greet-yoru { border-color: var(--night); color: var(--night); }
-      /* 朝まとめ・夜まとめの返事も、まとめピルと同じ標準ローズに
-         統一する（濃淡では分けない）。毎日の朝（水色）・夜
-         （ロイヤルブルー）の返事とは色相で分かるようにするため、
-         空色・夜色は使わない */
-      .greet-label.greet-asaMatome { border-color: var(--sky); color: var(--sky); }
-      .greet-label.greet-yoruMatome { border-color: var(--matome-yoru); color: var(--matome-yoru-ink); }
-      /* 1週間まとめの感謝ラベルは、まとめピルと同じ標準のローズにする */
-      .greet-label.greet-thanks { border-color: var(--rose); color: var(--rose); }
+      /* まとめの返事も、まとめバッジと同じ色＋金属光沢の枠＋発光にする
+         （2026-12-17）：朝まとめ＝青緑（朝の明るい青とは分ける）、
+         夜まとめ＝青紫、1週間まとめの感謝＝ローズ */
+      .greet-label.greet-asaMatome {
+        color: var(--matome-asa-ink);
+        border: 3px solid transparent;
+        background: linear-gradient(var(--surface), var(--surface)) padding-box, var(--matome-asa-frame) border-box;
+        box-shadow: 0 0 14px rgba(20, 184, 196, .45), var(--shadow);
+      }
+      .greet-label.greet-yoruMatome {
+        color: var(--matome-yoru-ink);
+        border: 3px solid transparent;
+        background: linear-gradient(var(--surface), var(--surface)) padding-box, var(--matome-yoru-frame) border-box;
+        box-shadow: 0 0 14px rgba(99, 102, 241, .45), var(--shadow);
+      }
+      .greet-label.greet-thanks {
+        color: var(--matome-week-ink);
+        border: 3px solid transparent;
+        background: linear-gradient(var(--surface), var(--surface)) padding-box, var(--matome-week-frame) border-box;
+        box-shadow: 0 0 14px rgba(232, 90, 130, .42), var(--shadow);
+      }
       /* ストアの返事は、ストアピルと同じ金属光沢の金枠にする。
          明るい画面でも暗い画面と同じく、枠の外に柔らかい金の光を足す */
       .greet-label.greet-store {
@@ -1762,7 +1829,7 @@
           <button type="button" class="d-menu-btn" data-dpage="shelf" id="dMenuShelf" aria-pressed="false">新着</button>
           <button type="button" class="d-menu-btn" data-dpage="search" id="dMenuSearch" aria-pressed="true">探す</button>
           <button type="button" class="d-menu-btn" data-dpage="mood" id="dMenuMood" aria-pressed="false">気分で選ぶ</button>
-          <button type="button" class="d-menu-btn" data-open-view="playlists" id="dMenuPlaylists" aria-pressed="false">🔁 いっぱい見たい</button>
+          <button type="button" class="d-menu-btn" data-open-view="playlists" id="dMenuPlaylists" aria-pressed="false"><span class="chip-mark mk-teal" aria-hidden="true">🔁</span>いっぱい見たい</button>
         </div>
         <div class="d-menu-row">
           <span class="d-menu-group" id="dMenuGroupMine">自分のもの</span>
@@ -3774,7 +3841,7 @@
         { id: "schedNote", ja: "※ 上記の時間は目安です。都合により、投稿がずれたり、遅くなったりすることがあります。", en: "Note: The times above are a guide. Posts may shift or arrive later than planned." },
         { id: "filterFav", ja: "★ お気に入りを表示", en: "★ Show favorites" },
         { id: "scopeClearBtn", ja: "全部の動画を表示", en: "Show all videos" },
-        { id: "dMenuPlaylists", ja: "🔁 いっぱい見たい", en: "🔁 Watch a whole lot" },
+        { id: "dMenuPlaylists", html: true, ja: "<span class=\"chip-mark mk-teal\" aria-hidden=\"true\">🔁</span>いっぱい見たい", en: "<span class=\"chip-mark mk-teal\" aria-hidden=\"true\">🔁</span>Watch a whole lot" },
         { id: "dMenuSearch", ja: "探す", en: "Search" },
         { id: "dMenuMood", ja: "気分で選ぶ", en: "By mood" },
         { id: "dMenuShelf", ja: "新着", en: "New" },
