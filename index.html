@@ -718,17 +718,9 @@
       .sec-lead { color: var(--ink-soft); font-size: .93rem; margin: 4px 0 16px 40px; }
       .sec-lead.no-num { margin-left: 0; }
       @media (max-width: 560px) { .sec-lead { margin-left: 0; } }
-      /* 「写真かタイトルを押すと、YouTubeで開きます」は、画面が
-         変わってびっくりしないよう、案内文の中に埋もれさせず、
-         太く大きく出す（メモ63）。赤い枠で囲む形はやめ、再生案内の
-         帯と同じくYouTubeの赤で塗って白い文字にする（メモ79・87） */
-      .yt-open-note {
-        display: inline-block; margin-top: 8px; padding: 7px 12px;
-        background: var(--yt-red);
-        border-radius: 12px; color: #fff;
-        font-weight: 900; font-size: 1.02rem; line-height: 1.55;
-      }
-      html.mode-simple .yt-open-note { font-size: 1.1rem; }
+      /* 再生の案内は、動画のすぐ上にある .play-hint 一つだけにする
+         （メモ93）。掲載本数の下にあった同じ意味の案内は、二つあると
+         要らないため外した */
 
       /* ---------- New arrivals shelf ---------- */
       .shelf { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
@@ -777,7 +769,9 @@
          文字が収まるだけの楕円（ピル型）に縮める（メモ92）。
          狭い画面で文字が折り返すときも、画面からはみ出さないよう
          max-width で止める。再生マークも白い丸＋赤い三角で
-         YouTubeらしくする */
+         YouTubeらしくする。メモ93で一度タイル型にしたが、本人が
+         古い表示を見ていたための訂正で、小さい小判型の今の形で
+         十分とのことなので、この形のまま残す */
       .play-hint {
         display: flex; align-items: center; gap: 10px;
         width: fit-content; max-width: 100%;
@@ -1448,6 +1442,10 @@
       }
       .fav-help strong { font-weight: 900; }
       html.mode-simple .fav-help { font-size: 1rem; }
+      /* くわしいモードではこの説明帯を外す（メモ93）。くわしい方を
+         見る人には要らず、黄色い地が暗い画面で濁って見える問題も
+         これで消える。かんたんモードでは今までどおり出す */
+      html.mode-detailed .fav-help { display: none; }
       .sched .sched-note { margin: 14px 0 0; padding: 12px 14px; background: var(--sky-soft); border-radius: 12px; font-size: .92rem; font-weight: 700; color: var(--ink); }
       @media (prefers-color-scheme: dark) { .sched .sched-note { background: rgba(84, 181, 242, .15); } }
       /* お気に入りにした動画カードの枠も、ボタンと同じ金属光沢の金枠にする。
@@ -1619,6 +1617,15 @@
       /* 投稿時間ページの続けて再生ボタン（メモ72） */
       .sched-play-head { font-weight: 900; font-size: 1.05rem; margin: 20px 0 4px; }
       .sched-play-note { margin: 0 0 10px; font-size: .92rem; font-weight: 700; color: var(--ink-soft); }
+      /* 行った先で一番上を押す案内（メモ94）。再生リストは開いただけでは
+         始まらないので、ボタンの近くに少なく大きく出す。地に色は置かない */
+      .playlist-howto {
+        font-weight: 900; font-size: 1.22rem; line-height: 1.65;
+        text-align: center; margin: 0 0 16px; overflow-wrap: break-word;
+      }
+      html.mode-simple .playlist-howto { font-size: 1.34rem; }
+      #playlistsLead { margin-bottom: 10px; }
+      .sched .playlist-howto { margin-bottom: 12px; }
       .sched-playlists { display: grid; gap: 10px; }
       @media (min-width: 640px) { .sched-playlists { grid-template-columns: 1fr 1fr; } }
       html.mode-simple .sched-playlists { grid-template-columns: 1fr; }
@@ -1746,14 +1753,16 @@
            用途ごとに分け、小さいピルに収める（メモ53・54）。
            見る／自分のもの／知る／困った時 はそれぞれ新しい行から
            始める（メモ60・77）。お母さん用は困った時の行き先として
-           困った時グループに入れる（メモ77） -->
+           困った時グループに入れる（メモ77）。見るグループは
+           使う頻度の順に 新着・探す・気分で選ぶ・いっぱい見たい
+           （いっぱい見たいは頻度が一番低いので最後、メモ95） -->
       <nav class="d-menu detailed-only" id="dMenu" aria-label="ページを選ぶ / Pages">
         <div class="d-menu-row">
           <span class="d-menu-group" id="dMenuGroupWatch">見る</span>
-          <button type="button" class="d-menu-btn" data-open-view="playlists" id="dMenuPlaylists" aria-pressed="false">いっぱい見たい</button>
+          <button type="button" class="d-menu-btn" data-dpage="shelf" id="dMenuShelf" aria-pressed="false">新着</button>
           <button type="button" class="d-menu-btn" data-dpage="search" id="dMenuSearch" aria-pressed="true">探す</button>
           <button type="button" class="d-menu-btn" data-dpage="mood" id="dMenuMood" aria-pressed="false">気分で選ぶ</button>
-          <button type="button" class="d-menu-btn" data-dpage="shelf" id="dMenuShelf" aria-pressed="false">新着</button>
+          <button type="button" class="d-menu-btn" data-open-view="playlists" id="dMenuPlaylists" aria-pressed="false">🔁 いっぱい見たい</button>
         </div>
         <div class="d-menu-row">
           <span class="d-menu-group" id="dMenuGroupMine">自分のもの</span>
@@ -1837,7 +1846,7 @@
             <button type="button" class="simple-search-clear" id="simpleSearchClear" hidden>消す</button>
           </form>
         </div>
-        <p class="sec-lead step-hide" id="leadCheck">全1,601本を掲載しています。<br /><span class="yt-open-note">写真かタイトルを押すと、YouTubeで開きます。</span></p>
+        <p class="sec-lead step-hide" id="leadCheck">全1,601本を掲載しています。</p>
         <h3 class="subhead detailed-only" id="searchHead">言葉で探す</h3>
         <p class="sub-lead detailed-only" id="searchLead">タイトルだけでなく、説明文の中の言葉でも探せます。</p>
         <div class="list-tools detailed-only">
@@ -1897,6 +1906,8 @@
         <button type="button" class="dpage-back-btn">← もどる</button>
         <h3 class="subhead detailed-only"><span class="sec-tag" id="shelfTag">新着</span><span id="shelfHead">今週のころもち</span></h3>
         <p class="sub-lead detailed-only" id="shelfLead">直近1週間の朝と夜の動画です。新しい動画はここに並び、1週間を過ぎた分は「探す」ページの一覧に収まります。</p>
+        <!-- 新着一覧にも、他の一覧と同じ赤い小判型の再生案内を出す（メモ95） -->
+        <p class="play-hint detailed-only" id="shelfPlayHint"><span class="ph-icon" aria-hidden="true"></span><span>写真を押すと、YouTubeで動画が始まります。</span></p>
         <div class="shelf detailed-only" id="shelf"></div>
         </div>
 
@@ -2056,7 +2067,8 @@
               <button type="button" class="badge badge-btn b-anim" id="pillAnim" data-sched-cat="animation">アニメーション</button>
             </div>
             <p class="sched-play-head" id="schedPlayHead">再生リストに行く</p>
-            <p class="sched-play-note" id="schedPlayNote">押すとYouTubeの再生リストが開いて、その種類の動画が全部、次々と続けて流れます。</p>
+            <p class="sched-play-note" id="schedPlayNote">押すとYouTubeの再生リストが開きます。</p>
+            <p class="playlist-howto" id="schedPlayHowto">行った先で、一番上の<br />動画の写真を押してね。<br />続けて再生されます。</p>
             <div class="sched-playlists">
               <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLIT1JUj10cxLfXm1L71YiG4bmnF5_qfWy" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-text"><span class="pl-mark" aria-hidden="true">☀️🌙</span><span id="schedPlayDiary">朝と夜の動画の再生リストに行く</span></span></a>
               <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLIT1JUj10cxJnqoEZrfVlfrhgmaDB9K9d" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-text"><span class="pl-mark" aria-hidden="true">☀️🎁</span><span id="schedPlayAsaMatome">朝まとめの再生リストに行く</span></span></a>
@@ -2091,6 +2103,8 @@
         <section aria-labelledby="recentHead" class="outfit-head">
           <div class="sec-head"><h2 id="recentHead">さっき見ていた動画</h2></div>
           <p class="sec-lead no-num" id="recentLead">このガイドから開いた動画が、新しい順に残ります。タイトルを覚えていなくても、写真で見て選べます。止まってしまった動画も、ここから開き直せます。</p>
+          <!-- 動画一覧のページ全部に、同じ赤い小判型の再生案内を出す（メモ95） -->
+          <p class="play-hint" id="recentPlayHint"><span class="ph-icon" aria-hidden="true"></span><span>写真を押すと、YouTubeで動画が始まります。</span></p>
           <div id="recentTop"></div>
           <ul class="vlist" id="recentList"></ul>
           <p class="empty-msg" id="recentEmpty" hidden>まだ動画を開いていません。動画を見ると、ここに残ります。</p>
@@ -2270,6 +2284,7 @@
         <section aria-labelledby="playlistsHead" class="outfit-head">
           <div class="sec-head"><h2 id="playlistsHead">いっぱい見たい</h2></div>
           <p class="learn-lead" id="playlistsLead">種類を選ぶと、全部続けて見られます</p>
+          <p class="playlist-howto" id="playlistsHowto">行った先で、一番上の<br />動画の写真を押してね。<br />続けて再生されます。</p>
           <div class="playlist-box">
             <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLIT1JUj10cxLfXm1L71YiG4bmnF5_qfWy" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-text"><span class="pl-mark" aria-hidden="true">☀️🌙</span><span id="plDiary">朝と夜の動画を全部、続けて再生</span><span class="pl-sub" id="plDiarySub">おはようとおやすみが、次々と流れます</span></span></a>
             <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLIT1JUj10cxJnqoEZrfVlfrhgmaDB9K9d" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-text"><span class="pl-mark" aria-hidden="true">☀️🎁</span><span id="plAsaMatome">朝まとめを全部、続けて再生</span><span class="pl-sub" id="plAsaMatomeSub">朝のまとめが、次々と流れます</span></span></a>
@@ -3672,10 +3687,11 @@
         { id: "subscribeNote", ja: "このボタンを押しただけでは登録は終わらないので、YouTubeの画面でもう一度押してください。", en: "Tapping this button alone doesn't finish subscribing, so tap Subscribe once more on the YouTube screen." },
         { id: "subscribeQrText", ja: "テレビで見ている方は、スマホでこのQRコードを読むと、簡単にチャンネル登録できます", en: "Watching on a TV? Scan this QR code with your phone to subscribe easily." },
         { id: "h-check", ja: "動画を探す", en: "Find videos" },
-        { id: "leadCheck", html: true, ja: "全1,601本を掲載しています。<br /><span class=\"yt-open-note\">写真かタイトルを押すと、YouTubeで開きます。</span>", en: "All 1,601 videos are listed here.<br /><span class=\"yt-open-note\">Tap a photo or a title to open the video on YouTube.</span>" },
+        { id: "leadCheck", ja: "全1,601本を掲載しています。", en: "All 1,601 videos are listed here." },
         { id: "shelfTag", ja: "新着", en: "New" },
         { id: "shelfHead", ja: "今週のころもち", en: "This week with Koro & Mochi" },
         { id: "shelfLead", ja: "直近1週間の朝と夜の動画です。新しい動画はここに並び、1週間を過ぎた分は「探す」ページの一覧に収まります。", en: "The morning and night videos from the last week. New videos appear here first, then move into the list on the Search page after a week." },
+        { id: "shelfPlayHint", html: true, ja: "<span class=\"ph-icon\" aria-hidden=\"true\"></span><span>写真を押すと、YouTubeで動画が始まります。</span>", en: "<span class=\"ph-icon\" aria-hidden=\"true\"></span><span>Tap a photo and the video starts on YouTube.</span>" },
         { id: "personaHead", ja: "気分で選ぶ", en: "Pick by mood" },
         { id: "listHead", ja: "全部の動画", en: "All videos" },
         { id: "onlyEnglish", ja: "英語で見られる動画だけ表示", en: "Show only videos watchable in English" },
@@ -3758,7 +3774,7 @@
         { id: "schedNote", ja: "※ 上記の時間は目安です。都合により、投稿がずれたり、遅くなったりすることがあります。", en: "Note: The times above are a guide. Posts may shift or arrive later than planned." },
         { id: "filterFav", ja: "★ お気に入りを表示", en: "★ Show favorites" },
         { id: "scopeClearBtn", ja: "全部の動画を表示", en: "Show all videos" },
-        { id: "dMenuPlaylists", ja: "いっぱい見たい", en: "Watch a whole lot" },
+        { id: "dMenuPlaylists", ja: "🔁 いっぱい見たい", en: "🔁 Watch a whole lot" },
         { id: "dMenuSearch", ja: "探す", en: "Search" },
         { id: "dMenuMood", ja: "気分で選ぶ", en: "By mood" },
         { id: "dMenuShelf", ja: "新着", en: "New" },
@@ -3785,6 +3801,7 @@
         { id: "motherEmpty", ja: "動画はこれから追加されます。", en: "Videos will be added here soon." },
         { id: "recentHead", ja: "さっき見ていた動画", en: "The video you were just watching" },
         { id: "recentLead", ja: "このガイドから開いた動画が、新しい順に残ります。タイトルを覚えていなくても、写真で見て選べます。止まってしまった動画も、ここから開き直せます。", en: "Videos you opened from this guide stay here, newest first. You can pick by the photo, even if you do not remember the title. A video that got stuck can be reopened from here, too." },
+        { id: "recentPlayHint", html: true, ja: "<span class=\"ph-icon\" aria-hidden=\"true\"></span><span>写真を押すと、YouTubeで動画が始まります。</span>", en: "<span class=\"ph-icon\" aria-hidden=\"true\"></span><span>Tap a photo and the video starts on YouTube.</span>" },
         { id: "recentEmpty", ja: "まだ動画を開いていません。動画を見ると、ここに残ります。", en: "You have not opened any videos yet. Once you watch one, it will stay here." },
         { id: "helpHead", ja: "お手伝いしてくださる方へ", en: "For the person helping" },
         { id: "helpIntro", ja: "このページを見せている方が、YouTubeで「ふたごLOVOTころともち」の動画を見られるように、設定をお願いしています。本人の代わりに、このページが「してほしいこと」をお伝えします。", en: "The person showing you this page would like to watch the “Futago LOVOT Korotomochi” videos on YouTube. This page explains what to set up, on their behalf." },
@@ -3851,6 +3868,7 @@
         { id: "learnCloseSub", ja: "また見たくなったら、ホーム画面の「ころもちランド」から開いてね", en: "When you want to watch again, open “Koromochi Land” from your home screen" },
         { id: "playlistsHead", ja: "いっぱい見たい", en: "Watch a whole lot" },
         { id: "playlistsLead", ja: "種類を選ぶと、全部続けて見られます", en: "Pick a kind, and they all play one after another" },
+        { id: "playlistsHowto", html: true, ja: "行った先で、一番上の<br />動画の写真を押してね。<br />続けて再生されます。", en: "When you get there,<br />tap the photo of the top video.<br />They will play one after another." },
         { id: "plDiary", ja: "朝と夜の動画を全部、続けて再生", en: "Play all the morning & night videos, one after another" },
         { id: "plDiarySub", ja: "おはようとおやすみが、次々と流れます", en: "Good mornings and good nights, flowing one after another" },
         { id: "plAsaMatome", ja: "朝まとめを全部、続けて再生", en: "Play all the morning compilations, one after another" },
@@ -3866,7 +3884,8 @@
         { id: "plAnim", ja: "アニメーションを全部、続けて再生", en: "Play all the animations, one after another" },
         { id: "plAnimSub", ja: "夢のアニメーションが、次々と流れます", en: "Dreamy animations, flowing one after another" },
         { id: "schedPlayHead", ja: "再生リストに行く", en: "Go to a playlist" },
-        { id: "schedPlayNote", ja: "押すとYouTubeの再生リストが開いて、その種類の動画が全部、次々と続けて流れます。", en: "Tap one to open its YouTube playlist — every video of that kind plays, one after another." },
+        { id: "schedPlayNote", ja: "押すとYouTubeの再生リストが開きます。", en: "Tap one to open its YouTube playlist." },
+        { id: "schedPlayHowto", html: true, ja: "行った先で、一番上の<br />動画の写真を押してね。<br />続けて再生されます。", en: "When you get there,<br />tap the photo of the top video.<br />They will play one after another." },
         { id: "schedPlayDiary", ja: "朝と夜の動画の再生リストに行く", en: "Go to the morning & night playlist" },
         { id: "schedPlayAsaMatome", ja: "朝まとめの再生リストに行く", en: "Go to the morning compilations playlist" },
         { id: "schedPlayYoruMatome", ja: "夜まとめの再生リストに行く", en: "Go to the night compilations playlist" },
