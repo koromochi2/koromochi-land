@@ -493,7 +493,9 @@
       html.mode-simple .hero .sub, html.mode-simple .sec-lead, html.mode-simple .sub-lead { font-size: 1.02rem; }
       html.mode-simple .hero .sub { font-size: .96rem; }
       html.mode-simple h2 { font-size: 1.45rem; }
-      html.mode-simple .lang-btn, html.mode-simple .mode-btn, html.mode-simple .chip, html.mode-simple .watch-btn, html.mode-simple .fav-btn, html.mode-simple .more-btn, html.mode-simple .open-btn, html.mode-simple .back-btn { min-height: 56px; font-size: 1rem; padding-left: 20px; padding-right: 20px; }
+      /* .back-btn はここに入れない：他の「もどる」と同じ大きさのままにする
+         （2026-12-17 本人指摘。かんたんモードだけ小さくならないように） */
+      html.mode-simple .lang-btn, html.mode-simple .mode-btn, html.mode-simple .chip, html.mode-simple .watch-btn, html.mode-simple .fav-btn, html.mode-simple .more-btn, html.mode-simple .open-btn { min-height: 56px; font-size: 1rem; padding-left: 20px; padding-right: 20px; }
       html.mode-simple .vlist { gap: 16px; }
       html.mode-simple .vitem { padding: 14px; row-gap: 6px; }
       html.mode-simple .vitem .v-thumb { width: 148px; }
@@ -560,19 +562,34 @@
       .d-menu-btn[aria-pressed="true"] { background: var(--rose); color: #fff; }
       @media (prefers-color-scheme: dark) { .d-menu-btn[aria-pressed="true"] { color: #2a1d22; } }
       /* くわしいモードの各ページの「もどる」（メモ47）。
-         メニューが画面にくっつかなくなった分、ページの中にも戻り口を置く */
+         メニューが画面にくっつかなくなった分、ページの中にも戻り口を置く。
+         色・大きさは他の画面の「もどる」（.panel-back-btn / .step-back-btn /
+         .back-btn）と完全に同じにする（2026-12-17 本人指摘）。以前はこの
+         画面だけ薄いピンクで小さく、目立ち方が画面で違っていた */
       .dpage-back-btn {
-        font: inherit; font-weight: 900; font-size: .95rem; cursor: pointer;
-        background: var(--rose-soft); color: var(--rose-ink);
+        font: inherit; font-weight: 900; font-size: 1.05rem; cursor: pointer;
+        background: var(--surface); color: var(--ink);
         border: none; border-radius: 999px;
-        padding: 8px 22px; min-height: 46px; margin: 0 0 14px;
+        padding: 10px 24px; min-height: 56px; margin: 0 0 14px;
+        box-shadow: var(--shadow);
       }
+      .dpage-back-btn:hover { background: var(--rose-soft); }
       .dpage-back-btn.bottom { margin: 22px 0 0; }
       html.mode-simple .dpage-back-btn { display: none; }
       html.mode-detailed .dpage { display: none; }
       html.mode-detailed .dpage.on { display: block; }
       /* ページが分かれたので、「動画を探す」の大きな見出しはメニューと重ねて出さない */
       html.mode-detailed #secCheck > .sec-head { display: none; }
+      /* 「気分で選ぶ」から入った一覧はすっきりした画面にする
+         （2026-12-17 本人指摘）。消すのは上のメニュー（新着・探す・
+         気分で選ぶ・いっぱい見たい・知る・困った時などのチップ群）だけ。
+         絞り込みの行（見た・見てない両方／見た動画／見てない動画／
+         お気に入りを表示／後で見るを表示）は残す：お気に入りや
+         後で見るへ飛びたい人のため。メニューが無い分、「もどる」を
+         一覧の上下に出す（普段の探すページでは出さない） */
+      .mood-list-back { display: none; }
+      html.mode-detailed.mood-list-on #dMenu { display: none !important; }
+      html.mode-detailed.mood-list-on .mood-list-back { display: inline-block; }
 
       /* ---------- Language switch ---------- */
       .lang-switch {
@@ -602,7 +619,10 @@
         border-radius: 999px; padding: 10px 22px; min-height: 48px;
       }
       @media (prefers-color-scheme: dark) { .open-btn { color: #2a1d22; } }
-      .back-btn { background: var(--rose-soft); color: var(--rose-ink); margin-bottom: 18px; }
+      /* 「← 動画ガイドに戻る」も他の画面の「もどる」と同じ色・大きさに
+         統一する（2026-12-17 本人指摘）。以前は薄いピンクで小さかった */
+      .back-btn { background: var(--surface); color: var(--ink); font-size: 1.05rem; padding: 10px 24px; min-height: 56px; box-shadow: var(--shadow); margin-bottom: 18px; }
+      .back-btn:hover { background: var(--rose-soft); }
       .back-btn.bottom { margin: 20px 0 0; }
       .outfit-head { margin-top: 4px; }
       /* タイトルとサブタイトルはひと組。「間が空きすぎ」との声で、
@@ -887,8 +907,14 @@
         padding: 14px 16px; box-shadow: var(--shadow); color: var(--ink);
         min-height: 44px;
       }
-      .persona:hover { background: var(--rose-soft); }
-      .persona[aria-pressed="true"] { background: var(--rose-soft); }
+      /* 色が変わるのは押した瞬間だけ。選んだ気分を色で残すと、
+         ホームに戻ってまた「気分で選ぶ」を開いたとき、前回のカードに
+         色が付いたままになって分かりにくい（2026-12-17 本人指摘）。
+         開いたときは、どのカードも色なしの普通の状態にする。
+         hover はマウスのある画面だけに限る：タッチ画面ではタップ後に
+         hover が残って、同じ「色が残る」見え方になるため */
+      @media (hover: hover) { .persona:hover { background: var(--rose-soft); } }
+      .persona:active { background: var(--rose-soft); }
       .persona .p-feel { font-weight: 900; font-size: 1.05rem; display: block; }
       .persona .p-to { display: block; font-size: .86rem; color: var(--ink-soft); margin-top: 2px; }
       .persona .p-cats { display: block; margin-top: 8px; }
@@ -1603,7 +1629,9 @@
         .chip, .mode-btn, .lang-btn { min-height: 52px; }
         /* 大画面でも小判型にならないよう、細長い楕円の比率を保つ */
         .watch-btn, .fav-btn, .later-btn { min-height: 52px; }
-        .more-btn, .open-btn, .back-btn, .collapse-btn, .reset-btn { min-height: 60px; }
+        .more-btn, .open-btn, .collapse-btn, .reset-btn { min-height: 60px; }
+        /* 「もどる」は大画面でも全画面で同じ高さにする（2026-12-17 本人指摘） */
+        .panel-back-btn, .step-back-btn, .dpage-back-btn, .back-btn { min-height: 60px; }
         .big-nav-btn, .big-mood-btn { min-height: 84px; }
         .simple-tab { min-height: 76px; }
         .subscribe-btn { min-height: 68px; }
@@ -1620,7 +1648,8 @@
         html.mode-simple .vitem .v-thumb { width: 210px; }
         .chip, .mode-btn, .lang-btn { min-height: 58px; }
         .watch-btn, .fav-btn, .later-btn { min-height: 58px; }
-        .more-btn, .open-btn, .back-btn, .collapse-btn, .reset-btn { min-height: 68px; }
+        .more-btn, .open-btn, .collapse-btn, .reset-btn { min-height: 68px; }
+        .panel-back-btn, .step-back-btn, .dpage-back-btn, .back-btn { min-height: 68px; }
         .big-nav-btn, .big-mood-btn { min-height: 96px; }
         .simple-tab { min-height: 88px; }
         .subscribe-btn { min-height: 76px; }
@@ -2002,6 +2031,9 @@
         </div>
         <div class="sec-head step-hide"><span class="sec-num">1</span><h2 id="h-check">動画を探す</h2></div>
         <div class="dpage on" id="dSearch">
+        <!-- 「気分で選ぶ」から入った一覧だけに出る「もどる」
+             （上のメニューを消す代わりの戻り口） -->
+        <button type="button" class="dpage-back-btn mood-list-back">← もどる</button>
         <!-- かんたんモードの言葉検索（メモ89）。見た・見てない・全部の
              一覧のときだけ、JSが表示する。説明は一行だけ -->
         <div class="simple-search" id="simpleSearch" hidden>
@@ -2057,6 +2089,7 @@
           <button type="button" class="pager-btn jump" id="pageFwd10">＋10</button>
           <button type="button" class="pager-btn jump" id="pageLast">最後へ</button>
         </div>
+        <button type="button" class="dpage-back-btn bottom mood-list-back">← もどる</button>
         <div class="simple-stepbar bottom">
           <button type="button" class="step-back-btn simple-back-btn">← もどる</button>
         </div>
@@ -3455,7 +3488,8 @@
           var btn = document.createElement("button");
           btn.type = "button";
           btn.className = "persona";
-          btn.setAttribute("aria-pressed", !state.catOnly && p.id === state.persona ? "true" : "false");
+          /* 選択中の色は付けない（上の .persona のコメント参照）。
+             いま絞り込んでいる気分は、一覧側のバナーで分かる */
           var cats = p.cats.map(function (c) {
             if (c === "matome") {
               return ["朝まとめ", "夜まとめ", "1週間まとめ"].map(function (sub) {
@@ -3787,6 +3821,18 @@
         /* 見出しは、いま表示している範囲の名前に差し替える（全部／ストア／検索結果…） */
         var lhEl = document.getElementById("listHead");
         if (lhEl) { lhEl.textContent = listHeading(); paintFavStars(lhEl); }
+
+        /* お気に入り一覧を見ている間は、綺麗に光るボタン自体は残して
+           右端の「→」だけ外す（2026-12-17 本人訂正）。すでにその画面に
+           いるので移動のマークは不要。他の一覧では入口として「→」付き */
+        var favShortcutEl = document.getElementById("simpleFavShortcut");
+        if (favShortcutEl) {
+          var onFavList = state.watchedFilter === "favorites";
+          favShortcutEl.textContent = state.lang === "en"
+            ? (onFavList ? "★ My favorites" : "★ My favorites →")
+            : (onFavList ? "★ お気に入り一覧" : "★ お気に入り一覧 →");
+          paintFavStars(favShortcutEl);
+        }
 
         /* 絞り込み中は、その条件をバナーで見せる（条件が無いときは出さない）。
            「見た／見てない／お気に入り」の切り替えは上のボタンで見えるので、ここでは扱わない */
@@ -4590,6 +4636,7 @@
           firstOn: document.documentElement.classList.contains("simple-first-on"),
           step: typeof stepKind !== "undefined" ? stepKind : null,
           stepOn: document.documentElement.classList.contains("simple-step-on"),
+          moodList: document.documentElement.classList.contains("mood-list-on"),
           mode: state.mode,
           persona: state.persona, catOnly: state.catOnly, subOnly: state.subOnly,
           onlyFresh: state.onlyFresh, onlyEnglish: state.onlyEnglish,
@@ -4643,6 +4690,8 @@
         syncWatchedFilter();
         renderPersonas();
         renderList();
+        /* 気分から入った一覧（メニューなし）かどうかも、その画面の姿として戻す */
+        document.documentElement.classList.toggle("mood-list-on", !!snap.moodList && state.mode !== "simple");
         showDPage(snap.dpage || "search", true, { keepScope: true });
         showSimplePanel(snap.panel || "top");
         document.documentElement.classList.toggle("simple-first-on", !!snap.firstOn && state.mode === "simple");
@@ -4774,12 +4823,20 @@
           navBack(function () { showView("main", { noPush: true }); });
         });
       }
-      /* くわしいモードの各ページの「もどる」（メモ47） */
+      /* くわしいモードの各ページの「もどる」（メモ47）。
+         気分から入った一覧の「もどる」は「気分で選ぶ」へ戻る
+         （履歴があれば、来た画面へそのまま戻る） */
       var dBackBtns = document.querySelectorAll(".dpage-back-btn");
       for (var dbk = 0; dbk < dBackBtns.length; dbk++) {
-        dBackBtns[dbk].addEventListener("click", function () {
-          navBack(function () { resetListScope(); showDPage("search", false, { noPush: true }); });
-        });
+        (function (btn) {
+          btn.addEventListener("click", function () {
+            if (btn.classList.contains("mood-list-back")) {
+              navBack(function () { setMoodList(false); showDPage("mood", false, { noPush: true }); });
+            } else {
+              navBack(function () { resetListScope(); showDPage("search", false, { noPush: true }); });
+            }
+          });
+        })(dBackBtns[dbk]);
       }
       if (window.location.hash === "#outfits") showView("outfits", { noPush: true });
       if (window.location.hash === "#schedule") showView("schedule", { noPush: true });
@@ -4807,9 +4864,17 @@
           btns[i].setAttribute("aria-pressed", btns[i].getAttribute("data-dpage") === dPage ? "true" : "false");
         }
       }
+      /* 「気分で選ぶ」から入った一覧かどうか。入ったときだけ上の
+         メニューを消し、「もどる」を出す（CSSの .mood-list-on） */
+      function setMoodList(on) {
+        document.documentElement.classList.toggle("mood-list-on", !!on && state.mode !== "simple");
+      }
       function showDPage(name, keepScroll, opts) {
         opts = opts || {};
         if (!D_PAGES[name]) name = "search";
+        /* 一覧（探す）以外のページへ行ったら、気分の一覧の姿は終わり。
+           メニューは戻ってくる */
+        if (name !== "search") setMoodList(false);
         dPage = name;
         var ids = ["dSearch", "dMood", "dShelf", "dFirst", "dSettings"];
         for (var i = 0; i < ids.length; i++) {
@@ -4837,8 +4902,12 @@
          ページ内では範囲名のバナーと「全部の動画を表示」で解除できる。
          メニューの色は「探す」になる：絞り込み中の一覧でも、光るのは
          つねに「探す」だけ（「全部の動画」という別ボタンは置かない。
-         別の名前が光ると「いま全部の中にいるのか」が分からなくなるため） */
+         別の名前が光ると「いま全部の中にいるのか」が分からなくなるため）。
+         ただし「気分で選ぶ」から入ったときだけは、上のメニュー自体を
+         消してすっきりした画面にし、「もどる」で気分へ戻れるようにする
+         （2026-12-17 本人指摘）。絞り込みの行は残す */
       function showScopedList(origin) {
+        setMoodList(origin === "mood");
         showDPage("search", true);
       }
       /* 絞り込みを全部外して、全動画の一覧に戻す。
@@ -4849,6 +4918,8 @@
          メニューから「探す」を押したときはここで必ず全部外す */
       function resetListScope() {
         clearFavLinger();
+        /* 絞り込みを全部外す＝気分の一覧からも出る。メニューを戻す */
+        setMoodList(false);
         state.persona = "all";
         state.catOnly = null;
         state.subOnly = null;
@@ -4900,6 +4971,7 @@
         document.documentElement.classList.toggle("mode-detailed", state.mode !== "simple");
         if (state.mode !== "simple") document.documentElement.classList.remove("simple-step-on");
         if (state.mode !== "simple") document.documentElement.classList.remove("simple-panel-on");
+        if (state.mode === "simple") document.documentElement.classList.remove("mood-list-on");
         document.documentElement.classList.remove("simple-first-on");
         if (state.mode === "simple" && !document.documentElement.classList.contains("simple-step-on")) showSimplePanel("top");
         updateModeButtons();
