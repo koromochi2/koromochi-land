@@ -1777,6 +1777,84 @@
         html.mode-simple .hello-bubble { max-width: none; }
         .hello-bubble::after { display: none; }
       }
+      /* ---------- 文字特大時の動画カード（メモ97） ----------
+         本人実機確認（2026-12-17）：iPhoneの文字サイズを特大にすると、
+         写真は固定幅のまま相対的にすごく小さく見え、「見た？／
+         お気に入り／後で見る」と日付バッジだけが巨大に伸びた。
+         対策は2つ。
+         (1) ボタンとバッジの文字だけに上限（px）を付ける。min() で
+             書くので、通常の文字サイズ（スマホ17px前後・テレビの
+             19/23px）では今の大きさのまま何も変わらず、ルートの
+             文字が上限を超えた分だけ頭打ちになる。余白は元々px
+             指定で膨らまない。タイトルと説明文には上限を付けず、
+             特大のまま読めるようにする。
+         (2) 文字が画面幅に対して大きい時（下のスクリプトが html に
+             big-text を付ける）は、カードを縦積みに切り替える：
+             写真は横幅いっぱいに大きく、その下に日付・種類の
+             バッジ、タイトル、ボタン。ボタンは無理に横に並べず、
+             一つずつ横幅いっぱいで縦に並べる（本人指示）。 */
+      .badge { font-size: min(.76rem, 19px); }
+      .badge.sm { font-size: min(.7rem, 17px); }
+      button.badge-btn, a.badge-btn { font-size: min(.76rem, 19px); }
+      button.badge-btn.sm { font-size: min(.7rem, 17px); }
+      .sched-pills .badge-btn { font-size: min(1rem, 24px); }
+      html.mode-simple .badge { font-size: min(.88rem, 22px); }
+      html.mode-simple .badge.sm { font-size: min(.82rem, 20px); }
+      html.mode-simple button.badge-btn, html.mode-simple a.badge-btn { font-size: min(.92rem, 23px); }
+      /* バッジ型ボタンの最低の高さ（冒頭の button { min-height: 2rem }）も
+         文字と一緒に巨大化しないよう上限を付ける。通常サイズでは
+         2rem のまま変わらない */
+      button.badge-link, button.badge-btn { min-height: min(2rem, 48px); }
+      .watch-btn, .fav-btn, .later-btn { font-size: min(.88rem, 22px); }
+      .watch-btn.mini, .fav-btn.mini, .later-btn.mini { font-size: min(.8rem, 19px); }
+      html.mode-simple .watch-btn, html.mode-simple .fav-btn { font-size: min(1rem, 25px); }
+      html.mode-simple .vitem .watch-btn, html.mode-simple .vitem .fav-btn, html.mode-simple .vitem .later-btn,
+      html.mode-simple .rt-actions .watch-btn, html.mode-simple .rt-actions .fav-btn, html.mode-simple .rt-actions .later-btn { font-size: min(1.05rem, 26px); }
+      @media (max-width: 560px) {
+        html.mode-detailed .vitem .v-actions .watch-btn, html.mode-detailed .vitem .v-actions .fav-btn, html.mode-detailed .vitem .v-actions .later-btn { font-size: min(.82rem, 20px); }
+      }
+      /* バッジの脇の文字（開いた日時など）も同じ考えで上限を付ける */
+      .vitem .v-meta { font-size: min(.8rem, 20px); }
+      html.mode-simple .vitem .v-meta { font-size: min(.92rem, 23px); }
+      .recent-top-card .rt-meta { font-size: min(.85rem, 21px); }
+      html.mode-simple .recent-top-card .rt-meta { font-size: min(.95rem, 24px); }
+      .shelf-card .s-meta { font-size: min(.72rem, 18px); }
+
+      /* 縦積みへの切り替え（big-text の時だけ） */
+      html.big-text .badge { line-height: 1.45; }
+      html.big-text button.badge-link, html.big-text button.badge-btn { min-height: 42px; }
+      html.big-text.mode-simple button.badge-btn, html.big-text.mode-simple a.badge-btn { min-height: 44px; }
+      html.big-text .watch-btn, html.big-text .fav-btn, html.big-text .later-btn { line-height: 1.45; }
+      html.big-text .vitem {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+          "thumb"
+          "meta"
+          "title"
+          "desc"
+          "actions";
+        row-gap: 6px;
+      }
+      html.big-text .vitem .v-thumb { width: 100%; max-width: 560px; }
+      html.big-text .vitem .v-meta { margin-top: 4px; }
+      html.big-text .vitem .v-actions { flex-direction: column; width: 100%; gap: 8px; margin-top: 6px; }
+      html.big-text .vitem .v-actions .watch-btn, html.big-text .vitem .v-actions .fav-btn, html.big-text .vitem .v-actions .later-btn { flex: none; width: 100%; min-width: 0; }
+      /* 履歴の一番上の大きなカードも、ボタンは横三つ並びをやめて
+         一つずつ横幅いっぱいで縦に並べる */
+      html.big-text .recent-top-card .rt-actions { flex-direction: column; gap: 8px; }
+      html.big-text .recent-top-card .rt-actions .watch-btn, html.big-text .recent-top-card .rt-actions .fav-btn, html.big-text .recent-top-card .rt-actions .later-btn { flex: none; width: 100%; min-width: 0; }
+      /* 新着の棚も、狭い列に押し込めず写真が大きく見える幅に組み直す。
+         スマホでは1列、広い画面では入る分だけ横に並ぶ。タイトルは
+         3行で切らず全部出す（特大の文字でも読み切れるように） */
+      html.big-text .shelf { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 12px; }
+      html.big-text .shelf-card .s-title a { display: block; overflow: visible; }
+      html.big-text .s-actions { gap: 8px; }
+      /* 「さっき見ていた動画」の大きなボタンも写真を上・文字を下に */
+      html.big-text .recent-big-btn { flex-direction: column; align-items: stretch; }
+      html.big-text .recent-big-btn img { width: 100%; max-width: 560px; }
+      /* 写真が大きくなった分、再生マークもほんの少しだけ大きくする */
+      html.big-text .v-thumb .play-circle, html.big-text .rt-thumb .play-circle, html.big-text .shelf-card .play-circle { font-size: 13px; }
+
       /* iPhone/iPad の Safari（と iOS 上の他ブラウザ）だけ、
          設定の文字サイズ（Dynamic Type）をルートの文字サイズに
          する。-webkit-touch-callout は iOS でだけ効く目印で、
@@ -1788,6 +1866,27 @@
         html { font: -apple-system-body; }
       }
     </style>
+    <script>
+      /* 文字特大の判定（メモ97）：ルートの文字サイズが通常（17px前後）
+         よりはっきり大きく、しかも画面幅に対して大きい時だけ html に
+         big-text を付け、動画カードを縦積みに切り替える（上のCSS）。
+         iPhoneの文字サイズ設定は -apple-system-body でルートの
+         サイズになるため、ここで読める。テレビ用の固定サイズ
+         （19/23px）は画面が広いので幅との比で外れ、通常のスマホや
+         パソコンでも付かない。向きを変えた時や戻ってきた時にも
+         判定し直す */
+      (function () {
+        function checkBigText() {
+          var root = parseFloat(window.getComputedStyle(document.documentElement).fontSize) || 16;
+          var big = root >= 21 && window.innerWidth / root <= 21.5;
+          document.documentElement.classList.toggle("big-text", big);
+        }
+        checkBigText();
+        window.addEventListener("resize", checkBigText);
+        window.addEventListener("orientationchange", checkBigText);
+        window.addEventListener("pageshow", checkBigText);
+      })();
+    </script>
   </head>
   <body>
     <div class="wrap">
