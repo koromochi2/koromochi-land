@@ -31,12 +31,14 @@
         --line: #e8d9d4;
         --rose: #bf3b5d;
         --rose-soft: #fbe3ea;
-        /* YouTube案内の帯専用の赤（メモ79）。検索枠などと同じピンク枠だと
-           「押すとYouTubeへ行く」ことが色で伝わらないため、YouTubeの赤に
-           分ける。赤は枠だけの小さい面積にして、地は淡い赤みにする。
-           暗い画面では地を透明にし、枠の赤だけ澄んだ明るさにする */
+        /* ローズの淡い地の上に置く文字用。--rose のままだと淡い地で
+           薄まって読めないため、文字だけ一段深くする（メモ87） */
+        --rose-ink: #a82e4e;
+        /* YouTube案内の帯専用の赤（メモ79・87）。赤い枠で囲む形は
+           「線が多い」ためやめ、帯そのものをYouTubeの赤で塗って
+           白い文字にする。明るい画面でも暗い画面でも同じ赤：
+           白文字とのコントラストが保てる濃さにする */
         --yt-red: #e62117;
-        --yt-red-soft: #fdecec;
         /* まとめ動画の色（2026-11-28に入れ替え）：以前はまとめ＝金、
            ストア＝ピンクだったが、「金を使うなら一番人気のストアに」
            との声で逆にした。まとめはピンク系でまとめ、普段の朝
@@ -117,18 +119,16 @@
         --matome-yoru-ink: #3730a3;
         --anim: #c25384;
         --anim-soft: #ffe4f1;
-        --shadow: 0 2px 10px rgba(90, 55, 45, .08);
+        /* 枠の線を減らす分（メモ87）、面と地の境目は影で示す。
+           以前の .08 では淡い地の上で面が溶けて見えたため少し強くする */
+        --shadow: 0 2px 12px rgba(90, 55, 45, .13);
         /* ヒーローの地はピンクにしない。ページの地（うっすらピンク）の
            上にパネルのピンク、さらに写真のピンクが重なると目がきつく
            なるため、パネルはほぼ白にして、ピンクは写真の中だけに残す */
         --hero-bg: #fffcfd;
         --photo-bg: #fdf3e3;
-        /* 進捗ボックスの枠色。枠と見出し文字は、上の「探す」ボタンと
-           同じローズ（--rose）に統一する。目立たせる役はバーと
-           文字の量に任せ、色では悪目立ちさせない。
-           地のうっすらピンクは付けない（両画面とも透明） */
-        --progress-bg: transparent;
-        --progress-line: #bf3b5d;
+        /* 進捗まわりは枠で囲まない（メモ87）。目立たせる役は
+           バーと大きな文字に任せ、地にも色を付けない */
         /* 進捗の見出し（「○○本中 ○○本見ました」）の文字色。
            「探す」ボタンと同じローズに統一する。以前の #e84393 は
            色相のずれたショッキングピンクで、画面の中で浮いて見えた。
@@ -153,8 +153,9 @@
           --line: #4b434a;
           --rose: #ef9db4;
           --rose-soft: #50333f;
-          --yt-red: #ff5252;
-          --yt-red-soft: transparent;
+          --rose-ink: #ef9db4;
+          /* YouTube帯の赤は暗い画面でも同じ濃さ（白文字が読める濃さ） */
+          --yt-red: #e62117;
           /* まとめは暗い画面でも濃淡分けをせず、全部同じ標準の
              ローズ（--rose / --rose-soft）に統一する */
           /* 暗い画面も同じ最終ルール：朝＝動画の朝の枠の水色
@@ -215,14 +216,10 @@
              青灰にするとネズミ色に濁って見え、写真の薄ピンクとも合わない
              ため、ヒーローと進捗ボックスの地色は廃止して透明にし、
              ページの地色そのままにする。濃さの段差も増やさない。
-             ただし進捗ボックスの枠だけは残し、無彩色ではなく
-             暗い画面のローズと同じ色の細い線にする（地に色は付けないので
-             小豆色にはならない）。色はバーのピンク・見出しのピンク
-             文字・金の星など、アクセントにだけ使う */
+             進捗まわりも枠では囲まない（メモ87）。色はバーのピンク・
+             見出しのピンク文字・金の星など、アクセントにだけ使う */
           --hero-bg: transparent;
           --photo-bg: #3a332e;
-          --progress-bg: transparent;
-          --progress-line: #ef9db4;
           /* 進捗の見出しの文字も暗い画面のローズに統一する
              （以前の #ff7eb0 は色相のずれたピンクで浮いて見えた）。
              節目のポップアップは金に分けたので、この変数は見出し専用 */
@@ -256,7 +253,7 @@
       .hero { padding: 22px 0 0; }
       .h1-line { display: block; white-space: nowrap; }
       .hero-panel {
-        background: var(--hero-bg); border: 1px solid var(--line);
+        background: var(--hero-bg);
         border-radius: 26px; padding: 22px 18px 24px; text-align: center;
         box-shadow: var(--shadow);
       }
@@ -274,33 +271,35 @@
       [hidden] { display: none !important; }
       .subhead { font-weight: 900; font-size: 1.08rem; margin: 24px 0 4px; display: flex; align-items: center; gap: 8px; }
       .sub-lead { color: var(--ink-soft); font-size: .93rem; margin: 4px 0 14px; }
-      .b-short { background: var(--short-soft); color: var(--short-ink); border: 1.5px solid var(--short); }
-      .b-anim { background: var(--anim-pill-soft); color: var(--anim-pill-ink); border: 1.5px solid var(--anim-pill); }
-      .b-en { background: #e4f3e2; color: #1e6b24; border: 1.5px solid #43a047; }
+      .b-short { background: var(--short-soft); color: var(--short-ink); }
+      .b-anim { background: var(--anim-pill-soft); color: var(--anim-pill-ink); }
+      .b-en { background: #e4f3e2; color: #1e6b24; }
       /* ❄️ お母さん用の印: 雪の冷たい色として、朝の水色の地に夜の群青文字で朝バッジと区別する */
-      .b-mom { background: var(--sky-soft); color: var(--night); border: 1.5px solid var(--sky); }
-      /* 日付バッジ：種類の色と競わせず、面の色＋枠で静かに出す。全カード共通 */
-      .b-date { background: var(--surface); color: var(--ink-soft); border: 1.5px solid var(--line); }
+      .b-mom { background: var(--sky-soft); color: var(--night); }
+      /* 日付バッジ：種類の色と競わせず、一段濃い面の色で静かに出す。
+         バッジは全部、枠ではなく淡い地＋色文字で示す（メモ87）。
+         金のストアバッジだけは輝きの枠を残す。全カード共通 */
+      .b-date { background: var(--surface-2); color: var(--ink-soft); }
       /* YouTube側の「チャンネル登録」と同じ物に見えるモックボタン(説明文の中に置く見本) */
       .mock-sub { display: inline-block; background: #0f0f0f; color: #fff; font-weight: 900; font-size: .92em; border-radius: 999px; padding: 2px 14px; margin: 0 2px; white-space: nowrap; vertical-align: baseline; }
       .sub-flow strong { font-size: 1.12em; color: var(--rose); }
-      /* かんたんモード: さっき見ていた動画の大きなボタン（メモ68）。
-         トップには置かず「動画を見る」の画面の中に入れる。ピンクの
-         太枠だと目立ちすぎてボタンと分かりにくいため、周りの大きな
-         ボタンと同じ枠の太さ・色にそろえる */
+      /* かんたんモード: さっき見ていた動画の大きなボタン（メモ68・88）。
+         トップには置かず「動画を探す」の画面の中に入れる
+         （「動画を見る」のメニューが多すぎたため移動）。周りの大きな
+         ボタンと同じ面の色＋影で、枠では囲まない（メモ87） */
       .simple-recent { margin: 0; }
-      .recent-big-btn { font: inherit; cursor: pointer; width: 100%; text-align: left; background: var(--surface); border: 2px solid var(--line); border-radius: 16px; padding: 12px 16px; min-height: 72px; box-shadow: var(--shadow); display: flex; gap: 12px; align-items: center; color: var(--ink); }
-      .recent-big-btn:hover { border-color: var(--rose); }
+      .recent-big-btn { font: inherit; cursor: pointer; width: 100%; text-align: left; background: var(--surface); border: none; border-radius: 16px; padding: 12px 16px; min-height: 72px; box-shadow: var(--shadow); display: flex; gap: 12px; align-items: center; color: var(--ink); }
+      .recent-big-btn:hover { background: var(--rose-soft); }
       .recent-big-btn .rb-label { font-weight: 900; font-size: 1.18rem; display: block; }
       .recent-big-btn .rb-title { font-size: .95rem; font-weight: 700; display: block; line-height: 1.5; }
       .recent-big-btn .rb-when { font-size: .88rem; color: var(--ink-soft); display: block; }
       .recent-big-btn img { width: 96px; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; flex: none; }
       /* 履歴ページの一番上に出す、一番新しい1件の大きなカード。
          その下は通常のカードの一覧が続き、全体で1本のリストにする */
-      .recent-top-card { background: var(--surface); border: 2.5px solid var(--rose); border-radius: 16px; box-shadow: var(--shadow); padding: 14px; margin: 0 0 12px; }
+      .recent-top-card { background: var(--surface); border-radius: 16px; box-shadow: var(--shadow); padding: 14px; margin: 0 0 12px; }
       .recent-top-card.watched { opacity: .62; }
       .recent-top-card .rt-thumb { display: block; position: relative; }
-      .recent-top-card .rt-thumb img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); }
+      .recent-top-card .rt-thumb img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; border-radius: 12px; background: var(--surface-2); }
       .recent-top-card .rt-meta { font-size: .85rem; color: var(--ink-soft); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 10px; }
       .recent-top-card .rt-title { font-weight: 900; font-size: 1.12rem; line-height: 1.55; margin-top: 4px; overflow-wrap: break-word; }
       .recent-top-card .rt-title a { color: inherit; text-decoration: none; }
@@ -309,22 +308,45 @@
       .recent-top-card .rt-actions .watch-btn, .recent-top-card .rt-actions .fav-btn, .recent-top-card .rt-actions .later-btn { flex: 1 1 0; min-width: 0; }
       html.mode-simple .recent-top-card .rt-title { font-size: 1.28rem; }
       html.mode-simple .recent-top-card .rt-meta { font-size: .95rem; }
-      /* リスト画面内のお気に入り近道ボタン(かんたんモードのみ表示) */
-      .fav-shortcut-btn { font: inherit; font-weight: 900; font-size: 1.05rem; cursor: pointer; width: 100%; background: var(--surface); color: var(--ink); border: 2px solid var(--amber); border-radius: 999px; padding: 10px 18px; min-height: 56px; margin: 0 0 12px; box-shadow: var(--shadow); }
+      /* リスト画面内のお気に入り近道ボタン(かんたんモードのみ表示)。
+         金の枠で囲む形はやめ、ボタン全体を金属の金で塗って
+         やわらかく光らせる（メモ87）。白い帯がゆっくり流れて
+         「輝いている」ことが分かる。文字は金の上で読める濃い茶色 */
+      .fav-shortcut-btn {
+        font: inherit; font-weight: 900; font-size: 1.12rem; cursor: pointer; width: 100%;
+        color: #433000; border: none; border-radius: 999px;
+        padding: 12px 18px; min-height: 60px; margin: 0 0 12px;
+        background: linear-gradient(115deg, #c99700 0%, #f5d76e 30%, #fff7cc 48%, #f0c94a 64%, #c99700 100%);
+        background-size: 220% 100%;
+        box-shadow: 0 0 18px rgba(255, 196, 40, .55), 0 3px 12px rgba(160, 110, 0, .28);
+        animation: favGoldSheen 3.2s ease-in-out infinite alternate;
+      }
+      @keyframes favGoldSheen {
+        from { background-position: 0% 0; }
+        to { background-position: 100% 0; }
+      }
+      @media (prefers-color-scheme: dark) {
+        .fav-shortcut-btn { box-shadow: 0 0 24px rgba(255, 205, 80, .6), 0 3px 12px rgba(0, 0, 0, .4); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .fav-shortcut-btn { animation: none; }
+      }
+      /* 金の地の上では星も濃い茶色にして、星の形が見えるようにする */
+      .fav-shortcut-btn .fav-star { color: #8a5a00; text-shadow: none; }
       /* お母さん用ページの意図表示 */
-      .mother-lead { background: var(--sky-soft); color: var(--ink); border: 1.5px solid var(--sky); border-radius: 12px; padding: 14px 16px; font-size: 1rem; font-weight: 700; line-height: 1.7; margin: 0 0 6px; }
+      .mother-lead { background: var(--sky-soft); color: var(--ink); border-radius: 12px; padding: 14px 16px; font-size: 1rem; font-weight: 700; line-height: 1.7; margin: 0 0 6px; }
       html.mode-simple .mother-lead { font-size: 1.08rem; }
       /* お手伝いページ: 番号つき手順と「一番のおすすめ」枠 */
       .help-rec { background: var(--sky-soft); border-radius: 12px; padding: 14px 16px; margin: 0 0 4px; }
-      /* お知らせの帯は、暗い画面では地に色を付けず透明にし、枠だけ
-         はっきりした色にする（メモ78）。淡い色を暗くした地は
-         濁って見えるため。明るい画面は淡い地のまま変えない */
+      /* お知らせの帯は枠で囲まず、淡い地だけで示す（メモ87）。
+         暗い画面では淡い色をそのまま暗くすると濁るため、
+         色を薄く透かした地にする（メモ78の考え方を枠なしで続ける） */
       @media (prefers-color-scheme: dark) {
-        .help-rec { background: transparent; border: 1.5px solid var(--sky); }
+        .help-rec { background: rgba(84, 181, 242, .15); }
       }
       .help-steps, .help-extra { margin: 6px 0 0; padding-left: 1.4em; font-size: .95rem; line-height: 1.8; }
       html.mode-simple .help-steps, html.mode-simple .help-extra { font-size: 1.02rem; }
-      .help-link-btn { font: inherit; font-weight: 900; font-size: .98rem; cursor: pointer; background: var(--surface); color: var(--rose); border: 2px solid var(--rose); border-radius: 999px; padding: 10px 20px; min-height: 52px; margin-top: 10px; }
+      .help-link-btn { font: inherit; font-weight: 900; font-size: .98rem; cursor: pointer; background: var(--rose-soft); color: var(--rose-ink); border: none; border-radius: 999px; padding: 10px 20px; min-height: 52px; margin-top: 10px; }
       html.mode-simple .help-link-btn { min-height: 60px; font-size: 1.05rem; width: 100%; }
       /* リセット多段階確認の結果リスト */
       .reset-effects { margin: 4px 0 6px; padding-left: 1.3em; line-height: 1.8; }
@@ -332,12 +354,12 @@
          読めない組み合わせをやめ、深い地＋明るい文字＋澄んだ枠にする。
          白背景は今のまま変えない */
       @media (prefers-color-scheme: dark) {
-        .b-en { background: #1e4023; color: #c9f5c9; border-color: #66bb6a; }
-        .b-mom { background: #17384f; color: #bfe6ff; border-color: #54b5f2; }
-        .b-garden { background: #1e3d26; color: #bdf0c6; border-color: #4caf6d; }
+        .b-en { background: #1e4023; color: #c9f5c9; }
+        .b-mom { background: #17384f; color: #bfe6ff; }
+        .b-garden { background: #1e3d26; color: #bdf0c6; }
         .b-asa, .b-matome-asa { color: #7cc7ff; }
-        .b-yoru { color: #93b4ff; border-color: #3d66ff; }
-        .mother-lead { background: transparent; border-color: #54b5f2; }
+        .b-yoru { color: #93b4ff; }
+        .mother-lead { background: rgba(84, 181, 242, .15); }
       }
 
 
@@ -353,21 +375,21 @@
       }
       .top-switches .lang-switch { margin-bottom: 0; }
       .mode-switch { display: flex; }
-      .mode-switch .ls-group { display: inline-flex; background: var(--surface); border: 1.5px solid var(--line); border-radius: 999px; padding: 3px; box-shadow: var(--shadow); }
+      .mode-switch .ls-group { display: inline-flex; background: var(--surface); border-radius: 999px; padding: 3px; box-shadow: var(--shadow); }
       .mode-btn { font: inherit; font-size: .88rem; font-weight: 900; cursor: pointer; border: none; background: transparent; color: var(--ink-soft); border-radius: 999px; padding: 6px 12px; min-height: 40px; }
-      .mode-btn[aria-pressed="true"] { background: var(--mint-bg); color: var(--mint-ink); box-shadow: inset 0 0 0 2px var(--mint-line); }
+      .mode-btn[aria-pressed="true"] { background: var(--mint-bg); color: var(--mint-ink); }
       .simple-only { display: none !important; }
       html.mode-simple .simple-only { display: block !important; }
       html.mode-simple .simple-only.simple-nav, html.mode-simple .simple-only.simple-mood { display: grid !important; }
       html.mode-simple .detailed-only { display: none !important; }
       .simple-guide { background: var(--sky-soft); color: var(--ink); border-radius: 16px; padding: 16px 18px; font-size: 1.05rem; font-weight: 700; line-height: 1.7; margin-top: 28px; }
       @media (prefers-color-scheme: dark) {
-        .simple-guide { background: transparent; border: 1.5px solid var(--sky); }
+        .simple-guide { background: rgba(84, 181, 242, .15); }
       }
       .simple-nav, .simple-mood { display: grid; gap: 12px; margin-top: 10px; }
       .simple-tabs { display: flex; gap: 10px; margin-top: 10px; }
-      .simple-tab { flex: 1; font: inherit; font-weight: 900; font-size: 1.12rem; cursor: pointer; background: var(--surface); color: var(--ink-soft); border: 2px solid var(--line); border-radius: 16px; padding: 14px 10px; min-height: 60px; box-shadow: var(--shadow); }
-      .simple-tab[aria-pressed="true"] { background: var(--rose); border-color: var(--rose); color: #fff; }
+      .simple-tab { flex: 1; font: inherit; font-weight: 900; font-size: 1.12rem; cursor: pointer; background: var(--surface); color: var(--ink-soft); border: none; border-radius: 16px; padding: 14px 10px; min-height: 60px; box-shadow: var(--shadow); }
+      .simple-tab[aria-pressed="true"] { background: var(--rose); color: #fff; }
       @media (prefers-color-scheme: dark) { .simple-tab[aria-pressed="true"] { color: #2a1d22; } }
       #simpleHome .panel-off { display: none !important; }
       /* ---------- かんたんモード：段階式（選ぶ→その内容だけ表示→もどる） ---------- */
@@ -383,21 +405,21 @@
       .simple-stepbar.bottom { margin: 22px 0 0; }
       .step-back-btn {
         font: inherit; font-weight: 900; font-size: 1.12rem; cursor: pointer;
-        background: var(--rose); color: #fff; border: 2px solid var(--rose);
+        background: var(--rose); color: #fff; border: none;
         border-radius: 999px; padding: 12px 28px; min-height: 60px; flex: none;
         box-shadow: var(--shadow);
       }
       @media (prefers-color-scheme: dark) { .step-back-btn { color: #2a1d22; } }
       .step-now { font-weight: 900; font-size: 1.18rem; }
       /* かんたんモード：分岐パネル内の「もどる」と、主役ボタンの強調 */
-      .panel-back-btn { font: inherit; font-weight: 900; font-size: 1.05rem; cursor: pointer; justify-self: start; background: var(--surface); color: var(--ink); border: 2px solid var(--line); border-radius: 999px; padding: 10px 24px; min-height: 56px; box-shadow: var(--shadow); }
-      .panel-back-btn:hover { border-color: var(--rose); }
-      .big-nav-btn.primary, .big-nav-btn.primary[aria-pressed="true"] { background: var(--rose); border-color: var(--rose); color: #fff; }
+      .panel-back-btn { font: inherit; font-weight: 900; font-size: 1.05rem; cursor: pointer; justify-self: start; background: var(--surface); color: var(--ink); border: none; border-radius: 999px; padding: 10px 24px; min-height: 56px; box-shadow: var(--shadow); }
+      .panel-back-btn:hover { background: var(--rose-soft); }
+      .big-nav-btn.primary, .big-nav-btn.primary[aria-pressed="true"] { background: var(--rose); color: #fff; }
       @media (prefers-color-scheme: dark) { .big-nav-btn.primary, .big-nav-btn.primary[aria-pressed="true"] { color: #2a1d22; } }
-      .big-nav-btn, .big-mood-btn { font: inherit; font-weight: 900; font-size: 1.18rem; cursor: pointer; text-align: left; background: var(--surface); color: var(--ink); border: 2px solid var(--line); border-radius: 16px; padding: 16px 20px; min-height: 64px; box-shadow: var(--shadow); width: 100%; }
-      .big-nav-btn:hover, .big-mood-btn:hover { border-color: var(--rose); }
+      .big-nav-btn, .big-mood-btn { font: inherit; font-weight: 900; font-size: 1.18rem; cursor: pointer; text-align: left; background: var(--surface); color: var(--ink); border: none; border-radius: 16px; padding: 16px 20px; min-height: 64px; box-shadow: var(--shadow); width: 100%; }
+      .big-nav-btn:hover, .big-mood-btn:hover { background: var(--rose-soft); }
       a.big-nav-btn { display: block; text-decoration: none; }
-      .big-nav-btn[aria-pressed="true"], .big-mood-btn[aria-pressed="true"] { border-color: var(--rose); background: var(--rose-soft); }
+      .big-nav-btn[aria-pressed="true"], .big-mood-btn[aria-pressed="true"] { background: var(--rose-soft); }
       .big-mood-btn { font-size: 1.1rem; background: var(--surface); }
       html.mode-simple body { font-size: 1.125rem; } /* 18px相当。px固定だとスマホの文字サイズ設定に追随しない（メモ59） */
       html.mode-simple .wrap { max-width: 640px; }
@@ -453,30 +475,30 @@
         flex: none; white-space: nowrap;
         font: inherit; font-size: .9rem; font-weight: 900; cursor: pointer;
         background: var(--surface); color: var(--ink-soft);
-        border: 1.5px solid var(--line); border-radius: 999px;
+        border: none; border-radius: 999px;
         padding: 6px 14px; min-height: 38px; box-shadow: var(--shadow);
       }
-      .d-menu-btn:hover { border-color: var(--rose); }
-      .d-menu-btn[aria-pressed="true"] { background: var(--rose); border-color: var(--rose); color: #fff; }
+      .d-menu-btn:hover { background: var(--rose-soft); }
+      .d-menu-btn[aria-pressed="true"] { background: var(--rose); color: #fff; }
       @media (prefers-color-scheme: dark) { .d-menu-btn[aria-pressed="true"] { color: #2a1d22; } }
       /* 設定の歯車は、くわしいモードの右上（メモ47）。
          相場どおり右上に置き、メニューの中にも「設定」は残す */
       .gear-btn {
         flex: none; font: inherit; font-size: 1.05rem; line-height: 1; cursor: pointer;
         background: var(--surface); color: var(--ink-soft);
-        border: 1.5px solid var(--line); border-radius: 999px;
+        border: none; border-radius: 999px;
         width: 42px; height: 42px; min-height: 42px; padding: 0;
         display: inline-flex; align-items: center; justify-content: center;
         box-shadow: var(--shadow);
       }
-      .gear-btn:hover { border-color: var(--rose); color: var(--rose); }
+      .gear-btn:hover { background: var(--rose-soft); color: var(--rose-ink); }
       html.mode-simple .gear-btn { display: none !important; }
       /* くわしいモードの各ページの「もどる」（メモ47）。
          メニューが画面にくっつかなくなった分、ページの中にも戻り口を置く */
       .dpage-back-btn {
         font: inherit; font-weight: 900; font-size: .95rem; cursor: pointer;
-        background: var(--surface); color: var(--rose);
-        border: 2px solid var(--rose); border-radius: 999px;
+        background: var(--rose-soft); color: var(--rose-ink);
+        border: none; border-radius: 999px;
         padding: 8px 22px; min-height: 46px; margin: 0 0 14px;
       }
       .dpage-back-btn.bottom { margin: 22px 0 0; }
@@ -491,7 +513,7 @@
         display: flex; justify-content: flex-end; gap: 0; margin-bottom: 14px;
       }
       .lang-switch .ls-group {
-        display: inline-flex; background: var(--surface); border: 1.5px solid var(--line);
+        display: inline-flex; background: var(--surface);
         border-radius: 999px; padding: 3px; box-shadow: var(--shadow);
       }
       .lang-btn {
@@ -502,7 +524,7 @@
       .lang-btn[aria-pressed="true"] { background: var(--rose); color: #fff; }
       @media (prefers-color-scheme: dark) { .lang-btn[aria-pressed="true"] { color: #2a1d22; } }
       .outfit-entry {
-        background: var(--surface); border: 1.5px dashed var(--rose); border-radius: 16px;
+        background: var(--rose-soft); border-radius: 16px;
         box-shadow: var(--shadow); padding: 16px 18px;
         display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between;
       }
@@ -510,11 +532,11 @@
       .outfit-entry .oe-text strong { font-weight: 900; }
       .open-btn, .back-btn {
         font: inherit; font-weight: 900; font-size: .95rem; cursor: pointer;
-        background: var(--rose); color: #fff; border: 2px solid var(--rose);
+        background: var(--rose); color: #fff; border: none;
         border-radius: 999px; padding: 10px 22px; min-height: 48px;
       }
-      @media (prefers-color-scheme: dark) { .open-btn, .back-btn { color: #2a1d22; } }
-      .back-btn { background: var(--surface); color: var(--rose); margin-bottom: 18px; }
+      @media (prefers-color-scheme: dark) { .open-btn { color: #2a1d22; } }
+      .back-btn { background: var(--rose-soft); color: var(--rose-ink); margin-bottom: 18px; }
       .back-btn.bottom { margin: 20px 0 0; }
       .outfit-head { margin-top: 4px; }
       /* タイトルとサブタイトルはひと組。「間が空きすぎ」との声で、
@@ -618,7 +640,7 @@
 
       /* ---------- はじめての方へ（ページ末尾の登録案内） ---------- */
       .first-box {
-        text-align: center; background: var(--surface); border: 1px solid var(--line);
+        text-align: center; background: var(--surface);
         border-radius: 16px; box-shadow: var(--shadow); padding: 22px 18px; margin-top: 4px;
       }
       .first-box .subscribe-note { margin-left: auto; margin-right: auto; }
@@ -635,7 +657,7 @@
         padding: 12px 14px; font-size: .92rem; line-height: 1.7; margin: 14px 0 0;
       }
       @media (prefers-color-scheme: dark) {
-        .profile-hint { background: transparent; border: 1.5px solid var(--sky); }
+        .profile-hint { background: rgba(84, 181, 242, .15); }
       }
       html.mode-simple .profile-hint { font-size: 1rem; }
 
@@ -661,13 +683,12 @@
       @media (max-width: 560px) { .sec-lead { margin-left: 0; } }
       /* 「写真かタイトルを押すと、YouTubeで開きます」は、画面が
          変わってびっくりしないよう、案内文の中に埋もれさせず、
-         枠付きの帯にして太く大きく出す（メモ63）。枠は再生案内の
-         帯と同じYouTubeの赤にする（メモ79）。暗い画面では地を
-         透明にして、赤い枠だけをはっきり出す */
+         太く大きく出す（メモ63）。赤い枠で囲む形はやめ、再生案内の
+         帯と同じくYouTubeの赤で塗って白い文字にする（メモ79・87） */
       .yt-open-note {
         display: inline-block; margin-top: 8px; padding: 7px 12px;
-        background: var(--yt-red-soft); border: 2px solid var(--yt-red);
-        border-radius: 12px; color: var(--ink);
+        background: var(--yt-red);
+        border-radius: 12px; color: #fff;
         font-weight: 900; font-size: 1.02rem; line-height: 1.55;
       }
       html.mode-simple .yt-open-note { font-size: 1.1rem; }
@@ -677,7 +698,7 @@
       @media (max-width: 700px) { .shelf { grid-template-columns: repeat(3, 1fr); } }
       @media (max-width: 460px) { .shelf { grid-template-columns: repeat(2, 1fr); } }
       .shelf-card {
-        background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+        background: var(--surface); border-radius: 14px;
         box-shadow: var(--shadow); overflow: hidden; display: flex; flex-direction: column;
       }
       .shelf-card.watched { opacity: .62; }
@@ -713,25 +734,25 @@
       .shelf-card .play-circle { font-size: 8px; }
       html.mode-simple .v-thumb .play-circle { font-size: 11px; }
       /* 一覧のすぐ上でも、押すとYouTubeに切り替わることを
-         見落とさないよう、枠付きで太く大きく出す（メモ63）。
-         枠は検索枠と同じピンクではなくYouTubeの赤にする（メモ79）。
-         暗い画面では地を透明にして、赤い枠だけをはっきり出す */
+         見落とさないよう、太く大きく出す（メモ63）。赤い枠で囲む形は
+         「線が多い」ためやめ、帯そのものをYouTubeの赤で塗って
+         白い文字にする（メモ79・87）。再生マークも白い丸＋赤い三角で
+         YouTubeらしくする */
       .play-hint {
         display: flex; align-items: center; gap: 10px;
-        background: var(--yt-red-soft); color: var(--ink);
-        border: 2px solid var(--yt-red);
+        background: var(--yt-red); color: #fff;
         border-radius: 12px; padding: 10px 14px; margin: 0 0 12px;
         font-size: 1rem; font-weight: 900; line-height: 1.55;
+        box-shadow: 0 3px 12px rgba(160, 20, 10, .25);
       }
       .play-hint .ph-icon {
         flex: none; width: 26px; height: 26px; border-radius: 50%;
-        background: rgba(28, 20, 24, .85); border: 2px solid #fff;
-        box-shadow: 0 1px 4px rgba(0,0,0,.3);
+        background: #fff;
         display: inline-flex; align-items: center; justify-content: center;
       }
       .play-hint .ph-icon::after {
         content: ""; margin-left: 3px;
-        border-left: 8px solid #fff; border-top: 5px solid transparent; border-bottom: 5px solid transparent;
+        border-left: 8px solid var(--yt-red); border-top: 5px solid transparent; border-bottom: 5px solid transparent;
       }
       html.mode-simple .play-hint { font-size: 1.12rem; padding: 12px 16px; }
       .shelf-card img {
@@ -754,7 +775,7 @@
          横に二つ並ぶ形に統一する（スマホでも縦に積まない） */
       .profiles { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
       .profile {
-        background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+        background: var(--surface); border-radius: 16px;
         box-shadow: var(--shadow); overflow: hidden;
       }
       .profile .p-photo {
@@ -770,7 +791,7 @@
       /* ---------- Outfit corner ---------- */
       .outfits { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
       .outfit {
-        background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+        background: var(--surface); border-radius: 16px;
         box-shadow: var(--shadow); overflow: hidden; margin: 0;
       }
       .outfit .o-photo {
@@ -800,12 +821,12 @@
       @media (max-width: 420px) { .personas { grid-template-columns: 1fr; } }
       .persona {
         text-align: left; cursor: pointer; font: inherit;
-        background: var(--surface); border: 2px solid var(--line); border-radius: 16px;
+        background: var(--surface); border: none; border-radius: 16px;
         padding: 14px 16px; box-shadow: var(--shadow); color: var(--ink);
         min-height: 44px;
       }
-      .persona:hover { border-color: var(--rose); }
-      .persona[aria-pressed="true"] { border-color: var(--rose); background: var(--rose-soft); }
+      .persona:hover { background: var(--rose-soft); }
+      .persona[aria-pressed="true"] { background: var(--rose-soft); }
       .persona .p-feel { font-weight: 900; font-size: 1.05rem; display: block; }
       .persona .p-to { display: block; font-size: .86rem; color: var(--ink-soft); margin-top: 2px; }
       .persona .p-cats { display: block; margin-top: 8px; }
@@ -815,8 +836,8 @@
         font-size: .76rem; font-weight: 700; margin: 0 4px 4px 0; white-space: nowrap;
       }
       .badge.sm { font-size: .7rem; padding: 0 8px; margin: 0; }
-      .b-asa { background: var(--sky-soft); color: var(--sky); border: 1.5px solid var(--sky); }
-      .b-yoru { background: var(--night-soft); color: var(--night); border: 1.5px solid var(--night); }
+      .b-asa { background: var(--sky-soft); color: var(--sky); }
+      .b-yoru { background: var(--night-soft); color: var(--night); }
       /* まとめ＝ピンク系。おはようまとめ・おやすみまとめ・
          1週間まとめとも濃淡で分けず、全部この標準ローズに統一する
          （区別は文字で足りる）。ストア＝金。一番人気の稼ぎ頭なので、
@@ -824,10 +845,10 @@
       /* まとめは種類ごとに色分けする（2026-12-15決定。全部ピンクはやめる）：
          朝まとめ＝朝の水色、夜まとめ＝青紫、1週間まとめ＝ローズ。
          形は全部「丸い枠＋薄い背景＋文字」でそろえる */
-      .b-matome { background: var(--rose-soft); color: var(--rose); border: 1.5px solid var(--rose); }
-      .b-matome-asa { background: var(--sky-soft); color: var(--sky); border: 1.5px solid var(--sky); }
-      .b-matome-yoru { background: var(--matome-yoru-soft); color: var(--matome-yoru-ink); border: 1.5px solid var(--matome-yoru); }
-      .b-matome-week { background: var(--rose-soft); color: var(--rose); border: 1.5px solid var(--rose); }
+      .b-matome { background: var(--rose-soft); color: var(--rose-ink); }
+      .b-matome-asa { background: var(--sky-soft); color: var(--sky); }
+      .b-matome-yoru { background: var(--matome-yoru-soft); color: var(--matome-yoru-ink); }
+      .b-matome-week { background: var(--rose-soft); color: var(--rose-ink); }
       /* ストア＝金。平坦な黄土色の塗りにせず、薄い金の地に金属光沢の枠と
          ほのかな発光を重ねて「金の光」にする（メモ30・35＋らっこの声） */
       .b-store {
@@ -843,8 +864,8 @@
           box-shadow: 0 0 12px rgba(255, 205, 80, .45);
         }
       }
-      .b-garden { background: var(--green-soft); color: var(--green); border: 1.5px solid var(--green); }
-      .b-story { background: var(--wisteria-soft); color: var(--wisteria); border: 1.5px solid var(--wisteria); }
+      .b-garden { background: var(--green-soft); color: var(--green); }
+      .b-story { background: var(--wisteria-soft); color: var(--wisteria); }
       /* くわしいモードのカードのカテゴリバッジは押すとその一覧へ（メモ37）。
          見た目は表示だけのバッジとそろえ、押せることは指と下線で示す */
       button.badge-link { font-family: inherit; cursor: pointer; line-height: 1.7; }
@@ -855,7 +876,7 @@
       button.badge-btn {
         font-family: inherit; font-size: .76rem; font-weight: 700; line-height: 1.7;
         cursor: pointer; margin: 0 4px 4px 0;
-        border: 1.5px solid currentColor; border-radius: 999px;
+        border: none; border-radius: 999px;
         text-decoration: underline; text-underline-offset: 2px;
       }
       button.badge-btn.sm { font-size: .7rem; }
@@ -866,14 +887,12 @@
       a.badge-btn {
         font-size: .76rem; font-weight: 700; line-height: 1.7;
         cursor: pointer; margin: 0 4px 4px 0;
-        border: 1.5px solid currentColor; border-radius: 999px;
+        border: none; border-radius: 999px;
         text-decoration: underline; text-underline-offset: 2px;
       }
       a.badge-btn:hover { filter: brightness(.96); text-decoration-thickness: 2px; }
-      a.badge-btn.b-short { border-color: var(--short); }
       .sched-pills { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0 4px; }
       .sched-pills .badge-btn { font-size: 1rem; padding: 10px 22px; border-width: 2px; }
-      a.badge-btn.b-anim { border-color: var(--anim-pill); }
       a.badge-btn::after { content: " →"; font-weight: 900; text-decoration: none; }
       /* ストアピル（ボタン型）の金の枠にも金属光沢を流す。平坦な金枠＋
          金の地だと、特に暗い画面で枠が土色（黄土色）に見えたため、
@@ -898,19 +917,19 @@
          周りの色と重なって濁って見えたため、地をなくして文字だけを出す */
       .sched-hint {
         color: var(--ink);
-        background: var(--sky-soft); border: 1.5px solid var(--sky);
+        background: var(--sky-soft);
         border-radius: 12px; padding: 12px 14px;
         font-size: .92rem; font-weight: 700; line-height: 1.7;
         margin: 0 0 14px;
       }
       @media (prefers-color-scheme: dark) {
-        .sched-hint { background: transparent; border-color: #54b5f2; }
+        .sched-hint { background: rgba(84, 181, 242, .15); }
       }
       html.mode-simple .sched-hint { font-size: 1.02rem; }
 
       /* ---------- Schedule ---------- */
       .sched {
-        background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+        background: var(--surface); border-radius: 16px;
         box-shadow: var(--shadow); padding: 18px; overflow: hidden;
       }
 
@@ -934,18 +953,12 @@
 
       /* ---------- Checklist ---------- */
       /* 進捗表示は「あと何本で節目か」が分かる、大事な表示。
-         薄い面に埋もれないよう、太枠＋大きな文字でページの中で
-         一番に目に入る場所にする。枠は両画面とも残す：色は上の
-         「探す」ボタンと同じローズ（--progress-line）。地には
-         両画面とも色を付けない（うっすらピンクも付けない）：
-         目立たせる役はバーと文字の量に任せる
-         （--progress-bg / --progress-line） */
+         以前は太い枠で囲んでいたが、枠の中にバーの枠・お知らせの枠と
+         線が重なって「線が多い」ため、外枠は外す（メモ87）。
+         大きなローズの文字とバーそのもので目に入るようにし、
+         地にも色を付けない */
       .progress-box {
-        background: var(--progress-bg); border: 3px solid var(--progress-line); border-radius: 18px;
-        box-shadow: var(--shadow); padding: 18px 20px; margin-bottom: 14px;
-      }
-      @media (prefers-color-scheme: dark) {
-        .progress-box { border-width: 1.5px; }
+        padding: 6px 2px 0; margin-bottom: 14px;
       }
       /* 進捗の見出し（「○○本中 ○○本見ました」）の文字色は --cele。
          --cele は「探す」ボタンと同じローズに統一したので、見出しも
@@ -953,7 +966,7 @@
       .progress-text { font-weight: 900; font-size: 1.22rem; color: var(--cele); }
       html.mode-simple .progress-text { font-size: 1.34rem; }
       /* 残りの本数は言葉では書かず、バーの空いている部分（影の部分）に数字だけを小さく入れる */
-      .bar { position: relative; height: 30px; border-radius: 999px; background: var(--surface); border: 2px solid var(--pink-strong); margin-top: 10px; overflow: hidden; }
+      .bar { position: relative; height: 30px; border-radius: 999px; background: var(--surface-2); margin-top: 10px; overflow: hidden; }
       .bar > div { height: 100%; background: var(--pink-strong); border-radius: 999px; transition: width .3s ease; }
       .bar-rest-num {
         position: absolute; top: 0; bottom: 0; right: 0;
@@ -1222,21 +1235,39 @@
       .list-tools { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; align-items: center; }
       .chip {
         font: inherit; font-size: .88rem; font-weight: 700; cursor: pointer;
-        background: var(--surface); color: var(--ink);
-        border: 1.5px solid var(--line); border-radius: 999px; padding: 6px 16px; min-height: 40px;
+        background: var(--surface-2); color: var(--ink);
+        border: none; border-radius: 999px; padding: 6px 16px; min-height: 40px;
       }
-      .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+      .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
       .search-box { flex: 1 1 260px; display: flex; gap: 8px; align-items: center; margin: 0; }
-      /* 検索枠は、押す前からピンクの太い枠で囲んで目立たせる（押したときだけ太くなるのでは見つけにくい） */
+      /* 検索枠は、押す前からピンクの枠で囲んで目立たせる（押したときだけ
+         太くなるのでは見つけにくい）。線を減らす中でも、入力できる場所
+         だけは枠を残す。太さは3pxから2pxに落とす（メモ87） */
       .search-box input {
         flex: 1 1 auto; min-width: 0; width: 100%; font: inherit; font-size: 1rem; color: var(--ink);
-        background: var(--surface); border: 3px solid var(--rose); border-radius: 999px;
+        background: var(--surface); border: 2px solid var(--rose); border-radius: 999px;
         padding: 8px 16px; min-height: 44px;
+      }
+      /* かんたんモードの言葉検索（メモ89）。見た・見てない・全部の
+         一覧の上にだけ出し、説明は短い一行だけにして、文字が大きい
+         人のスクロール距離を長くしない。入力欄とボタンは大きくする */
+      .simple-search { display: none; margin: 0 0 16px; }
+      html.mode-simple .simple-search { display: block; }
+      html.mode-simple .simple-search[hidden] { display: none; }
+      .simple-search-lead { font-weight: 900; font-size: 1.02rem; line-height: 1.55; margin: 0 0 8px; }
+      .simple-search-box { flex: none; }
+      .simple-search-box input { font-size: 1.08rem; min-height: 58px; padding: 10px 18px; }
+      .simple-search-box .search-btn { font-size: 1.05rem; min-height: 58px; padding: 10px 24px; }
+      html.mode-simple #listHead { margin-top: 6px; }
+      .simple-search-clear {
+        flex: none; font: inherit; font-size: 1rem; font-weight: 900; cursor: pointer;
+        background: var(--surface-2); color: var(--ink); border: none;
+        border-radius: 999px; padding: 10px 18px; min-height: 58px;
       }
       .search-box input::placeholder { color: var(--ink-soft); }
       .search-btn {
         flex: none; font: inherit; font-size: .95rem; font-weight: 900; cursor: pointer;
-        background: var(--rose); color: #fff; border: 2px solid var(--rose);
+        background: var(--rose); color: #fff; border: none;
         border-radius: 999px; padding: 8px 22px; min-height: 44px;
       }
       @media (prefers-color-scheme: dark) { .search-btn { color: #2a1d22; } }
@@ -1249,10 +1280,10 @@
         font-size: .92rem; font-weight: 700; line-height: 1.6;
       }
       .scope-banner .scope-clear-btn { background: var(--surface); flex: none; }
-      /* 絞り込み中のお知らせ帯も、暗い画面では地を透明にして
-         水色の枠だけをはっきり出す（メモ78） */
+      /* 絞り込み中のお知らせ帯も、暗い画面では枠ではなく
+         薄く透かした水色の地で出す（メモ78・87） */
       @media (prefers-color-scheme: dark) {
-        .scope-banner { background: transparent; border: 1.5px solid var(--sky); }
+        .scope-banner { background: rgba(84, 181, 242, .15); }
       }
 
       .vlist { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
@@ -1260,7 +1291,7 @@
          本文をボタン列の横に置くと、狭い画面で文字の列が細くなり1語ずつ改行して縦に伸びてしまうため、
          タイトルと説明は必ずカードの幅いっぱいに広げる */
       .vitem {
-        background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+        background: var(--surface); border-radius: 14px;
         box-shadow: var(--shadow); padding: 12px 14px;
         display: grid; align-items: start; column-gap: 12px; row-gap: 4px;
         grid-template-columns: auto 1fr auto;
@@ -1277,7 +1308,7 @@
       .v-thumb { grid-area: thumb; flex: none; width: 132px; position: relative; display: block; }
       .v-thumb img {
         width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block;
-        border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2);
+        border-radius: 10px; background: var(--surface-2);
       }
       .v-title a { color: inherit; text-decoration: none; }
       .v-title a:hover { color: var(--rose); text-decoration: underline; }
@@ -1302,16 +1333,19 @@
       }
       /* 見た／お気に入り／後で見る は大きさをそろえる（メモ71）。
          一番細かった「後で見る」の寸法（.88rem・padding 8px 10px）に合わせる */
+      /* 見た／お気に入り／後で見るは、枠で囲まず一段濃い面の色で
+         ボタンだと分かるようにする（メモ87）。押した状態は色の地で示し、
+         お気に入りの金の輝きだけは枠の光を残す */
       .watch-btn {
         flex: none; font: inherit; font-weight: 900; font-size: .88rem; cursor: pointer;
         min-width: 92px; min-height: 44px; border-radius: 999px; padding: 8px 10px;
-        background: var(--surface); color: var(--ink-soft); border: 2px solid var(--line);
+        background: var(--surface-2); color: var(--ink); border: none;
       }
-      .watch-btn[aria-pressed="true"] { background: var(--mint-bg); color: var(--mint-ink); border-color: var(--mint-line); }
+      .watch-btn[aria-pressed="true"] { background: var(--mint-bg); color: var(--mint-ink); }
       .watch-btn.mini { min-width: 0; min-height: 36px; font-size: .8rem; padding: 4px 8px; width: 100%; }
       .v-actions { grid-area: actions; flex: none; display: flex; flex-direction: column; gap: 6px; align-items: stretch; }
       .v-actions .watch-btn, .v-actions .fav-btn, .v-actions .later-btn { width: 100%; }
-      .fav-btn { flex: none; font: inherit; font-weight: 900; font-size: .88rem; cursor: pointer; min-width: 92px; min-height: 44px; border-radius: 999px; padding: 8px 10px; background: var(--surface); color: var(--ink-soft); border: 2px solid var(--line); }
+      .fav-btn { flex: none; font: inherit; font-weight: 900; font-size: .88rem; cursor: pointer; min-width: 92px; min-height: 44px; border-radius: 999px; padding: 8px 10px; background: var(--surface-2); color: var(--ink); border: none; }
       /* 押した状態のお気に入りボタンの枠は、平坦な金一色だと黄土色に
          見えるため、--gold-frame の金属光沢（ゴールド→白→ゴールド）を
          枠にだけ流す。地は --amber-soft のまま重ねる（padding-box /
@@ -1326,9 +1360,9 @@
         box-shadow: 0 0 12px rgba(255, 196, 40, .45);
       }
       .fav-btn.mini { min-width: 0; min-height: 36px; font-size: .8rem; padding: 4px 8px; width: 100%; }
-      .later-btn { flex: none; font: inherit; font-weight: 900; font-size: .88rem; cursor: pointer; min-width: 92px; min-height: 44px; border-radius: 999px; padding: 8px 10px; background: var(--surface); color: var(--ink-soft); border: 2px solid var(--line); }
-      .later-btn[aria-pressed="true"] { background: var(--sky-soft); color: var(--sky); border-color: var(--sky); }
-      @media (prefers-color-scheme: dark) { .later-btn[aria-pressed="true"] { background: #17384f; color: #bfe6ff; border-color: #54b5f2; } }
+      .later-btn { flex: none; font: inherit; font-weight: 900; font-size: .88rem; cursor: pointer; min-width: 92px; min-height: 44px; border-radius: 999px; padding: 8px 10px; background: var(--surface-2); color: var(--ink); border: none; }
+      .later-btn[aria-pressed="true"] { background: var(--sky-soft); color: var(--sky); }
+      @media (prefers-color-scheme: dark) { .later-btn[aria-pressed="true"] { background: #17384f; color: #bfe6ff; } }
       .later-btn.mini { min-width: 0; min-height: 36px; font-size: .8rem; padding: 4px 8px; width: 100%; }
       /* お気に入りの星マーク（☆／★）は「星といえば黄色」で一目で
          分かるよう、星の字だけを明るい黄色にする。絵文字の星のように
@@ -1338,13 +1372,13 @@
       .fav-star { color: var(--gold); font-size: 1.45em; line-height: 1; text-shadow: 0 0 2px rgba(240, 140, 0, .4); }
       .s-actions { display: flex; flex-direction: column; gap: 6px; }
       .fav-help { background: var(--amber-soft); border-radius: 12px; padding: 12px 14px; font-size: .92rem; line-height: 1.7; margin: 8px 0 0; color: var(--ink); }
-      /* 暗い画面では帯の地色を付けず透明にし、金の枠だけを
-         はっきり出す（メモ78）。暗くした地は濁って見えるため */
-      @media (prefers-color-scheme: dark) { .fav-help { background: transparent; border: 1.5px solid var(--amber); } }
+      /* 暗い画面では金の枠ではなく、金を薄く透かした地で出す
+         （メモ78・87）。暗くした地は濁って見えるため */
+      @media (prefers-color-scheme: dark) { .fav-help { background: rgba(255, 196, 40, .13); } }
       .fav-help strong { font-weight: 900; }
       html.mode-simple .fav-help { font-size: 1rem; }
-      .sched .sched-note { margin: 14px 0 0; padding: 12px 14px; background: var(--sky-soft); border: 1.5px solid var(--sky); border-radius: 12px; font-size: .92rem; font-weight: 700; color: var(--ink); }
-      @media (prefers-color-scheme: dark) { .sched .sched-note { background: transparent; border-color: #54b5f2; } }
+      .sched .sched-note { margin: 14px 0 0; padding: 12px 14px; background: var(--sky-soft); border-radius: 12px; font-size: .92rem; font-weight: 700; color: var(--ink); }
+      @media (prefers-color-scheme: dark) { .sched .sched-note { background: rgba(84, 181, 242, .15); } }
       /* お気に入りにした動画カードの枠も、ボタンと同じ金属光沢の金枠にする。
          平坦な一色の金枠が、特に暗い画面で黄土色に感じるとの声への対策 */
       .vitem.favorite {
@@ -1352,24 +1386,24 @@
         background: linear-gradient(var(--surface), var(--surface)) padding-box, var(--gold-frame) border-box;
       }
       .more-wrap { text-align: center; margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
-      .collapse-btn { font: inherit; font-weight: 900; font-size: .95rem; cursor: pointer; background: var(--surface); color: var(--ink-soft); border: 2px solid var(--line); border-radius: 999px; padding: 10px 22px; min-height: 48px; }
+      .collapse-btn { font: inherit; font-weight: 900; font-size: .95rem; cursor: pointer; background: var(--surface-2); color: var(--ink); border: none; border-radius: 999px; padding: 10px 22px; min-height: 48px; }
       .filter-group { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-      .filter-btn[aria-pressed="true"] { background: var(--mint-bg); border-color: var(--mint-line); color: var(--mint-ink); }
+      .filter-btn[aria-pressed="true"] { background: var(--mint-bg); color: var(--mint-ink); }
       .reset-area { margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--line); }
       /* 「見た」を全部消す操作は、必要な人だけがページの一番下で使うものとして置く */
       .reset-area.bottom { margin-top: 30px; padding-top: 0; border-top: none; text-align: center; }
       .reset-area.bottom .reset-btn { opacity: .85; }
       .reset-area.bottom .reset-confirm { text-align: left; margin-top: 10px; }
-      .reset-btn { font: inherit; font-size: .88rem; font-weight: 700; cursor: pointer; background: var(--surface); color: var(--rose); border: 1.5px solid var(--rose); border-radius: 999px; padding: 6px 16px; min-height: 44px; }
+      .reset-btn { font: inherit; font-size: .88rem; font-weight: 700; cursor: pointer; background: var(--rose-soft); color: var(--rose-ink); border: none; border-radius: 999px; padding: 6px 16px; min-height: 44px; }
       .reset-confirm { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; background: var(--rose-soft); border-radius: 12px; padding: 14px; }
       @media (prefers-color-scheme: dark) {
-        .reset-confirm { background: transparent; border: 1.5px solid var(--rose); }
+        .reset-confirm { background: rgba(239, 157, 180, .16); }
       }
       .reset-confirm-text { font-weight: 700; font-size: .95rem; flex: 1 1 100%; }
       .reset-btn.danger { background: var(--rose); color: #fff; }
       @media (prefers-color-scheme: dark) { .reset-btn.danger { color: #2a1d22; } }
-      .reset-btn.cancel { background: var(--surface); color: var(--ink); border-color: var(--line); }
-      .sched-entry { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 16px 18px; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; }
+      .reset-btn.cancel { background: var(--surface-2); color: var(--ink); }
+      .sched-entry { background: var(--surface); border-radius: 16px; box-shadow: var(--shadow); padding: 16px 18px; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; }
       .sched-entry .se-text { font-size: .95rem; }
       .sched-entry .se-text strong { font-weight: 900; }
       html.mode-simple .filter-group .chip, html.mode-simple .reset-btn { min-height: 56px; font-size: 1rem; padding-left: 20px; padding-right: 20px; width: 100%; }
@@ -1379,27 +1413,27 @@
       html.mode-simple .sched-entry .open-btn { width: 100%; }
       .more-btn {
         font: inherit; font-weight: 900; font-size: .95rem; cursor: pointer;
-        background: var(--surface); color: var(--rose);
-        border: 2px solid var(--rose); border-radius: 999px; padding: 10px 28px; min-height: 48px;
+        background: var(--rose-soft); color: var(--rose-ink);
+        border: none; border-radius: 999px; padding: 10px 28px; min-height: 48px;
       }
       /* ---------- ページ送り（前へ／次へ＋○／○ページ） ---------- */
       .pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin-top: 20px; }
       .pager-btn {
         font: inherit; font-weight: 900; font-size: 1rem; cursor: pointer;
-        background: var(--rose); color: #fff; border: 2px solid var(--rose);
+        background: var(--rose); color: #fff; border: none;
         border-radius: 999px; padding: 12px 22px; min-height: 56px;
         box-shadow: var(--shadow);
       }
       @media (prefers-color-scheme: dark) { .pager-btn { color: #2a1d22; } }
-      .pager-btn.jump { background: var(--surface); color: var(--rose); }
-      .pager-btn[disabled] { background: var(--surface); color: var(--ink-soft); border-color: var(--line); cursor: default; opacity: .55; box-shadow: none; }
+      .pager-btn.jump { background: var(--rose-soft); color: var(--rose-ink); }
+      .pager-btn[disabled] { background: var(--surface-2); color: var(--ink-soft); cursor: default; opacity: .55; box-shadow: none; }
       .pager-info { font-weight: 900; font-size: 1.05rem; white-space: nowrap; flex: 1 1 100%; text-align: center; }
       html.mode-simple .pager-btn { min-height: 62px; font-size: 1.08rem; padding-left: 20px; padding-right: 20px; }
       html.mode-simple .pager-info { font-size: 1.15rem; }
 
       .empty-msg {
         text-align: center; color: var(--ink-soft); padding: 28px 12px;
-        background: var(--surface); border: 1px dashed var(--line); border-radius: 14px;
+        background: var(--surface); border-radius: 14px;
       }
 
       footer { margin-top: 44px; text-align: center; color: var(--ink-soft); font-size: .85rem; }
@@ -1451,7 +1485,8 @@
         .subscribe-btn { min-height: 76px; }
       }
       /* ---------- ポケットの入口ボタン（かんたんモード） ---------- */
-      .pocket-btn { border-style: dashed; border-width: 2.5px; }
+      /* ポケットは破線の枠ではなく、淡いローズの地で分ける（メモ87） */
+      .pocket-btn { background: var(--rose-soft); }
       .pocket-btn .pocket-sub, .know-btn .know-sub { display: block; font-size: .88rem; font-weight: 700; color: var(--ink-soft); margin-top: 2px; }
       /* かんたんモードの「知る」（メモ61）：投稿時間・お着替え・
          はじめての方へ・困った時 を入口に並べず、「知る」を押した
@@ -1473,7 +1508,7 @@
       .simple-first-back { margin: 0 0 14px; }
       /* ---------- 困った時：1画面1メッセージ、絵と短い一文 ---------- */
       .trouble-card {
-        background: var(--surface); border: 2px solid var(--line); border-radius: 20px;
+        background: var(--surface); border-radius: 20px;
         box-shadow: var(--shadow); padding: 26px 20px; margin: 0 0 22px; text-align: center;
       }
       .trouble-card .trouble-msg { font-weight: 900; font-size: 1.3rem; line-height: 1.6; margin: 16px 0 6px; }
@@ -1488,7 +1523,7 @@
       .playlist-btn {
         display: flex; align-items: center; gap: 14px;
         background: #241d20; color: #fff; text-decoration: none;
-        border: 2px solid #241d20; border-radius: 16px;
+        border: none; border-radius: 16px;
         padding: 14px 18px; min-height: 64px; box-shadow: var(--shadow);
         font-weight: 900; font-size: 1.12rem; line-height: 1.5; text-align: left;
       }
@@ -1517,7 +1552,7 @@
       .learn-card .trouble-sub { font-size: 1.05rem; margin-top: 8px; }
       html.mode-simple .learn-card .trouble-sub { font-size: 1.12rem; }
       /* ---------- 設定（くわしいモードのみ） ---------- */
-      .settings-box { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 20px 18px; }
+      .settings-box { background: var(--surface); border-radius: 16px; box-shadow: var(--shadow); padding: 20px 18px; }
       .settings-item { padding: 14px 0; border-top: 1px dashed var(--line); }
       .settings-item:first-child { border-top: none; padding-top: 0; }
       .settings-item .reset-btn { min-height: 52px; font-size: .98rem; padding-left: 22px; padding-right: 22px; }
@@ -1530,8 +1565,8 @@
       .transfer-text { margin: 0 0 12px; font-size: .95rem; line-height: 1.7; }
       .transfer-btn {
         font: inherit; font-size: .98rem; font-weight: 900; cursor: pointer;
-        background: var(--surface); color: var(--rose);
-        border: 2px solid var(--rose); border-radius: 999px;
+        background: var(--rose-soft); color: var(--rose-ink);
+        border: none; border-radius: 999px;
         padding: 8px 22px; min-height: 52px; margin: 0 8px 10px 0;
       }
       .transfer-btn.primary { background: var(--rose); color: #fff; }
@@ -1540,7 +1575,7 @@
         display: block; width: 100%; box-sizing: border-box;
         font: inherit; font-size: .82rem; line-height: 1.5;
         color: var(--ink); background: var(--bg);
-        border: 1.5px solid var(--line); border-radius: 12px;
+        border: 2px solid var(--rose); border-radius: 12px;
         padding: 10px 12px; margin: 0 0 10px; resize: vertical;
         word-break: break-all;
       }
@@ -1685,9 +1720,6 @@
         <div class="simple-nav simple-only panel-off" id="simplePanelWatch" role="group" aria-label="見たい動画を選ぶ">
           <button type="button" class="panel-back-btn" data-simple-goto="top" id="simpleBackWatch">← もどる</button>
           <h3 class="subhead" id="simpleWatchHead">どれを見ますか？</h3>
-          <div class="simple-recent" id="simpleRecentBox">
-            <button type="button" class="recent-big-btn" id="simpleRecentBtn"></button>
-          </div>
           <button type="button" class="big-nav-btn" data-simple-nav="new" id="simpleNavNew">新しい動画 →</button>
           <button type="button" class="big-nav-btn" data-simple-mood="iyashi" id="simpleMoodIyashi">朝と夜の動画（おはよう・おやすみ）</button>
           <button type="button" class="big-nav-btn" data-simple-nav="store" id="simpleNavStore">ストア動画 →</button>
@@ -1703,6 +1735,11 @@
           <button type="button" class="big-nav-btn primary" data-simple-nav="check" id="simpleNavCheck">見てない動画を探す →</button>
           <button type="button" class="big-nav-btn" data-simple-nav="all" id="simpleNavAll">全部の動画から探す →</button>
           <button type="button" class="big-nav-btn" data-simple-nav="watched" id="simpleNavWatched">見た動画を探す →</button>
+          <!-- さっき見ていた動画は「動画を探す」側に置く（メモ88）。
+               「動画を見る」のメニューが多すぎたため移動した -->
+          <div class="simple-recent" id="simpleRecentBox">
+            <button type="button" class="recent-big-btn" id="simpleRecentBtn"></button>
+          </div>
         </div>
       </div>
 
@@ -1714,6 +1751,16 @@
         </div>
         <div class="sec-head step-hide"><span class="sec-num">1</span><h2 id="h-check">動画を探す</h2></div>
         <div class="dpage on" id="dSearch">
+        <!-- かんたんモードの言葉検索（メモ89）。見た・見てない・全部の
+             一覧のときだけ、JSが表示する。説明は一行だけ -->
+        <div class="simple-search" id="simpleSearch" hidden>
+          <p class="simple-search-lead" id="simpleSearchLead">この一覧の中で、言葉で探せます。</p>
+          <form class="search-box simple-search-box" id="simpleSearchForm" role="search">
+            <input type="search" id="simpleQuery" enterkeyhint="search" autocomplete="off" placeholder="例：こげまるちゃん" aria-label="この一覧の中で、タイトルと説明文で探す" />
+            <button type="submit" class="search-btn" id="simpleSearchBtn">探す</button>
+            <button type="button" class="simple-search-clear" id="simpleSearchClear" hidden>消す</button>
+          </form>
+        </div>
         <p class="sec-lead step-hide" id="leadCheck">全1,601本を掲載しています。<br /><span class="yt-open-note">写真かタイトルを押すと、YouTubeで開きます。</span></p>
         <h3 class="subhead detailed-only" id="searchHead">言葉で探す</h3>
         <p class="sub-lead detailed-only" id="searchLead">タイトルだけでなく、説明文の中の言葉でも探せます。</p>
@@ -3088,7 +3135,7 @@
       }
 
       /* かんたんモードの大きなボタン「さっき見ていた動画」の中身。
-         トップには置かず「動画を見る」の画面の中に置き（メモ68）、
+         トップには置かず「動画を探す」の画面の中に置き（メモ68・88）、
          履歴の有無にかかわらず常時表示する。
          一番新しい1件があればその写真とタイトルを出し、押すと履歴ページが
          開く（ページの一番上に、その1件が大きく出る） */
@@ -3447,6 +3494,8 @@
           }
         }
 
+        /* かんたんモードの言葉検索欄の表示と中身をそろえる（メモ89） */
+        syncSimpleSearch();
         /* 一覧の上に、その種類の「続けて再生」ボタン（メモ72） */
         renderPlaylistBox();
 
@@ -3480,7 +3529,14 @@
 
         var em = document.getElementById("emptyMsg");
         if (vis.length === 0) {
-          if (state.watchedFilter === "favorites") {
+          /* 検索語があるときは、見た一覧の中でも「その言葉では
+             見つからなかった」と伝える（見た動画自体が無いわけでは
+             ないため。メモ89） */
+          if (state.query.trim()) {
+            em.textContent = state.lang === "en"
+              ? "No videos matched “" + state.query.trim() + "”. Try a different word."
+              : "「" + state.query.trim() + "」に合う動画が見つかりませんでした。言葉を変えて探してみてください。";
+          } else if (state.watchedFilter === "favorites") {
             em.textContent = L("emptyFav");
             paintFavStars(em);
           } else if (state.watchedFilter === "later") {
@@ -3491,10 +3547,6 @@
             em.textContent = L("emptyStory");
           } else if (state.onlyEnglish && mine.filter(function (v) { return v.en; }).length === 0) {
             em.textContent = L("emptyEn");
-          } else if (state.query.trim()) {
-            em.textContent = state.lang === "en"
-              ? "No videos matched “" + state.query.trim() + "”. Try a different word."
-              : "「" + state.query.trim() + "」に合う動画が見つかりませんでした。言葉を変えて探してみてください。";
           } else {
             em.textContent = L("emptyDone");
           }
@@ -3548,6 +3600,8 @@
         { id: "searchHead", ja: "言葉で探す", en: "Search by words" },
         { id: "searchLead", ja: "タイトルだけでなく、説明文の中の言葉でも探せます。", en: "You can search the words in the descriptions too, not just the titles." },
         { id: "searchBtn", ja: "探す", en: "Search" },
+        { id: "simpleSearchBtn", ja: "探す", en: "Search" },
+        { id: "simpleSearchClear", ja: "消す", en: "Clear" },
         { id: "h-sched", ja: "いつ、何が投稿される？", en: "When is each video posted?" },
         { id: "schedLead", ja: "毎日の動画と、週3回のまとめ動画のスケジュールです。", en: "The schedule for the daily videos and the three weekly compilations." },
         { id: "schedHint", ja: "色のついたボタンを押すと、その種類の動画に移動します。", en: "Tap a colored button to jump to that kind of video." },
@@ -3916,6 +3970,11 @@
            ストアの子の名前でも探せることが分かる例にする */
         q.placeholder = en ? "e.g. Kogemaru" : "例：こげまるちゃん";
         q.setAttribute("aria-label", en ? "Search titles and descriptions" : "タイトルと説明文で探す");
+        var sq = document.getElementById("simpleQuery");
+        if (sq) {
+          sq.placeholder = en ? "e.g. Kogemaru" : "例：こげまるちゃん";
+          sq.setAttribute("aria-label", en ? "Search this list by titles and descriptions" : "この一覧の中で、タイトルと説明文で探す");
+        }
         if (typeof updateModeButtons === "function") updateModeButtons();
         renderPersonas();
         renderWeek();
@@ -3967,6 +4026,42 @@
            メニューの色は「探す」のまま（検索結果は「全部の動画」ではないため） */
         if (state.mode === "detailed") showScopedList("search");
         scrollToList();
+        navPush();
+      });
+      /* かんたんモードの言葉検索（メモ89）。入力するそばから
+         いまの一覧の中で絞り込み、「探す」で確定して結果の先頭へ。
+         「消す」で検索語だけを外し、元の一覧に戻る */
+      document.getElementById("simpleQuery").addEventListener("input", function () {
+        clearFavLinger();
+        state.query = this.value;
+        var qd = document.getElementById("query");
+        if (qd) qd.value = this.value;
+        state.page = 1;
+        renderList();
+      });
+      document.getElementById("simpleSearchForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        clearFavLinger();
+        var sq2 = document.getElementById("simpleQuery");
+        state.query = sq2.value;
+        var qd2 = document.getElementById("query");
+        if (qd2) qd2.value = sq2.value;
+        state.page = 1;
+        renderList();
+        sq2.blur();
+        scrollToList();
+        navPush();
+      });
+      document.getElementById("simpleSearchClear").addEventListener("click", function () {
+        clearFavLinger();
+        state.query = "";
+        var sq3 = document.getElementById("simpleQuery");
+        if (sq3) sq3.value = "";
+        var qd3 = document.getElementById("query");
+        if (qd3) qd3.value = "";
+        state.page = 1;
+        renderList();
+        if (sq3 && sq3.focus) { try { sq3.focus({ preventScroll: true }); } catch (e) { sq3.focus(); } }
         navPush();
       });
       /* ---------- ページ送り（前へ／次へ） ----------
@@ -4629,7 +4724,35 @@
         shorts: { ja: "ショート", en: "Shorts" }
       };
       var stepKind = null;
+      /* かんたんモードの言葉検索（メモ89）：見た・見てない・全部の
+         一覧のときだけ出す。検索そのものは既存の仕組み
+         （タイトルと説明文の両方に当たる state.query）を使い、
+         いまの一覧の絞り込み（見た／見てない）の中で探す。
+         入力欄は、くわしくモードの検索欄と中身をそろえる。
+         入力中の欄は書き換えない（日本語入力の変換を邪魔しないため） */
+      function syncSimpleSearch() {
+        var box = document.getElementById("simpleSearch");
+        if (!box) return;
+        var kind = (typeof stepKind !== "undefined") ? stepKind : null;
+        var show = state.mode === "simple" && (kind === "check" || kind === "all" || kind === "watched");
+        box.hidden = !show;
+        if (!show) return;
+        var lead = document.getElementById("simpleSearchLead");
+        if (lead) {
+          var en = state.lang === "en";
+          lead.textContent = kind === "check"
+            ? (en ? "Search the unwatched videos by words." : "見てない動画の中で、言葉で探せます。")
+            : kind === "watched"
+              ? (en ? "Search the watched videos by words." : "見た動画の中で、言葉で探せます。")
+              : (en ? "Search all videos by words." : "全部の動画の中で、言葉で探せます。");
+        }
+        var input = document.getElementById("simpleQuery");
+        if (input && document.activeElement !== input && input.value !== state.query) input.value = state.query;
+        var clear = document.getElementById("simpleSearchClear");
+        if (clear) clear.hidden = !state.query;
+      }
       function refreshStepBar() {
+        syncSimpleSearch();
         var el = document.getElementById("simpleStepNow");
         if (!el) return;
         var L = STEP_LABELS[stepKind];
