@@ -420,6 +420,40 @@
       .big-nav-btn:hover, .big-mood-btn:hover { background: var(--rose-soft); }
       a.big-nav-btn { display: block; text-decoration: none; }
       .big-nav-btn[aria-pressed="true"], .big-mood-btn[aria-pressed="true"] { background: var(--rose-soft); }
+      /* かんたんモードの大きなボタンには絵のマークを付ける（メモ90）。
+         文字ばかり並ぶと指が覚えられないため、左に大きな絵のタイルを
+         置き、種類ごとに絵と地の色を固定する。同じ行き先は、どの
+         画面でも同じ絵（困った時＝⚠️、後で見る＝🕐、再生リストも
+         同じ絵）にして、絵で覚えてパッと行けるようにする。
+         タイルと絵はpx固定：文字を最大にしても絵が膨らんで
+         はみ出さず、文字の方がタイルの右で折り返す */
+      .big-nav-btn.mark-btn { display: flex; align-items: center; gap: 14px; padding: 12px 16px; }
+      .nav-mark { flex: none; width: 68px; height: 56px; border-radius: 14px; display: inline-flex; align-items: center; justify-content: center; font-size: 30px; line-height: 1; }
+      .nav-mark.duo { font-size: 23px; }
+      .nav-mark.new-mark { background: #bf3b5d; color: #fff; font-size: 19px; font-weight: 900; letter-spacing: .06em; }
+      .mk-rose { background: var(--rose-soft); }
+      .mk-sky { background: var(--sky-soft); }
+      .mk-night { background: var(--night-soft); }
+      .mk-amber { background: var(--amber-soft); }
+      .mk-green { background: var(--green-soft); }
+      .mk-wisteria { background: var(--wisteria-soft); }
+      .mk-teal { background: var(--teal-soft); }
+      .mk-anim { background: var(--anim-pill-soft); }
+      .mk-short { background: var(--short-soft); }
+      .mk-surface { background: var(--surface); }
+      .mk-gold { background: var(--gold-frame); }
+      .mk-duo { background: linear-gradient(90deg, var(--sky-soft) 0 50%, var(--night-soft) 50% 100%); }
+      .nav-label { flex: 1 1 auto; min-width: 0; overflow-wrap: break-word; }
+      @media (min-width: 1200px) {
+        .nav-mark { width: 84px; height: 68px; font-size: 38px; }
+        .nav-mark.duo { font-size: 29px; }
+        .nav-mark.new-mark { font-size: 23px; }
+      }
+      @media (min-width: 1700px) {
+        .nav-mark { width: 96px; height: 78px; font-size: 44px; }
+        .nav-mark.duo { font-size: 33px; }
+        .nav-mark.new-mark { font-size: 26px; }
+      }
       .big-mood-btn { font-size: 1.1rem; background: var(--surface); }
       html.mode-simple body { font-size: 1.125rem; } /* 18px相当。px固定だとスマホの文字サイズ設定に追随しない（メモ59） */
       html.mode-simple .wrap { max-width: 640px; }
@@ -1538,6 +1572,10 @@
         border-left: 14px solid #fff; border-top: 9px solid transparent; border-bottom: 9px solid transparent;
       }
       .playlist-btn .pl-text { min-width: 0; overflow-wrap: break-word; }
+      /* 再生リストのボタンにも、動画を見るボタンと同じ絵を付ける
+         （メモ90）。朝まとめ＝☀️🎁、夜まとめ＝🌙🎁のように、
+         まとめの絵に朝・夜の絵を添えて見分けられるようにする */
+      .playlist-btn .pl-mark { font-size: 1.3em; margin-right: .4em; vertical-align: -.08em; }
       .playlist-btn .pl-sub { display: block; font-size: .88rem; font-weight: 700; color: #f3d9e2; margin-top: 2px; }
       html.mode-simple .playlist-btn { font-size: 1.18rem; min-height: 72px; }
       /* 投稿時間ページの続けて再生ボタン（メモ72） */
@@ -1682,7 +1720,7 @@
         <div class="d-menu-row">
           <span class="d-menu-group" id="dMenuGroupMine">自分のもの</span>
           <button type="button" class="d-menu-btn" data-dpage="fav" id="dMenuFav" aria-pressed="false">★ お気に入り</button>
-          <button type="button" class="d-menu-btn" data-dpage="later" id="dMenuLater" aria-pressed="false">後で見る</button>
+          <button type="button" class="d-menu-btn" data-dpage="later" id="dMenuLater" aria-pressed="false">🕐 後で見る</button>
           <button type="button" class="d-menu-btn" data-open-view="recent" id="dMenuRecent" aria-pressed="false">さっき見ていた動画</button>
         </div>
         <div class="d-menu-row">
@@ -1694,7 +1732,7 @@
         </div>
         <div class="d-menu-row">
           <span class="d-menu-group" id="dMenuGroupTrouble">困った時</span>
-          <button type="button" class="d-menu-btn" data-open-view="trouble" id="dMenuTrouble" aria-pressed="false">困った時</button>
+          <button type="button" class="d-menu-btn" data-open-view="trouble" id="dMenuTrouble" aria-pressed="false">⚠️ 困った時</button>
           <button type="button" class="d-menu-btn" data-open-view="mother" id="dMenuMother" aria-pressed="false">❄️ お母さん用</button>
         </div>
       </nav>
@@ -1703,38 +1741,38 @@
       <div class="simple-only" id="simpleHome">
         <h3 class="subhead" id="simpleNavHead">何をしますか？</h3>
         <div class="simple-nav simple-only" id="simplePanelTop" role="group" aria-label="したいことを選ぶ">
-          <button type="button" class="big-nav-btn" data-simple-goto="watch" id="simpleGoWatch">動画を見る →</button>
-          <button type="button" class="big-nav-btn" data-simple-goto="check" id="simpleGoCheck">動画を探す →</button>
-          <button type="button" class="big-nav-btn pocket-btn" data-open-view="pocket" id="simpleGoPocket">ポケット →<span class="pocket-sub" id="simplePocketSub">後で見る・お気に入り・困った時</span></button>
-          <button type="button" class="big-nav-btn know-btn" data-simple-goto="know" id="simpleGoKnow">知る →<span class="know-sub" id="simpleKnowSub">投稿時間・お着替え・はじめての方へ</span></button>
-          <button type="button" class="big-nav-btn know-btn" data-open-view="learn" id="simpleGoLearn">最初に覚えよう →<span class="know-sub" id="simpleLearnSub">スキップ・いいね・閉じ方</span></button>
+          <button type="button" class="big-nav-btn mark-btn" data-simple-goto="watch" id="simpleGoWatch"><span class="nav-mark mk-rose" aria-hidden="true">📺</span><span class="nav-label">動画を見る →</span></button>
+          <button type="button" class="big-nav-btn mark-btn" data-simple-goto="check" id="simpleGoCheck"><span class="nav-mark mk-sky" aria-hidden="true">🔍</span><span class="nav-label">動画を探す →</span></button>
+          <button type="button" class="big-nav-btn mark-btn pocket-btn" data-open-view="pocket" id="simpleGoPocket"><span class="nav-mark mk-surface" aria-hidden="true">👝</span><span class="nav-label">ポケット →<span class="pocket-sub" id="simplePocketSub">後で見る・お気に入り・困った時</span></span></button>
+          <button type="button" class="big-nav-btn mark-btn know-btn" data-simple-goto="know" id="simpleGoKnow"><span class="nav-mark mk-amber" aria-hidden="true">💡</span><span class="nav-label">知る →<span class="know-sub" id="simpleKnowSub">投稿時間・お着替え・はじめての方へ</span></span></button>
+          <button type="button" class="big-nav-btn mark-btn know-btn" data-open-view="learn" id="simpleGoLearn"><span class="nav-mark mk-green" aria-hidden="true">🌱</span><span class="nav-label">最初に覚えよう →<span class="know-sub" id="simpleLearnSub">スキップ・いいね・閉じ方</span></span></button>
         </div>
         <div class="simple-nav simple-only panel-off" id="simplePanelKnow" role="group" aria-label="知る">
           <button type="button" class="panel-back-btn" data-simple-goto="top" id="simpleBackKnow">← もどる</button>
           <h3 class="subhead" id="simpleKnowHead">知る</h3>
-          <button type="button" class="big-nav-btn" id="openSchedule">投稿時間 →</button>
-          <button type="button" class="big-nav-btn" id="openOutfits">お着替えコーナー →</button>
-          <button type="button" class="big-nav-btn" id="simpleGoFirst">はじめての方へ →</button>
-          <button type="button" class="big-nav-btn" data-open-view="trouble" id="simpleKnowTrouble">困った時 →</button>
+          <button type="button" class="big-nav-btn mark-btn" id="openSchedule"><span class="nav-mark mk-sky" aria-hidden="true">🕐</span><span class="nav-label">投稿時間 →</span></button>
+          <button type="button" class="big-nav-btn mark-btn" id="openOutfits"><span class="nav-mark mk-anim" aria-hidden="true">👗</span><span class="nav-label">お着替えコーナー →</span></button>
+          <button type="button" class="big-nav-btn mark-btn" id="simpleGoFirst"><span class="nav-mark mk-green" aria-hidden="true">🔰</span><span class="nav-label">はじめての方へ →</span></button>
+          <button type="button" class="big-nav-btn mark-btn" data-open-view="trouble" id="simpleKnowTrouble"><span class="nav-mark mk-amber" aria-hidden="true">⚠️</span><span class="nav-label">困った時 →</span></button>
         </div>
         <div class="simple-nav simple-only panel-off" id="simplePanelWatch" role="group" aria-label="見たい動画を選ぶ">
           <button type="button" class="panel-back-btn" data-simple-goto="top" id="simpleBackWatch">← もどる</button>
           <h3 class="subhead" id="simpleWatchHead">どれを見ますか？</h3>
-          <button type="button" class="big-nav-btn" data-simple-nav="new" id="simpleNavNew">新しい動画 →</button>
-          <button type="button" class="big-nav-btn" data-simple-mood="iyashi" id="simpleMoodIyashi">朝と夜の動画（おはよう・おやすみ）</button>
-          <button type="button" class="big-nav-btn" data-simple-nav="store" id="simpleNavStore">ストア動画 →</button>
-          <button type="button" class="big-nav-btn" data-simple-nav="garden" id="simpleNavGarden">お庭動画 →</button>
-          <button type="button" class="big-nav-btn" data-simple-nav="matome" id="simpleNavMatome">まとめ動画 →</button>
-          <button type="button" class="big-nav-btn" data-simple-nav="animation" id="simpleNavAnim">アニメーション →</button>
-          <button type="button" class="big-nav-btn" data-simple-nav="shorts" id="simpleNavShort">ショート →</button>
-          <button type="button" class="big-nav-btn know-btn" data-open-view="playlists" id="simpleGoPlaylists">いっぱい見たい →<span class="know-sub" id="simplePlaylistsSub">種類を選ぶと、全部続けて見られます</span></button>
+          <button type="button" class="big-nav-btn mark-btn" data-simple-nav="new" id="simpleNavNew"><span class="nav-mark new-mark" aria-hidden="true">NEW</span><span class="nav-label">新しい動画 →</span></button>
+          <button type="button" class="big-nav-btn mark-btn" data-simple-mood="iyashi" id="simpleMoodIyashi"><span class="nav-mark mk-duo duo" aria-hidden="true">☀️🌙</span><span class="nav-label">朝と夜の動画（おはよう・おやすみ）</span></button>
+          <button type="button" class="big-nav-btn mark-btn" data-simple-nav="store" id="simpleNavStore"><span class="nav-mark mk-amber" aria-hidden="true">⭐</span><span class="nav-label">ストア動画 →</span></button>
+          <button type="button" class="big-nav-btn mark-btn" data-simple-nav="garden" id="simpleNavGarden"><span class="nav-mark mk-green" aria-hidden="true">🌿</span><span class="nav-label">お庭動画 →</span></button>
+          <button type="button" class="big-nav-btn mark-btn" data-simple-nav="matome" id="simpleNavMatome"><span class="nav-mark mk-rose" aria-hidden="true">🎁</span><span class="nav-label">まとめ動画 →</span></button>
+          <button type="button" class="big-nav-btn mark-btn" data-simple-nav="animation" id="simpleNavAnim"><span class="nav-mark mk-anim" aria-hidden="true">🌈</span><span class="nav-label">アニメーション →</span></button>
+          <button type="button" class="big-nav-btn mark-btn" data-simple-nav="shorts" id="simpleNavShort"><span class="nav-mark mk-short" aria-hidden="true">⚡</span><span class="nav-label">ショート →</span></button>
+          <button type="button" class="big-nav-btn mark-btn know-btn" data-open-view="playlists" id="simpleGoPlaylists"><span class="nav-mark mk-teal" aria-hidden="true">🔁</span><span class="nav-label">いっぱい見たい →<span class="know-sub" id="simplePlaylistsSub">種類を選ぶと、全部続けて見られます</span></span></button>
         </div>
         <div class="simple-nav simple-only panel-off" id="simplePanelCheck" role="group" aria-label="動画を探す">
           <button type="button" class="panel-back-btn" data-simple-goto="top" id="simpleBackCheck">← もどる</button>
           <h3 class="subhead" id="simpleCheckHead">どれを探しますか？</h3>
-          <button type="button" class="big-nav-btn primary" data-simple-nav="check" id="simpleNavCheck">見てない動画を探す →</button>
-          <button type="button" class="big-nav-btn" data-simple-nav="all" id="simpleNavAll">全部の動画から探す →</button>
-          <button type="button" class="big-nav-btn" data-simple-nav="watched" id="simpleNavWatched">見た動画を探す →</button>
+          <button type="button" class="big-nav-btn mark-btn primary" data-simple-nav="check" id="simpleNavCheck"><span class="nav-mark mk-surface" aria-hidden="true">👀</span><span class="nav-label">見てない動画を探す →</span></button>
+          <button type="button" class="big-nav-btn mark-btn" data-simple-nav="all" id="simpleNavAll"><span class="nav-mark mk-wisteria" aria-hidden="true">📚</span><span class="nav-label">全部の動画から探す →</span></button>
+          <button type="button" class="big-nav-btn mark-btn" data-simple-nav="watched" id="simpleNavWatched"><span class="nav-mark mk-green" aria-hidden="true">✅</span><span class="nav-label">見た動画を探す →</span></button>
           <!-- さっき見ていた動画は「動画を探す」側に置く（メモ88）。
                「動画を見る」のメニューが多すぎたため移動した -->
           <div class="simple-recent" id="simpleRecentBox">
@@ -1781,7 +1819,7 @@
             <button type="button" class="chip filter-btn" id="filterWatched" aria-pressed="false">見た動画を表示</button>
             <button type="button" class="chip filter-btn" id="filterUnwatched" aria-pressed="false">見てない動画を表示</button>
             <button type="button" class="chip filter-btn" id="filterFav" aria-pressed="false">★ お気に入りを表示</button>
-            <button type="button" class="chip filter-btn" id="filterLater" aria-pressed="false">後で見るを表示</button>
+            <button type="button" class="chip filter-btn" id="filterLater" aria-pressed="false">🕐 後で見るを表示</button>
           </div>
           <p class="fav-help" id="favHelp">あとで見たい動画は「後で見る」へ。ずっと大切な動画は★お気に入りへ。</p>
         </div>
@@ -1982,13 +2020,13 @@
             <p class="sched-play-head" id="schedPlayHead">再生リストに行く</p>
             <p class="sched-play-note" id="schedPlayNote">押すとYouTubeの再生リストが開いて、その種類の動画が全部、次々と続けて流れます。</p>
             <div class="sched-playlists">
-              <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLIT1JUj10cxLfXm1L71YiG4bmnF5_qfWy" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-text" id="schedPlayDiary">朝と夜の動画の再生リストに行く</span></a>
-              <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLIT1JUj10cxJnqoEZrfVlfrhgmaDB9K9d" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-text" id="schedPlayAsaMatome">朝まとめの再生リストに行く</span></a>
-              <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLIT1JUj10cxKlkZ22TCWRh7DPf5dJvx1i" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-text" id="schedPlayYoruMatome">夜まとめの再生リストに行く</span></a>
-              <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLIT1JUj10cxL17zaMZCHwsNrJefgfrHoH" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-text" id="schedPlayWeekMatome">1週間まとめの再生リストに行く</span></a>
-              <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLIT1JUj10cxIdS5U57QbNFDpV6IMggM-X" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-text" id="schedPlayStore">ストア動画の再生リストに行く</span></a>
-              <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLaEJ52HT9l_M" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-text" id="schedPlayGarden">お庭動画の再生リストに行く</span></a>
-              <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLIT1JUj10cxLJ7vqVRJ9UPeLyZjrtRExH" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-text" id="schedPlayAnim">アニメーションの再生リストに行く</span></a>
+              <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLIT1JUj10cxLfXm1L71YiG4bmnF5_qfWy" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-text"><span class="pl-mark" aria-hidden="true">☀️🌙</span><span id="schedPlayDiary">朝と夜の動画の再生リストに行く</span></span></a>
+              <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLIT1JUj10cxJnqoEZrfVlfrhgmaDB9K9d" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-text"><span class="pl-mark" aria-hidden="true">☀️🎁</span><span id="schedPlayAsaMatome">朝まとめの再生リストに行く</span></span></a>
+              <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLIT1JUj10cxKlkZ22TCWRh7DPf5dJvx1i" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-text"><span class="pl-mark" aria-hidden="true">🌙🎁</span><span id="schedPlayYoruMatome">夜まとめの再生リストに行く</span></span></a>
+              <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLIT1JUj10cxL17zaMZCHwsNrJefgfrHoH" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-text"><span class="pl-mark" aria-hidden="true">🎁</span><span id="schedPlayWeekMatome">1週間まとめの再生リストに行く</span></span></a>
+              <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLIT1JUj10cxIdS5U57QbNFDpV6IMggM-X" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-text"><span class="pl-mark" aria-hidden="true">⭐</span><span id="schedPlayStore">ストア動画の再生リストに行く</span></span></a>
+              <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLaEJ52HT9l_M" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-text"><span class="pl-mark" aria-hidden="true">🌿</span><span id="schedPlayGarden">お庭動画の再生リストに行く</span></span></a>
+              <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLIT1JUj10cxLJ7vqVRJ9UPeLyZjrtRExH" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-text"><span class="pl-mark" aria-hidden="true">🌈</span><span id="schedPlayAnim">アニメーションの再生リストに行く</span></span></a>
             </div>
             <p class="sched-note" id="schedNote">※ 上記の時間は目安です。都合により、投稿がずれたり、遅くなったりすることがあります。</p>
           </div>
@@ -2195,13 +2233,13 @@
           <div class="sec-head"><h2 id="playlistsHead">いっぱい見たい</h2></div>
           <p class="learn-lead" id="playlistsLead">種類を選ぶと、全部続けて見られます</p>
           <div class="playlist-box">
-            <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLIT1JUj10cxLfXm1L71YiG4bmnF5_qfWy" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-text"><span id="plDiary">朝と夜の動画を全部、続けて再生</span><span class="pl-sub" id="plDiarySub">おはようとおやすみが、次々と流れます</span></span></a>
-            <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLIT1JUj10cxJnqoEZrfVlfrhgmaDB9K9d" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-text"><span id="plAsaMatome">朝まとめを全部、続けて再生</span><span class="pl-sub" id="plAsaMatomeSub">朝のまとめが、次々と流れます</span></span></a>
-            <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLIT1JUj10cxKlkZ22TCWRh7DPf5dJvx1i" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-text"><span id="plYoruMatome">夜まとめを全部、続けて再生</span><span class="pl-sub" id="plYoruMatomeSub">夜のまとめが、次々と流れます</span></span></a>
-            <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLIT1JUj10cxL17zaMZCHwsNrJefgfrHoH" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-text"><span id="plWeekMatome">1週間まとめを全部、続けて再生</span><span class="pl-sub" id="plWeekMatomeSub">1週間のまとめが、次々と流れます</span></span></a>
-            <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLIT1JUj10cxIdS5U57QbNFDpV6IMggM-X" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-text"><span id="plStore">ストア動画を全部、続けて再生</span><span class="pl-sub" id="plStoreSub">ストアの子たちに、次々と会えます</span></span></a>
-            <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLaEJ52HT9l_M" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-text"><span id="plGarden">お庭動画を全部、続けて再生</span><span class="pl-sub" id="plGardenSub">🌿ころ＆もちとお庭のお散歩が、次々と流れます</span></span></a>
-            <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLIT1JUj10cxLJ7vqVRJ9UPeLyZjrtRExH" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-text"><span id="plAnim">アニメーションを全部、続けて再生</span><span class="pl-sub" id="plAnimSub">夢のアニメーションが、次々と流れます</span></span></a>
+            <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLIT1JUj10cxLfXm1L71YiG4bmnF5_qfWy" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-text"><span class="pl-mark" aria-hidden="true">☀️🌙</span><span id="plDiary">朝と夜の動画を全部、続けて再生</span><span class="pl-sub" id="plDiarySub">おはようとおやすみが、次々と流れます</span></span></a>
+            <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLIT1JUj10cxJnqoEZrfVlfrhgmaDB9K9d" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-text"><span class="pl-mark" aria-hidden="true">☀️🎁</span><span id="plAsaMatome">朝まとめを全部、続けて再生</span><span class="pl-sub" id="plAsaMatomeSub">朝のまとめが、次々と流れます</span></span></a>
+            <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLIT1JUj10cxKlkZ22TCWRh7DPf5dJvx1i" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-text"><span class="pl-mark" aria-hidden="true">🌙🎁</span><span id="plYoruMatome">夜まとめを全部、続けて再生</span><span class="pl-sub" id="plYoruMatomeSub">夜のまとめが、次々と流れます</span></span></a>
+            <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLIT1JUj10cxL17zaMZCHwsNrJefgfrHoH" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-text"><span class="pl-mark" aria-hidden="true">🎁</span><span id="plWeekMatome">1週間まとめを全部、続けて再生</span><span class="pl-sub" id="plWeekMatomeSub">1週間のまとめが、次々と流れます</span></span></a>
+            <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLIT1JUj10cxIdS5U57QbNFDpV6IMggM-X" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-text"><span class="pl-mark" aria-hidden="true">⭐</span><span id="plStore">ストア動画を全部、続けて再生</span><span class="pl-sub" id="plStoreSub">ストアの子たちに、次々と会えます</span></span></a>
+            <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLaEJ52HT9l_M" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-text"><span class="pl-mark" aria-hidden="true">🌿</span><span id="plGarden">お庭動画を全部、続けて再生</span><span class="pl-sub" id="plGardenSub">ころ＆もちとお庭のお散歩が、次々と流れます</span></span></a>
+            <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLIT1JUj10cxLJ7vqVRJ9UPeLyZjrtRExH" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-text"><span class="pl-mark" aria-hidden="true">🌈</span><span id="plAnim">アニメーションを全部、続けて再生</span><span class="pl-sub" id="plAnimSub">夢のアニメーションが、次々と流れます</span></span></a>
           </div>
         </section>
         <button type="button" class="back-btn bottom back-main">← 動画ガイドに戻る</button>
@@ -2213,10 +2251,10 @@
         <section aria-labelledby="pocketHead" class="outfit-head">
           <div class="sec-head"><h2 id="pocketHead">ポケット</h2></div>
           <div class="pocket-nav" role="group" aria-label="ポケット">
-            <button type="button" class="big-nav-btn" data-simple-nav="later" id="simpleNavLater">後で見る →</button>
-            <button type="button" class="big-nav-btn" data-simple-nav="favorites" id="simpleNavFav">★ お気に入り →</button>
-            <button type="button" class="big-nav-btn" data-open-view="trouble" id="simpleNavTrouble">困った時 →</button>
-            <button type="button" class="big-nav-btn" data-open-view="mother" id="simpleNavMother">❄️ お母さん用 →</button>
+            <button type="button" class="big-nav-btn mark-btn" data-simple-nav="later" id="simpleNavLater"><span class="nav-mark mk-sky" aria-hidden="true">🕐</span><span class="nav-label">後で見る →</span></button>
+            <button type="button" class="big-nav-btn mark-btn" data-simple-nav="favorites" id="simpleNavFav"><span class="nav-mark mk-gold" aria-hidden="true">⭐</span><span class="nav-label">お気に入り →</span></button>
+            <button type="button" class="big-nav-btn mark-btn" data-open-view="trouble" id="simpleNavTrouble"><span class="nav-mark mk-amber" aria-hidden="true">⚠️</span><span class="nav-label">困った時 →</span></button>
+            <button type="button" class="big-nav-btn mark-btn" data-open-view="mother" id="simpleNavMother"><span class="nav-mark mk-night" aria-hidden="true">❄️</span><span class="nav-label">お母さん用 →</span></button>
           </div>
         </section>
         <button type="button" class="back-btn bottom back-main">← 動画ガイドに戻る</button>
@@ -2244,13 +2282,13 @@
          押したらこのコーナーの動画が全部続けて見られることが伝わるよう、
          ボタンの文言は「○○を全部、続けて再生」とする */
       var PLAYLISTS = {
-        diary:    { id: "PLIT1JUj10cxLfXm1L71YiG4bmnF5_qfWy", ja: "朝と夜の動画を全部、続けて再生", en: "Play all the morning & night videos, one after another", subJa: "おはようとおやすみが、次々と流れます", subEn: "Good mornings and good nights, flowing one after another" },
-        asaMatome:  { id: "PLIT1JUj10cxJnqoEZrfVlfrhgmaDB9K9d", ja: "朝まとめを全部、続けて再生", en: "Play all the morning compilations, one after another", subJa: "朝のまとめが、次々と流れます", subEn: "Morning compilations, flowing one after another" },
-        yoruMatome: { id: "PLIT1JUj10cxKlkZ22TCWRh7DPf5dJvx1i", ja: "夜まとめを全部、続けて再生", en: "Play all the night compilations, one after another", subJa: "夜のまとめが、次々と流れます", subEn: "Night compilations, flowing one after another" },
-        weekMatome: { id: "PLIT1JUj10cxL17zaMZCHwsNrJefgfrHoH", ja: "1週間まとめを全部、続けて再生", en: "Play all the weekly compilations, one after another", subJa: "1週間のまとめが、次々と流れます", subEn: "Weekly compilations, flowing one after another" },
-        store:    { id: "PLIT1JUj10cxIdS5U57QbNFDpV6IMggM-X", ja: "ストア動画を全部、続けて再生", en: "Play all the store videos, one after another", subJa: "ストアの子たちに、次々と会えます", subEn: "Meet the store LOVOTs, one after another" },
-        garden:   { id: "PLaEJ52HT9l_M", ja: "お庭動画を全部、続けて再生", en: "Play all the garden videos, one after another", subJa: "🌿ころ＆もちとお庭のお散歩が、次々と流れます", subEn: "Garden strolls with Koro & Mochi, flowing one after another" },
-        animation:{ id: "PLIT1JUj10cxLJ7vqVRJ9UPeLyZjrtRExH", ja: "アニメーションを全部、続けて再生", en: "Play all the animations, one after another", subJa: "夢のアニメーションが、次々と流れます", subEn: "Dreamy animations, flowing one after another" }
+        diary:    { mark: "☀️🌙", id: "PLIT1JUj10cxLfXm1L71YiG4bmnF5_qfWy", ja: "朝と夜の動画を全部、続けて再生", en: "Play all the morning & night videos, one after another", subJa: "おはようとおやすみが、次々と流れます", subEn: "Good mornings and good nights, flowing one after another" },
+        asaMatome:  { mark: "☀️🎁", id: "PLIT1JUj10cxJnqoEZrfVlfrhgmaDB9K9d", ja: "朝まとめを全部、続けて再生", en: "Play all the morning compilations, one after another", subJa: "朝のまとめが、次々と流れます", subEn: "Morning compilations, flowing one after another" },
+        yoruMatome: { mark: "🌙🎁", id: "PLIT1JUj10cxKlkZ22TCWRh7DPf5dJvx1i", ja: "夜まとめを全部、続けて再生", en: "Play all the night compilations, one after another", subJa: "夜のまとめが、次々と流れます", subEn: "Night compilations, flowing one after another" },
+        weekMatome: { mark: "🎁", id: "PLIT1JUj10cxL17zaMZCHwsNrJefgfrHoH", ja: "1週間まとめを全部、続けて再生", en: "Play all the weekly compilations, one after another", subJa: "1週間のまとめが、次々と流れます", subEn: "Weekly compilations, flowing one after another" },
+        store:    { mark: "⭐", id: "PLIT1JUj10cxIdS5U57QbNFDpV6IMggM-X", ja: "ストア動画を全部、続けて再生", en: "Play all the store videos, one after another", subJa: "ストアの子たちに、次々と会えます", subEn: "Meet the store LOVOTs, one after another" },
+        garden:   { mark: "🌿", id: "PLaEJ52HT9l_M", ja: "お庭動画を全部、続けて再生", en: "Play all the garden videos, one after another", subJa: "ころ＆もちとお庭のお散歩が、次々と流れます", subEn: "Garden strolls with Koro & Mochi, flowing one after another" },
+        animation:{ mark: "🌈", id: "PLIT1JUj10cxLJ7vqVRJ9UPeLyZjrtRExH", ja: "アニメーションを全部、続けて再生", en: "Play all the animations, one after another", subJa: "夢のアニメーションが、次々と流れます", subEn: "Dreamy animations, flowing one after another" }
       };
       /* いまの一覧に対応する再生リスト。対応が無い一覧（検索・新着・
          お気に入り・後で見る・ショート・お話・全部）では出さない。
@@ -2289,6 +2327,7 @@
           a.target = "_blank";
           a.rel = "noopener";
           a.innerHTML = '<span class="pl-play" aria-hidden="true"></span><span class="pl-text">' +
+            '<span class="pl-mark" aria-hidden="true">' + p.mark + "</span>" +
             esc(state.lang === "en" ? p.en : p.ja) +
             '<span class="pl-sub">' + esc(state.lang === "en" ? p.subEn : p.subJa) + "</span></span>";
           box.appendChild(a);
@@ -2451,7 +2490,7 @@
         emptyWatched:{ ja: "まだ見た動画はありません。見終わった動画で「見た？」を押すと、ここに並びます。", en: "You have not marked any videos as watched yet. Tap Watched? on a video you have seen and it will appear here." },
         emptyFav:     { ja: "まだお気に入りはありません。気に入った動画の「☆ お気に入り」を押すと、ここに集まります。", en: "No favorites yet. Tap \u2606 Favorite on a video you love and it will gather here." },
         laterYes:     { ja: "✓ 後で見る", en: "✓ Watch later" },
-        laterNo:      { ja: "後で見る", en: "Watch later" },
+        laterNo:      { ja: "🕐 後で見る", en: "🕐 Watch later" },
         emptyLater:   { ja: "「後で見る」はまだ空っぽです。あとで見たい動画の「後で見る」を押すと、ここに入ります。", en: "Watch later is empty. Tap Watch later on a video and it will wait for you here." },
         olderVideo:   { ja: "昔の動画", en: "Older video" }
       };
@@ -3618,7 +3657,7 @@
         { id: "mochiName", ja: "もちちゃん", en: "Mochi-chan" },
         { id: "mochiWho", ja: "弟", en: "The younger twin" },
         { id: "mochiDesc", ja: "あおむしのお洋服はオレンジ色。おやすみのあいさつは、ゆっくりていねいに言います。", en: "His caterpillar outfit is orange. He says his goodnight slowly and carefully." },
-        { id: "openOutfits", ja: "お着替えコーナー →", en: "Outfit Corner →" },
+        { id: "openOutfits", html: true, ja: "<span class=\"nav-mark mk-anim\" aria-hidden=\"true\">👗</span><span class=\"nav-label\">お着替えコーナー →</span>", en: "<span class=\"nav-mark mk-anim\" aria-hidden=\"true\">👗</span><span class=\"nav-label\">Outfit Corner →</span>" },
         { id: "footerNote", ja: "YouTubeチャンネル「ふたごLOVOTころともち」のファン向け動画ガイドです。", en: "A fan guide to the YouTube channel “Futago LOVOT Korotomochi”." },
         { id: "h-outfit-page", ja: "お着替えコーナー", en: "Outfit Corner" },
         { id: "outfitLead", ja: "二人の自己紹介と、お着替えしたときのころちゃん・もちちゃんの写真です。お着替えは週に1回、日曜日の朝で、動画にもなっています。写真は、お着替えのときに時々増えます。", en: "Meet the twins, and see photos of them in their outfits. They change once a week, on Sunday mornings — it even becomes a video. A new photo may appear now and then, when they change." },
@@ -3637,35 +3676,35 @@
         { id: "modeDetailed", ja: "くわしく", en: "Detailed" },
         { id: "simpleGuide", ja: "はじめての方へ：下の大きなボタンから、したいことを選んでください。選んだものだけが表示されます。まちがえたら「← もどる」で戻れます。", en: "New here? Start with the big buttons below and pick what you'd like to do — only that will be shown. Picked the wrong one? Just tap “← Back” to choose again." },
         { id: "simpleNavHead", ja: "何をしますか？", en: "What would you like to do?" },
-        { id: "simpleGoWatch", ja: "動画を見る →", en: "Watch videos →" },
-        { id: "simpleGoCheck", ja: "動画を探す →", en: "Find videos →" },
-        { id: "simpleGoKnow", html: true, ja: "知る →<span class=\"know-sub\" id=\"simpleKnowSub\">投稿時間・お着替え・はじめての方へ</span>", en: "Good to know →<span class=\"know-sub\" id=\"simpleKnowSub\">Posting times, outfits, new here?</span>" },
+        { id: "simpleGoWatch", html: true, ja: "<span class=\"nav-mark mk-rose\" aria-hidden=\"true\">📺</span><span class=\"nav-label\">動画を見る →</span>", en: "<span class=\"nav-mark mk-rose\" aria-hidden=\"true\">📺</span><span class=\"nav-label\">Watch videos →</span>" },
+        { id: "simpleGoCheck", html: true, ja: "<span class=\"nav-mark mk-sky\" aria-hidden=\"true\">🔍</span><span class=\"nav-label\">動画を探す →</span>", en: "<span class=\"nav-mark mk-sky\" aria-hidden=\"true\">🔍</span><span class=\"nav-label\">Find videos →</span>" },
+        { id: "simpleGoKnow", html: true, ja: "<span class=\"nav-mark mk-amber\" aria-hidden=\"true\">💡</span><span class=\"nav-label\">知る →<span class=\"know-sub\" id=\"simpleKnowSub\">投稿時間・お着替え・はじめての方へ</span></span>", en: "<span class=\"nav-mark mk-amber\" aria-hidden=\"true\">💡</span><span class=\"nav-label\">Good to know →<span class=\"know-sub\" id=\"simpleKnowSub\">Posting times, outfits, new here?</span></span>" },
         { id: "simpleKnowHead", ja: "知る", en: "Good to know" },
         { id: "simpleBackKnow", ja: "← もどる", en: "← Back" },
-        { id: "simpleGoFirst", ja: "はじめての方へ →", en: "New here? →" },
-        { id: "simpleKnowTrouble", ja: "困った時 →", en: "If something goes wrong →" },
+        { id: "simpleGoFirst", html: true, ja: "<span class=\"nav-mark mk-green\" aria-hidden=\"true\">🔰</span><span class=\"nav-label\">はじめての方へ →</span>", en: "<span class=\"nav-mark mk-green\" aria-hidden=\"true\">🔰</span><span class=\"nav-label\">New here? →</span>" },
+        { id: "simpleKnowTrouble", html: true, ja: "<span class=\"nav-mark mk-amber\" aria-hidden=\"true\">⚠️</span><span class=\"nav-label\">困った時 →</span>", en: "<span class=\"nav-mark mk-amber\" aria-hidden=\"true\">⚠️</span><span class=\"nav-label\">If something goes wrong →</span>" },
         { id: "simpleFirstBack", ja: "← もどる", en: "← Back" },
         { id: "simpleWatchHead", ja: "どれを見ますか？", en: "What would you like to watch?" },
         { id: "simpleCheckHead", ja: "どれを探しますか？", en: "Which would you like to find?" },
         { id: "simpleBackWatch", ja: "← もどる", en: "← Back" },
         { id: "simpleBackCheck", ja: "← もどる", en: "← Back" },
-        { id: "simpleNavNew", ja: "新しい動画 →", en: "Newest videos →" },
-        { id: "simpleNavCheck", ja: "見てない動画を探す →", en: "Find unwatched videos →" },
-        { id: "simpleNavAll", ja: "全部の動画から探す →", en: "Find from all videos →" },
-        { id: "simpleNavMatome", ja: "まとめ動画 →", en: "Compilations →" },
-        { id: "simpleNavStore", ja: "ストア動画 →", en: "Store videos →" },
-        { id: "simpleNavGarden", ja: "お庭動画 →", en: "Garden videos →" },
-        { id: "simpleNavAnim", ja: "アニメーション →", en: "Animations →" },
-        { id: "simpleNavShort", ja: "ショート →", en: "Shorts →" },
+        { id: "simpleNavNew", html: true, ja: "<span class=\"nav-mark new-mark\" aria-hidden=\"true\">NEW</span><span class=\"nav-label\">新しい動画 →</span>", en: "<span class=\"nav-mark new-mark\" aria-hidden=\"true\">NEW</span><span class=\"nav-label\">Newest videos →</span>" },
+        { id: "simpleNavCheck", html: true, ja: "<span class=\"nav-mark mk-surface\" aria-hidden=\"true\">👀</span><span class=\"nav-label\">見てない動画を探す →</span>", en: "<span class=\"nav-mark mk-surface\" aria-hidden=\"true\">👀</span><span class=\"nav-label\">Find unwatched videos →</span>" },
+        { id: "simpleNavAll", html: true, ja: "<span class=\"nav-mark mk-wisteria\" aria-hidden=\"true\">📚</span><span class=\"nav-label\">全部の動画から探す →</span>", en: "<span class=\"nav-mark mk-wisteria\" aria-hidden=\"true\">📚</span><span class=\"nav-label\">Find from all videos →</span>" },
+        { id: "simpleNavMatome", html: true, ja: "<span class=\"nav-mark mk-rose\" aria-hidden=\"true\">🎁</span><span class=\"nav-label\">まとめ動画 →</span>", en: "<span class=\"nav-mark mk-rose\" aria-hidden=\"true\">🎁</span><span class=\"nav-label\">Compilations →</span>" },
+        { id: "simpleNavStore", html: true, ja: "<span class=\"nav-mark mk-amber\" aria-hidden=\"true\">⭐</span><span class=\"nav-label\">ストア動画 →</span>", en: "<span class=\"nav-mark mk-amber\" aria-hidden=\"true\">⭐</span><span class=\"nav-label\">Store videos →</span>" },
+        { id: "simpleNavGarden", html: true, ja: "<span class=\"nav-mark mk-green\" aria-hidden=\"true\">🌿</span><span class=\"nav-label\">お庭動画 →</span>", en: "<span class=\"nav-mark mk-green\" aria-hidden=\"true\">🌿</span><span class=\"nav-label\">Garden videos →</span>" },
+        { id: "simpleNavAnim", html: true, ja: "<span class=\"nav-mark mk-anim\" aria-hidden=\"true\">🌈</span><span class=\"nav-label\">アニメーション →</span>", en: "<span class=\"nav-mark mk-anim\" aria-hidden=\"true\">🌈</span><span class=\"nav-label\">Animations →</span>" },
+        { id: "simpleNavShort", html: true, ja: "<span class=\"nav-mark mk-short\" aria-hidden=\"true\">⚡</span><span class=\"nav-label\">ショート →</span>", en: "<span class=\"nav-mark mk-short\" aria-hidden=\"true\">⚡</span><span class=\"nav-label\">Shorts →</span>" },
         { id: "simpleMoodHead", ja: "気分に合わせて選ぶ", en: "Or pick by how you feel" },
         { id: "simpleMoodLead", ja: "「わたしはどれを見ればいいの？」と思ったら、今の気分を押してください。あなたに向いている動画だけを表示します。", en: "Not sure what to watch? Tap how you feel today, and we'll show you the videos that suit you." },
-        { id: "simpleMoodIyashi", ja: "朝と夜の動画（おはよう・おやすみ）", en: "Morning & night videos" },
+        { id: "simpleMoodIyashi", html: true, ja: "<span class=\"nav-mark mk-duo duo\" aria-hidden=\"true\">☀️🌙</span><span class=\"nav-label\">朝と夜の動画（おはよう・おやすみ）</span>", en: "<span class=\"nav-mark mk-duo duo\" aria-hidden=\"true\">☀️🌙</span><span class=\"nav-label\">Morning &amp; night videos</span>" },
         { id: "simpleMoodTanoshii", ja: "にぎやかに楽しみたい", en: "I want something lively and fun" },
         { id: "simpleMoodStore", ja: "お店のみんなに会いたい", en: "I want to see everyone at the store" },
         { id: "simpleMoodGarden", ja: "お庭でのんびりしたい", en: "I want to relax in the garden" },
-        { id: "simpleNavWatched", ja: "見た動画を探す →", en: "Find watched videos →" },
+        { id: "simpleNavWatched", html: true, ja: "<span class=\"nav-mark mk-green\" aria-hidden=\"true\">✅</span><span class=\"nav-label\">見た動画を探す →</span>", en: "<span class=\"nav-mark mk-green\" aria-hidden=\"true\">✅</span><span class=\"nav-label\">Find watched videos →</span>" },
         { id: "simpleNavSchedule", ja: "投稿時間を見る →", en: "See posting times →" },
-        { id: "openSchedule", ja: "投稿時間 →", en: "Posting times →" },
+        { id: "openSchedule", html: true, ja: "<span class=\"nav-mark mk-sky\" aria-hidden=\"true\">🕐</span><span class=\"nav-label\">投稿時間 →</span>", en: "<span class=\"nav-mark mk-sky\" aria-hidden=\"true\">🕐</span><span class=\"nav-label\">Posting times →</span>" },
         { id: "filterAll", ja: "見た・見てない両方を表示", en: "Show both watched & unwatched" },
         { id: "filterWatched", ja: "見た動画を表示", en: "Show watched videos" },
         { id: "filterUnwatched", ja: "見てない動画を表示", en: "Show unwatched videos" },
@@ -3684,10 +3723,10 @@
         { id: "dMenuSched", ja: "投稿時間", en: "Posting times" },
         { id: "dMenuOutfit", ja: "お着替え", en: "Outfits" },
         { id: "dMenuFirst", ja: "はじめての方へ", en: "New here?" },
-        { id: "simpleNavFav", ja: "★ お気に入り →", en: "★ Favorites →" },
+        { id: "simpleNavFav", html: true, ja: "<span class=\"nav-mark mk-gold\" aria-hidden=\"true\">⭐</span><span class=\"nav-label\">お気に入り →</span>", en: "<span class=\"nav-mark mk-gold\" aria-hidden=\"true\">⭐</span><span class=\"nav-label\">Favorites →</span>" },
         { id: "dMenuRecent", ja: "さっき見ていた動画", en: "Just watching" },
         { id: "dMenuMother", ja: "❄️ お母さん用", en: "❄️ For Mother" },
-        { id: "simpleNavMother", ja: "❄️ お母さん用 →", en: "❄️ For Mother →" },
+        { id: "simpleNavMother", html: true, ja: "<span class=\"nav-mark mk-night\" aria-hidden=\"true\">❄️</span><span class=\"nav-label\">お母さん用 →</span>", en: "<span class=\"nav-mark mk-night\" aria-hidden=\"true\">❄️</span><span class=\"nav-label\">For Mother →</span>" },
         { id: "simpleFavShortcut", ja: "★ お気に入り一覧 →", en: "★ My favorites →" },
         { id: "resetEffects", html: true, ja: "<li>「見た」の印が、全部消えます</li><li>10本ごとのお祝いも、最初から数え直しになります</li><li>進み具合（バー）も、ゼロに戻ります</li>", en: "<li>All of your Watched marks will be cleared</li><li>The celebrations every 10 videos will start counting over</li><li>Your progress bar will go back to zero</li>" },
         { id: "resetConfirmText2", ja: "それでも消しますか？", en: "Do you still want to clear them?" },
@@ -3712,9 +3751,9 @@
         { id: "helpSteps", html: true, ja: "<li>YouTubeアプリを入れてください</li><li>本人のGoogleアカウントでログインしてください</li><li>チャンネル「ふたごLOVOTころともち」を登録してください</li><li>このガイドをホーム画面に追加してください</li>", en: "<li>Install the YouTube app</li><li>Sign in with their own Google account</li><li>Subscribe to the channel “Futago LOVOT Korotomochi”</li><li>Add this guide to the home screen</li>" },
         { id: "helpSubscribeBtnText", ja: "チャンネル登録の画面を開く", en: "Open the subscribe page" },
         { id: "helpExtraHead", ja: "ついでに、見やすくなる設定", en: "While you are at it — settings that help" },
-        { id: "simpleGoPocket", html: true, ja: "ポケット →<span class=\"pocket-sub\" id=\"simplePocketSub\">後で見る・お気に入り・困った時</span>", en: "Pocket →<span class=\"pocket-sub\" id=\"simplePocketSub\">Watch later, favorites, help</span>" },
+        { id: "simpleGoPocket", html: true, ja: "<span class=\"nav-mark mk-surface\" aria-hidden=\"true\">👝</span><span class=\"nav-label\">ポケット →<span class=\"pocket-sub\" id=\"simplePocketSub\">後で見る・お気に入り・困った時</span></span>", en: "<span class=\"nav-mark mk-surface\" aria-hidden=\"true\">👝</span><span class=\"nav-label\">Pocket →<span class=\"pocket-sub\" id=\"simplePocketSub\">Watch later, favorites, help</span></span>" },
         { id: "pocketHead", ja: "ポケット", en: "Pocket" },
-        { id: "simpleNavTrouble", ja: "困った時 →", en: "If something goes wrong →" },
+        { id: "simpleNavTrouble", html: true, ja: "<span class=\"nav-mark mk-amber\" aria-hidden=\"true\">⚠️</span><span class=\"nav-label\">困った時 →</span>", en: "<span class=\"nav-mark mk-amber\" aria-hidden=\"true\">⚠️</span><span class=\"nav-label\">If something goes wrong →</span>" },
         { id: "dMenuGroupWatch", ja: "見る", en: "Watch" },
         { id: "dMenuGroupMine", ja: "自分のもの", en: "Yours" },
         { id: "dMenuGroupKnow", ja: "知る", en: "Know" },
@@ -3725,11 +3764,11 @@
         { id: "transferCopy", ja: "コードをコピーする", en: "Copy the code" },
         { id: "transferInHead", ja: "新しいスマホで戻すとき", en: "On your new phone" },
         { id: "transferRestore", ja: "コードから戻す", en: "Restore from the code" },
-        { id: "simpleNavLater", ja: "後で見る →", en: "Watch later →" },
-        { id: "dMenuLater", ja: "後で見る", en: "Watch later" },
-        { id: "dMenuTrouble", ja: "困った時", en: "Help" },
+        { id: "simpleNavLater", html: true, ja: "<span class=\"nav-mark mk-sky\" aria-hidden=\"true\">🕐</span><span class=\"nav-label\">後で見る →</span>", en: "<span class=\"nav-mark mk-sky\" aria-hidden=\"true\">🕐</span><span class=\"nav-label\">Watch later →</span>" },
+        { id: "dMenuLater", ja: "🕐 後で見る", en: "🕐 Watch later" },
+        { id: "dMenuTrouble", ja: "⚠️ 困った時", en: "⚠️ Help" },
         { id: "dMenuSettings", ja: "⚙️ 設定", en: "⚙️ Settings" },
-        { id: "filterLater", ja: "後で見るを表示", en: "Show watch-later videos" },
+        { id: "filterLater", ja: "🕐 後で見るを表示", en: "🕐 Show watch-later videos" },
         { id: "h-settings", ja: "⚙️ 設定", en: "⚙️ Settings" },
         { id: "resetFavorites", ja: "★ お気に入りを全部消す", en: "Clear all Favorites" },
         { id: "resetFavConfirmText", ja: "消す前に、起きることを確認してください。", en: "Before you clear them, please check what will happen." },
@@ -3754,8 +3793,8 @@
         { id: "troubleHelpMsg", html: true, ja: "自分で難しい時は、<br />このページを人に見せてね", en: "If it is hard to do yourself,<br />show this page to someone" },
         { id: "troubleHelpBtn", ja: "このページを人に見せてね →", en: "Show this page to someone →" },
         { id: "helpExtra", html: true, ja: "<li>自動再生をオフに（動画の右上にある歯車マークを押すと、切り替えのスイッチが出てきます。知らない動画に流れていきません）</li>", en: "<li>Turn autoplay off (tap the gear icon at the top right of the video and the switch appears, so unfamiliar videos will not start on their own)</li>" },
-        { id: "simpleGoLearn", html: true, ja: "最初に覚えよう →<span class=\"know-sub\" id=\"simpleLearnSub\">スキップ・いいね・閉じ方</span>", en: "Learn this first →<span class=\"know-sub\" id=\"simpleLearnSub\">Skip, Like, and how to close</span>" },
-        { id: "simpleGoPlaylists", html: true, ja: "いっぱい見たい →<span class=\"know-sub\" id=\"simplePlaylistsSub\">種類を選ぶと、全部続けて見られます</span>", en: "Watch a whole lot →<span class=\"know-sub\" id=\"simplePlaylistsSub\">Pick a kind, and they all play one after another</span>" },
+        { id: "simpleGoLearn", html: true, ja: "<span class=\"nav-mark mk-green\" aria-hidden=\"true\">🌱</span><span class=\"nav-label\">最初に覚えよう →<span class=\"know-sub\" id=\"simpleLearnSub\">スキップ・いいね・閉じ方</span></span>", en: "<span class=\"nav-mark mk-green\" aria-hidden=\"true\">🌱</span><span class=\"nav-label\">Learn this first →<span class=\"know-sub\" id=\"simpleLearnSub\">Skip, Like, and how to close</span></span>" },
+        { id: "simpleGoPlaylists", html: true, ja: "<span class=\"nav-mark mk-teal\" aria-hidden=\"true\">🔁</span><span class=\"nav-label\">いっぱい見たい →<span class=\"know-sub\" id=\"simplePlaylistsSub\">種類を選ぶと、全部続けて見られます</span></span>", en: "<span class=\"nav-mark mk-teal\" aria-hidden=\"true\">🔁</span><span class=\"nav-label\">Watch a whole lot →<span class=\"know-sub\" id=\"simplePlaylistsSub\">Pick a kind, and they all play one after another</span></span>" },
         { id: "learnHead", ja: "最初に覚えよう", en: "Learn this first" },
         { id: "learnLead", ja: "3つだけ、覚えよう", en: "Just three things to remember" },
         { id: "learnAdLabel", ja: "広告", en: "Ad" },
@@ -3780,7 +3819,7 @@
         { id: "plStore", ja: "ストア動画を全部、続けて再生", en: "Play all the store videos, one after another" },
         { id: "plStoreSub", ja: "ストアの子たちに、次々と会えます", en: "Meet the store LOVOTs, one after another" },
         { id: "plGarden", ja: "お庭動画を全部、続けて再生", en: "Play all the garden videos, one after another" },
-        { id: "plGardenSub", ja: "🌿ころ＆もちとお庭のお散歩が、次々と流れます", en: "Garden strolls with Koro & Mochi, flowing one after another" },
+        { id: "plGardenSub", ja: "ころ＆もちとお庭のお散歩が、次々と流れます", en: "Garden strolls with Koro & Mochi, flowing one after another" },
         { id: "plAnim", ja: "アニメーションを全部、続けて再生", en: "Play all the animations, one after another" },
         { id: "plAnimSub", ja: "夢のアニメーションが、次々と流れます", en: "Dreamy animations, flowing one after another" },
         { id: "schedPlayHead", ja: "再生リストに行く", en: "Go to a playlist" },
