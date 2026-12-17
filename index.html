@@ -424,14 +424,22 @@
       .simple-stepbar { display: none; }
       html.mode-simple.simple-step-on .simple-stepbar { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 16px; }
       .simple-stepbar.bottom { margin: 22px 0 0; }
+      /* 一覧画面の「もどる」は、他の画面の「もどる」（.panel-back-btn）と
+         同じ大きさ・形・色に揃える（2026-12-17 本人指摘）。以前は
+         一覧画面だけ濃いピンクで大きく、強調されすぎていた */
       .step-back-btn {
-        font: inherit; font-weight: 900; font-size: 1.12rem; cursor: pointer;
-        background: var(--rose); color: #fff; border: none;
-        border-radius: 999px; padding: 12px 28px; min-height: 60px; flex: none;
+        font: inherit; font-weight: 900; font-size: 1.05rem; cursor: pointer;
+        background: var(--surface); color: var(--ink); border: none;
+        border-radius: 999px; padding: 10px 24px; min-height: 56px; flex: none;
         box-shadow: var(--shadow);
       }
-      @media (prefers-color-scheme: dark) { .step-back-btn { color: #2a1d22; } }
+      .step-back-btn:hover { background: var(--rose-soft); }
       .step-now { font-weight: 900; font-size: 1.18rem; }
+      /* 一覧画面の見出しは、「もどる」の横の .step-now だけにする
+         （2026-12-17 本人指摘）。一覧側の見出し #listHead も同じ名前を
+         出すため、「★ お気に入り」が上下に2つ重なって見えていた。
+         くわしいモードでは今までどおり #listHead を出す */
+      html.mode-simple.simple-step-on #listHead { display: none; }
       /* かんたんモード：分岐パネル内の「もどる」と、主役ボタンの強調 */
       .panel-back-btn { font: inherit; font-weight: 900; font-size: 1.05rem; cursor: pointer; justify-self: start; background: var(--surface); color: var(--ink); border: none; border-radius: 999px; padding: 10px 24px; min-height: 56px; box-shadow: var(--shadow); }
       .panel-back-btn:hover { background: var(--rose-soft); }
@@ -1484,16 +1492,24 @@
          行の高さが崩れない範囲に収める） */
       .fav-star { color: var(--gold); font-size: 1.45em; line-height: 1; text-shadow: 0 0 2px rgba(240, 140, 0, .4); }
       .s-actions { display: flex; flex-direction: column; gap: 6px; }
-      .fav-help { background: var(--amber-soft); border-radius: 12px; padding: 12px 14px; font-size: .92rem; line-height: 1.7; margin: 8px 0 0; color: var(--ink); }
+      .fav-help { background: var(--amber-soft); border-radius: 12px; padding: 12px 14px; font-size: .92rem; font-weight: 700; line-height: 1.7; margin: 8px 0 0; color: var(--ink); }
+      /* 帯の中の星は、明るい画面では淡い金の地に明るい黄色が溶けて
+         見えにくいため、濃い茶金にする（暗い画面では下で明るい黄に
+         戻す） */
+      .fav-help .fav-star { color: #8a5a00; text-shadow: none; }
       /* 暗い画面では金を薄く透かした地にすると、黒い地と混ざって
-         濁った深い黄土色になってしまう（メモ91）。地は透明にして、
-         お気に入りボタンやカードと同じ --gold-frame の金属光沢の
-         枠だけをはっきり出す。文字は本文色のまま読める */
+         濁った深い黄土色になってしまう（メモ91）。枠だけ
+         --gold-frame の金属光沢にして、中身はカードと同じ
+         --surface の落ち着いた地にする。ここを透明にすると
+         border-box 側の金が中身全体に透けて全面金色になり、
+         白い文字が読めなくなる（2026-12-17 実機で確認）ため、
+         padding-box 側は必ず不透明な色で塗る */
       @media (prefers-color-scheme: dark) {
         .fav-help {
           border: 2px solid transparent;
-          background: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0)) padding-box, var(--gold-frame) border-box;
+          background: linear-gradient(var(--surface), var(--surface)) padding-box, var(--gold-frame) border-box;
         }
+        .fav-help .fav-star { color: var(--gold); }
       }
       .fav-help strong { font-weight: 900; }
       html.mode-simple .fav-help { font-size: 1rem; }
@@ -3421,10 +3437,24 @@
             '<span class="p-cats">' + cats + "</span>";
           btn.addEventListener("click", function () {
             clearFavLinger();
+            /* 気分は新しい入口。前の入口の範囲（後で見る・お気に入り・
+               検索語・英語のみ・新着）は引き継がない。引き継ぐと気分の
+               動画と重なって、1本も出ないことがある（2026-12-17 本人指摘：
+               後で見る→気分で「1週間分をまとめて見たい」が0本になった）。
+               「見た／見てない」は一覧の中の絞り込みなので、そのまま残す */
             state.persona = p.id;
             state.catOnly = null;
             state.subOnly = null;
+            state.onlyFresh = false;
+            state.onlyEnglish = false;
+            var oeP = document.getElementById("onlyEnglish"); if (oeP) oeP.setAttribute("aria-pressed", "false");
+            state.query = ""; var qP = document.getElementById("query"); if (qP) qP.value = "";
+            var sqP = document.getElementById("simpleQuery"); if (sqP) sqP.value = "";
+            if (state.watchedFilter === "favorites" || state.watchedFilter === "later") {
+              state.watchedFilter = state.mode === "simple" ? "unwatched" : "all";
+            }
             state.page = 1;
+            syncWatchedFilter();
             renderPersonas();
             renderList();
             /* 気分を選んだら、「探す」ページへ、その気分で絞り込まれた状態で
@@ -4637,13 +4667,18 @@
       function goCategory(cat, sub) {
         if (!CATS[cat]) return;
         clearFavLinger();
+        /* 種類の一覧も新しい入口。前の入口の範囲（気分・後で見る・
+           お気に入り・検索語・英語のみ・新着）は引き継がない。
+           「見た／見てない」は一覧の中の絞り込みなので、そのまま残す */
+        state.persona = "all";
         state.catOnly = cat;
         state.subOnly = sub || null;
         state.onlyFresh = false;
         state.onlyEnglish = false;
         var oeG = document.getElementById("onlyEnglish"); if (oeG) oeG.setAttribute("aria-pressed", "false");
         state.query = ""; var qG = document.getElementById("query"); if (qG) qG.value = "";
-        state.watchedFilter = state.mode === "simple" ? "unwatched" : "all";
+        if (state.mode === "simple") state.watchedFilter = "unwatched";
+        else if (state.watchedFilter === "favorites" || state.watchedFilter === "later") state.watchedFilter = "all";
         state.page = 1;
         syncWatchedFilter();
         markSimplePressed("data-simple-nav", "__none__");
