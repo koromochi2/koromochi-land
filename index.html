@@ -2232,8 +2232,8 @@
               <button type="button" class="badge badge-btn b-anim" id="pillAnim" data-sched-cat="animation">アニメーション</button>
             </div>
             <p class="sched-play-head" id="schedPlayHead">再生リストに行く</p>
-            <p class="sched-play-note" id="schedPlayNote">押すとYouTubeの再生リストが開きます。</p>
-            <p class="playlist-howto" id="schedPlayHowto">行った先で、一番上の動画の写真を押してね。続けて再生されます。</p>
+            <p class="sched-play-note" id="schedPlayNote">押すとYouTubeで続けて再生が始まります。</p>
+            <p class="playlist-howto" id="schedPlayHowto">押すと、一番新しい動画から続けて再生されます。</p>
             <div class="sched-playlists">
               <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLIT1JUj10cxLfXm1L71YiG4bmnF5_qfWy" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-mark nav-mark mk-duo duo" aria-hidden="true">☀️🌙</span><span class="pl-text"><span id="schedPlayDiary">朝と夜の動画の再生リストに行く</span></span></a>
               <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLIT1JUj10cxJnqoEZrfVlfrhgmaDB9K9d" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-mark nav-mark mk-duo-asa duo" aria-hidden="true">☀️🎁</span><span class="pl-text"><span id="schedPlayAsaMatome">朝まとめの再生リストに行く</span></span></a>
@@ -2449,7 +2449,7 @@
         <section aria-labelledby="playlistsHead" class="outfit-head">
           <div class="sec-head"><h2 id="playlistsHead">いっぱい見たい</h2></div>
           <p class="learn-lead" id="playlistsLead">種類を選ぶと、全部続けて見られます。</p>
-          <p class="playlist-howto" id="playlistsHowto">行った先で、一番上の動画の写真を押してね。続けて再生されます。</p>
+          <p class="playlist-howto" id="playlistsHowto">押すと、一番新しい動画から続けて再生されます。</p>
           <div class="playlist-box">
             <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLIT1JUj10cxLfXm1L71YiG4bmnF5_qfWy" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-mark nav-mark mk-duo duo" aria-hidden="true">☀️🌙</span><span class="pl-text"><span id="plDiary">朝と夜の動画</span><span class="pl-sub" id="plDiarySub">おはようとおやすみが、次々と流れます</span></span></a>
             <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLIT1JUj10cxJnqoEZrfVlfrhgmaDB9K9d" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-mark nav-mark mk-duo-asa duo" aria-hidden="true">☀️🎁</span><span class="pl-text"><span id="plAsaMatome">朝まとめ</span><span class="pl-sub" id="plAsaMatomeSub">朝のまとめが、次々と流れます</span></span></a>
@@ -2508,6 +2508,38 @@
         garden:   { mark: "🌿", tile: "mk-green", id: "PLaEJ52HT9l_M", ja: "お庭動画", en: "Garden videos", subJa: "ころ＆もちとお庭のお散歩が、次々と流れます", subEn: "Garden strolls with Koro & Mochi, flowing one after another" },
         animation:{ mark: "🌈", tile: "mk-anim", id: "PLIT1JUj10cxLJ7vqVRJ9UPeLyZjrtRExH", ja: "アニメーション", en: "Animations", subJa: "夢のアニメーションが、次々と流れます", subEn: "Dreamy animations, flowing one after another" }
       };
+      /* 再生リストへのリンクは watch?v=先頭動画&list=再生リスト の形にする。
+         playlist?list= の形だとiPhoneではSafariで開いてしまうが、watch の
+         形は動画の写真と同じくYouTubeアプリで開く。アプリが無い人は
+         ブラウザでそのまま続けて再生される。先頭動画は一覧データ
+         （新しい順）の最新から取るので、新しい動画が増えても追いつく */
+      function playlistUrl(key) {
+        var p = PLAYLISTS[key];
+        var start = null;
+        for (var i = 0; i < VIDEOS.length; i++) {
+          var v = VIDEOS[i];
+          var hit =
+            key === "diary" ? (v.cat === "asa" || v.cat === "yoru") :
+            key === "asaMatome" ? (v.cat === "matome" && v.sub === "朝まとめ") :
+            key === "yoruMatome" ? (v.cat === "matome" && v.sub === "夜まとめ") :
+            key === "weekMatome" ? (v.cat === "matome" && v.sub === "1週間まとめ") :
+            v.cat === key;
+          if (hit) { start = v.id; break; }
+        }
+        return start
+          ? "https://www.youtube.com/watch?v=" + start + "&list=" + p.id
+          : "https://www.youtube.com/playlist?list=" + p.id;
+      }
+      /* 画面に置いてある再生リストボタンのリンクも同じ形にそろえる */
+      function alignPlaylistLinks() {
+        var byId = {};
+        for (var k in PLAYLISTS) byId[PLAYLISTS[k].id] = k;
+        var links = document.querySelectorAll('a.playlist-btn[href*="youtube.com/playlist?list="]');
+        for (var i = 0; i < links.length; i++) {
+          var m = /[?&]list=([A-Za-z0-9_-]+)/.exec(links[i].getAttribute("href") || "");
+          if (m && byId[m[1]]) links[i].href = playlistUrl(byId[m[1]]);
+        }
+      }
       /* いまの一覧に対応する再生リスト。対応が無い一覧（検索・新着・
          お気に入り・後で見る・ショート・お話・全部）では出さない。
          朝・夜は朝と夜の日記へ、お庭はお庭の再生リスト
@@ -2541,7 +2573,7 @@
           var p = PLAYLISTS[k];
           var a = document.createElement("a");
           a.className = "playlist-btn";
-          a.href = "https://www.youtube.com/playlist?list=" + p.id;
+          a.href = playlistUrl(k);
           a.target = "_blank";
           a.rel = "noopener";
           a.innerHTML = '<span class="pl-play" aria-hidden="true"></span>' +
@@ -4047,7 +4079,7 @@
         { id: "learnCloseSub", ja: "また見たくなったら、ホーム画面の「ころもちランド」から開いてね", en: "When you want to watch again, open “Koromochi Land” from your home screen" },
         { id: "playlistsHead", ja: "いっぱい見たい", en: "Watch a whole lot" },
         { id: "playlistsLead", ja: "種類を選ぶと、全部続けて見られます。", en: "Pick a kind, and they all play one after another." },
-        { id: "playlistsHowto", html: true, ja: "行った先で、一番上の動画の写真を押してね。続けて再生されます。", en: "When you get there, tap the photo of the top video. They will play one after another." },
+        { id: "playlistsHowto", html: true, ja: "押すと、一番新しい動画から続けて再生されます。", en: "Tap one, and they start playing from the newest video, one after another." },
         { id: "plDiary", ja: "朝と夜の動画", en: "Morning & night videos" },
         { id: "plDiarySub", ja: "おはようとおやすみが、次々と流れます", en: "Good mornings and good nights, flowing one after another" },
         { id: "plAsaMatome", ja: "朝まとめ", en: "Morning compilations" },
@@ -4063,8 +4095,8 @@
         { id: "plAnim", ja: "アニメーション", en: "Animations" },
         { id: "plAnimSub", ja: "夢のアニメーションが、次々と流れます", en: "Dreamy animations, flowing one after another" },
         { id: "schedPlayHead", ja: "再生リストに行く", en: "Go to a playlist" },
-        { id: "schedPlayNote", ja: "押すとYouTubeの再生リストが開きます。", en: "Tap one to open its YouTube playlist." },
-        { id: "schedPlayHowto", html: true, ja: "行った先で、一番上の動画の写真を押してね。続けて再生されます。", en: "When you get there, tap the photo of the top video. They will play one after another." },
+        { id: "schedPlayNote", ja: "押すとYouTubeで続けて再生が始まります。", en: "Tap one to start playing them on YouTube, one after another." },
+        { id: "schedPlayHowto", html: true, ja: "押すと、一番新しい動画から続けて再生されます。", en: "Tap one, and they start playing from the newest video, one after another." },
         { id: "schedPlayDiary", ja: "朝と夜の動画の再生リストに行く", en: "Go to the morning & night playlist" },
         { id: "schedPlayAsaMatome", ja: "朝まとめの再生リストに行く", en: "Go to the morning compilations playlist" },
         { id: "schedPlayYoruMatome", ja: "夜まとめの再生リストに行く", en: "Go to the night compilations playlist" },
@@ -4705,6 +4737,8 @@
       document.addEventListener("click", function (ev) {
         var a = ev.target && ev.target.closest ? ev.target.closest('a[href*="youtube.com/watch"]') : null;
         if (!a) return;
+        /* 再生リストのボタンは、先頭動画を見たことにはしない */
+        if (a.classList && a.classList.contains("playlist-btn")) return;
         var m = /[?&]v=([A-Za-z0-9_-]{11})/.exec(a.getAttribute("href") || "");
         if (m) {
           recordRecent(m[1]);
@@ -5167,6 +5201,7 @@
         setTimeout(function () { b.hidden = true; }, 700 + 6800);
       }
 
+      alignPlaylistLinks();
       state.page = 1;
       applyMode();
       applyLang();
