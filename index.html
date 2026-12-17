@@ -1453,6 +1453,41 @@
       .trouble-card .trouble-sub { color: var(--ink-soft); font-weight: 700; margin: 0 0 8px; }
       .trouble-illust { display: flex; justify-content: center; }
       .trouble-card .help-link-btn { width: 100%; min-height: 60px; font-size: 1.08rem; }
+      /* ---------- 続けて再生（YouTubeの再生リストへ。メモ72） ----------
+         押したらこのコーナーの動画が全部続けて流れることが伝わるよう、
+         大きな黒いボタンに赤い再生マークを付けて、一覧の上に置く */
+      .playlist-box { display: grid; gap: 10px; margin: 0 0 12px; }
+      .playlist-btn {
+        display: flex; align-items: center; gap: 14px;
+        background: #241d20; color: #fff; text-decoration: none;
+        border: 2px solid #241d20; border-radius: 16px;
+        padding: 14px 18px; min-height: 64px; box-shadow: var(--shadow);
+        font-weight: 900; font-size: 1.12rem; line-height: 1.5; text-align: left;
+      }
+      .playlist-btn:hover { background: #372a30; }
+      .playlist-btn:focus-visible { outline: 3px solid var(--rose); outline-offset: 2px; }
+      .playlist-btn .pl-play {
+        flex: none; width: 40px; height: 40px; border-radius: 50%;
+        background: #e62117; display: inline-flex; align-items: center; justify-content: center;
+      }
+      .playlist-btn .pl-play::after {
+        content: ""; margin-left: 4px;
+        border-left: 14px solid #fff; border-top: 9px solid transparent; border-bottom: 9px solid transparent;
+      }
+      .playlist-btn .pl-text { min-width: 0; }
+      .playlist-btn .pl-sub { display: block; font-size: .88rem; font-weight: 700; color: #f3d9e2; margin-top: 2px; }
+      html.mode-simple .playlist-btn { font-size: 1.18rem; min-height: 72px; }
+      /* 投稿時間ページの続けて再生ボタン（メモ72） */
+      .sched-play-head { font-weight: 900; font-size: 1.05rem; margin: 20px 0 4px; }
+      .sched-play-note { margin: 0 0 10px; font-size: .92rem; font-weight: 700; color: var(--ink-soft); }
+      .sched-playlists { display: grid; gap: 10px; }
+      @media (min-width: 640px) { .sched-playlists { grid-template-columns: 1fr 1fr; } }
+      html.mode-simple .sched-playlists { grid-template-columns: 1fr; }
+      .sched-playlists .playlist-btn { font-size: 1rem; min-height: 60px; padding: 12px 16px; }
+      /* ---------- 最初に覚えよう（メモ74）：1画面1メッセージ、文字は少なく大きく ---------- */
+      .learn-lead { font-weight: 900; font-size: 1.25rem; text-align: center; margin: 6px 0 20px; }
+      .learn-card .trouble-sub { font-size: 1.05rem; margin-top: 8px; }
+      html.mode-simple .learn-card .trouble-sub { font-size: 1.12rem; }
       /* ---------- 設定（くわしいモードのみ） ---------- */
       .settings-box { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 20px 18px; }
       .settings-item { padding: 14px 0; border-top: 1px dashed var(--line); }
@@ -1603,6 +1638,7 @@
           <button type="button" class="big-nav-btn" data-simple-goto="check" id="simpleGoCheck">動画を探す →</button>
           <button type="button" class="big-nav-btn pocket-btn" data-open-view="pocket" id="simpleGoPocket">ポケット →<span class="pocket-sub" id="simplePocketSub">後で見る・お気に入り・困った時</span></button>
           <button type="button" class="big-nav-btn know-btn" data-simple-goto="know" id="simpleGoKnow">知る →<span class="know-sub" id="simpleKnowSub">投稿時間・お着替え・はじめての方へ</span></button>
+          <button type="button" class="big-nav-btn know-btn" data-open-view="learn" id="simpleGoLearn">最初に覚えよう →<span class="know-sub" id="simpleLearnSub">スキップ・いいね・閉じ方</span></button>
         </div>
         <div class="simple-nav simple-only panel-off" id="simplePanelKnow" role="group" aria-label="知る">
           <button type="button" class="panel-back-btn" data-simple-goto="top" id="simpleBackKnow">← もどる</button>
@@ -1625,6 +1661,7 @@
           <button type="button" class="big-nav-btn" data-simple-nav="matome" id="simpleNavMatome">まとめ動画 →</button>
           <button type="button" class="big-nav-btn" data-simple-nav="animation" id="simpleNavAnim">アニメーション →</button>
           <button type="button" class="big-nav-btn" data-simple-nav="shorts" id="simpleNavShort">ショート →</button>
+          <button type="button" class="big-nav-btn know-btn" data-open-view="playlists" id="simpleGoPlaylists">いっぱい見たい →<span class="know-sub" id="simplePlaylistsSub">種類を選ぶと、全部続けて見られます</span></button>
         </div>
         <div class="simple-nav simple-only panel-off" id="simplePanelCheck" role="group" aria-label="動画を探す">
           <button type="button" class="panel-back-btn" data-simple-goto="top" id="simpleBackCheck">← もどる</button>
@@ -1675,6 +1712,7 @@
 
         <p class="shown-count" id="shownCount"></p>
         <p class="play-hint" id="playHint"><span class="ph-icon" aria-hidden="true"></span><span>写真を押すと、YouTubeで動画が始まります。</span></p>
+        <div class="playlist-box" id="playlistBox" hidden></div>
         <button type="button" class="fav-shortcut-btn simple-only" id="simpleFavShortcut" data-simple-nav="favorites">★ お気に入り一覧 →</button>
         <ul class="vlist" id="vlist"></ul>
         <div class="empty-msg" id="emptyMsg" hidden>この条件の動画は全部見終わっています。おつかれさまです。</div>
@@ -1715,7 +1753,7 @@
         <div class="first-box">
           <div class="first-item">
             <h3 class="first-item-head" id="firstHowHead">動画の見方</h3>
-            <p class="first-item-text" id="firstHowText">見たい動画の写真を押すと、YouTubeで動画が始まります。広告が出たら、数秒待って、画面の右下に出る「スキップ」を押してください。広告が終われば、動画が始まります。</p>
+            <p class="first-item-text" id="firstHowText">見たい動画の写真を押すと、YouTubeで動画が始まります。広告が出たら、数秒待って、動画の右側に出る黒い「スキップ」を押してください。広告が終われば、動画が始まります。</p>
           </div>
           <div class="first-item">
             <h3 class="first-item-head" id="firstMarkHead">「見た」と「お気に入り」と「後で見る」</h3>
@@ -1860,6 +1898,16 @@
               <button type="button" class="badge badge-btn b-short" id="pillShort" data-sched-cat="shorts">ショート</button>
               <button type="button" class="badge badge-btn b-anim" id="pillAnim" data-sched-cat="animation">アニメーション</button>
             </div>
+            <p class="sched-play-head" id="schedPlayHead">続けて再生</p>
+            <p class="sched-play-note" id="schedPlayNote">押すとYouTubeが開いて、その種類の動画が全部、次々と続けて流れます。</p>
+            <div class="sched-playlists">
+              <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLIT1JUj10cxLfXm1L71YiG4bmnF5_qfWy" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-text" id="schedPlayDiary">朝と夜の動画を全部、続けて再生</span></a>
+              <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLIT1JUj10cxJnqoEZrfVlfrhgmaDB9K9d" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-text" id="schedPlayAsaMatome">朝まとめを全部、続けて再生</span></a>
+              <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLIT1JUj10cxKlkZ22TCWRh7DPf5dJvx1i" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-text" id="schedPlayYoruMatome">夜まとめを全部、続けて再生</span></a>
+              <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLIT1JUj10cxL17zaMZCHwsNrJefgfrHoH" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-text" id="schedPlayWeekMatome">1週間まとめを全部、続けて再生</span></a>
+              <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLIT1JUj10cxIdS5U57QbNFDpV6IMggM-X" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-text" id="schedPlayStore">ストア動画を全部、続けて再生</span></a>
+              <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLIT1JUj10cxLJ7vqVRJ9UPeLyZjrtRExH" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-text" id="schedPlayAnim">アニメーションを全部、続けて再生</span></a>
+            </div>
             <p class="sched-note" id="schedNote">※ 上記の時間は目安です。都合により、投稿がずれたり、遅くなったりすることがあります。</p>
           </div>
         </section>
@@ -1903,16 +1951,17 @@
               <svg width="210" height="380" viewBox="0 0 210 380" role="img">
                 <rect x="15" y="8" width="180" height="364" rx="26" fill="#2c292d" stroke="#8a7f8c" stroke-width="4"/>
                 <rect x="30" y="34" width="150" height="250" rx="10" fill="#17384f"/>
-                <polygon points="92,128 92,190 146,159" fill="#ffffff" opacity="0.9"/>
-                <text x="105" y="88" text-anchor="middle" font-size="21" font-weight="bold" fill="#ffffff" id="troubleAdLabel">広告</text>
-                <rect x="104" y="292" width="76" height="46" rx="12" fill="#ffffff"/>
-                <text x="142" y="322" text-anchor="middle" font-size="19" font-weight="bold" fill="#2c292d" id="troubleSkipLabel">スキップ</text>
-                <rect x="98" y="286" width="88" height="58" rx="16" fill="none" stroke="#ef9db4" stroke-width="6"/>
-                <path d="M186 258 q14 22 2 40" fill="none" stroke="#ef9db4" stroke-width="6" stroke-linecap="round"/>
-                <polygon points="176,292 192,306 172,308" fill="#ef9db4"/>
+                <polygon points="82,118 82,176 132,147" fill="#ffffff" opacity="0.9"/>
+                <text x="105" y="82" text-anchor="middle" font-size="21" font-weight="bold" fill="#ffffff" id="troubleAdLabel">広告</text>
+                <text x="40" y="268" font-size="13" font-weight="bold" fill="#ffffff" id="troubleSponsorLabel">スポンサー</text>
+                <rect x="30" y="280" width="150" height="4" fill="#f5c518"/>
+                <rect x="84" y="196" width="90" height="42" rx="21" fill="#111111" opacity="0.94"/>
+                <text x="113" y="224" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff" id="troubleSkipLabel">スキップ</text>
+                <polygon points="152,209 152,225 165,217" fill="#ffffff"/>
+                <rect x="79" y="191" width="100" height="52" rx="26" fill="none" stroke="#ef9db4" stroke-width="6"/>
               </svg>
             </div>
-            <p class="trouble-msg" id="troubleSkipMsg">広告が出たら、画面の右下の「スキップ」を押してね</p>
+            <p class="trouble-msg" id="troubleSkipMsg">広告が出たら、動画の右側に出る黒い「スキップ」を押してね</p>
           </div>
 
           <div class="trouble-card">
@@ -1989,6 +2038,92 @@
         <button type="button" class="back-btn bottom back-main">← 動画ガイドに戻る</button>
       </div>
 
+      <!-- 最初に覚えよう（1画面1メッセージ、絵と短い一文で。メモ74） -->
+      <div id="view-learn" hidden>
+        <button type="button" class="back-btn back-main">← 動画ガイドに戻る</button>
+        <section aria-labelledby="learnHead" class="outfit-head">
+          <div class="sec-head"><h2 id="learnHead">最初に覚えよう</h2></div>
+          <p class="learn-lead" id="learnLead">3つだけ、覚えよう</p>
+
+          <div class="trouble-card learn-card">
+            <div class="trouble-illust" aria-hidden="true">
+              <svg width="210" height="380" viewBox="0 0 210 380" role="img">
+                <rect x="15" y="8" width="180" height="364" rx="26" fill="#2c292d" stroke="#8a7f8c" stroke-width="4"/>
+                <rect x="30" y="34" width="150" height="250" rx="10" fill="#17384f"/>
+                <polygon points="82,118 82,176 132,147" fill="#ffffff" opacity="0.9"/>
+                <text x="105" y="82" text-anchor="middle" font-size="21" font-weight="bold" fill="#ffffff" id="learnAdLabel">広告</text>
+                <text x="40" y="268" font-size="13" font-weight="bold" fill="#ffffff" id="learnSponsorLabel">スポンサー</text>
+                <rect x="30" y="280" width="150" height="4" fill="#f5c518"/>
+                <rect x="84" y="196" width="90" height="42" rx="21" fill="#111111" opacity="0.94"/>
+                <text x="113" y="224" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff" id="learnSkipLabel">スキップ</text>
+                <polygon points="152,209 152,225 165,217" fill="#ffffff"/>
+                <rect x="79" y="191" width="100" height="52" rx="26" fill="none" stroke="#ef9db4" stroke-width="6"/>
+              </svg>
+            </div>
+            <p class="trouble-msg" id="learnSkipMsg">広告が出たら、<br />黒い「スキップ」を押してね</p>
+            <p class="trouble-sub" id="learnSkipSub">少し待つと、動画の右側に出てきます</p>
+          </div>
+
+          <div class="trouble-card learn-card">
+            <div class="trouble-illust" aria-hidden="true">
+              <svg width="210" height="380" viewBox="0 0 210 380" role="img">
+                <rect x="15" y="8" width="180" height="364" rx="26" fill="#2c292d" stroke="#8a7f8c" stroke-width="4"/>
+                <rect x="30" y="34" width="150" height="110" rx="10" fill="#17384f"/>
+                <polygon points="92,70 92,108 126,89" fill="#ffffff" opacity="0.9"/>
+                <rect x="36" y="162" width="120" height="14" rx="7" fill="#ffffff" opacity="0.85"/>
+                <rect x="36" y="186" width="84" height="14" rx="7" fill="#ffffff" opacity="0.5"/>
+                <g transform="translate(52,232) scale(2.6)">
+                  <path d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z" fill="#ffffff"/>
+                </g>
+                <circle cx="83" cy="263" r="46" fill="none" stroke="#ef9db4" stroke-width="6"/>
+                <path d="M138 250 l26 -14 l-8 26 l-6 -9 z" fill="#ffffff" opacity="0.65"/>
+                <circle cx="132" cy="330" r="5" fill="#ffffff" opacity="0.65"/>
+                <circle cx="150" cy="330" r="5" fill="#ffffff" opacity="0.65"/>
+                <circle cx="168" cy="330" r="5" fill="#ffffff" opacity="0.65"/>
+              </svg>
+            </div>
+            <p class="trouble-msg" id="learnLikeMsg">いいねは、動画の下の<br />親指のマークを押してね</p>
+            <p class="trouble-sub" id="learnLikeSub">うれしい気持ちが届きます</p>
+          </div>
+
+          <div class="trouble-card learn-card">
+            <div class="trouble-illust" aria-hidden="true">
+              <svg width="210" height="380" viewBox="0 0 210 380" role="img">
+                <rect x="15" y="8" width="180" height="364" rx="26" fill="#2c292d" stroke="#8a7f8c" stroke-width="4"/>
+                <rect x="30" y="34" width="150" height="110" rx="10" fill="#17384f"/>
+                <polygon points="92,70 92,108 126,89" fill="#ffffff" opacity="0.9"/>
+                <rect x="36" y="162" width="120" height="14" rx="7" fill="#ffffff" opacity="0.85"/>
+                <rect x="36" y="186" width="84" height="14" rx="7" fill="#ffffff" opacity="0.5"/>
+                <path d="M105 330 L105 252" fill="none" stroke="#ef9db4" stroke-width="10" stroke-linecap="round"/>
+                <polygon points="82,268 128,268 105,232" fill="#ef9db4"/>
+                <rect x="70" y="344" width="70" height="8" rx="4" fill="#ffffff"/>
+              </svg>
+            </div>
+            <p class="trouble-msg" id="learnCloseMsg">見終わったら、画面の下から<br />上へなでて閉じてね</p>
+            <p class="trouble-sub" id="learnCloseSub">また見たくなったら、ホーム画面の「ころもちランド」から開いてね</p>
+          </div>
+        </section>
+        <button type="button" class="back-btn bottom back-main">← 動画ガイドに戻る</button>
+      </div>
+
+      <!-- いっぱい見たい（種類を選んで、YouTubeの再生リストへ） -->
+      <div id="view-playlists" hidden>
+        <button type="button" class="back-btn back-main">← 動画ガイドに戻る</button>
+        <section aria-labelledby="playlistsHead" class="outfit-head">
+          <div class="sec-head"><h2 id="playlistsHead">いっぱい見たい</h2></div>
+          <p class="learn-lead" id="playlistsLead">種類を選ぶと、全部続けて見られます</p>
+          <div class="playlist-box">
+            <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLIT1JUj10cxLfXm1L71YiG4bmnF5_qfWy" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-text"><span id="plDiary">朝と夜の動画を全部、続けて再生</span><span class="pl-sub" id="plDiarySub">おはようとおやすみが、次々と流れます</span></span></a>
+            <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLIT1JUj10cxJnqoEZrfVlfrhgmaDB9K9d" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-text"><span id="plAsaMatome">朝まとめを全部、続けて再生</span><span class="pl-sub" id="plAsaMatomeSub">朝のまとめが、次々と流れます</span></span></a>
+            <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLIT1JUj10cxKlkZ22TCWRh7DPf5dJvx1i" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-text"><span id="plYoruMatome">夜まとめを全部、続けて再生</span><span class="pl-sub" id="plYoruMatomeSub">夜のまとめが、次々と流れます</span></span></a>
+            <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLIT1JUj10cxL17zaMZCHwsNrJefgfrHoH" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-text"><span id="plWeekMatome">1週間まとめを全部、続けて再生</span><span class="pl-sub" id="plWeekMatomeSub">1週間のまとめが、次々と流れます</span></span></a>
+            <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLIT1JUj10cxIdS5U57QbNFDpV6IMggM-X" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-text"><span id="plStore">ストア動画を全部、続けて再生</span><span class="pl-sub" id="plStoreSub">ストアの子たちに、次々と会えます</span></span></a>
+            <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLIT1JUj10cxLJ7vqVRJ9UPeLyZjrtRExH" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-text"><span id="plAnim">アニメーションを全部、続けて再生</span><span class="pl-sub" id="plAnimSub">夢のアニメーションが、次々と流れます</span></span></a>
+          </div>
+        </section>
+        <button type="button" class="back-btn bottom back-main">← 動画ガイドに戻る</button>
+      </div>
+
       <!-- ポケット（独立画面。ボタンだけを並べる。お母さん用は一番下） -->
       <div id="view-pocket" hidden>
         <button type="button" class="back-btn back-main">← 動画ガイドに戻る</button>
@@ -2021,6 +2156,57 @@
         "夜まとめ": "Night compilation",
         "1週間まとめ": "Weekly compilation"
       };
+
+      /* 続けて再生（YouTubeの再生リスト。メモ72）。
+         押したらこのコーナーの動画が全部続けて見られることが伝わるよう、
+         ボタンの文言は「○○を全部、続けて再生」とする */
+      var PLAYLISTS = {
+        diary:    { id: "PLIT1JUj10cxLfXm1L71YiG4bmnF5_qfWy", ja: "朝と夜の動画を全部、続けて再生", en: "Play all the morning & night videos, one after another", subJa: "おはようとおやすみが、次々と流れます", subEn: "Good mornings and good nights, flowing one after another" },
+        asaMatome:  { id: "PLIT1JUj10cxJnqoEZrfVlfrhgmaDB9K9d", ja: "朝まとめを全部、続けて再生", en: "Play all the morning compilations, one after another", subJa: "朝のまとめが、次々と流れます", subEn: "Morning compilations, flowing one after another" },
+        yoruMatome: { id: "PLIT1JUj10cxKlkZ22TCWRh7DPf5dJvx1i", ja: "夜まとめを全部、続けて再生", en: "Play all the night compilations, one after another", subJa: "夜のまとめが、次々と流れます", subEn: "Night compilations, flowing one after another" },
+        weekMatome: { id: "PLIT1JUj10cxL17zaMZCHwsNrJefgfrHoH", ja: "1週間まとめを全部、続けて再生", en: "Play all the weekly compilations, one after another", subJa: "1週間のまとめが、次々と流れます", subEn: "Weekly compilations, flowing one after another" },
+        store:    { id: "PLIT1JUj10cxIdS5U57QbNFDpV6IMggM-X", ja: "ストア動画を全部、続けて再生", en: "Play all the store videos, one after another", subJa: "ストアの子たちに、次々と会えます", subEn: "Meet the store LOVOTs, one after another" },
+        animation:{ id: "PLIT1JUj10cxLJ7vqVRJ9UPeLyZjrtRExH", ja: "アニメーションを全部、続けて再生", en: "Play all the animations, one after another", subJa: "夢のアニメーションが、次々と流れます", subEn: "Dreamy animations, flowing one after another" }
+      };
+      /* いまの一覧に対応する再生リスト。対応が無い一覧（検索・新着・
+         お気に入り・後で見る・ショート・お話・全部）では出さない。
+         朝・夜・お庭は、朝と夜の日記の再生リストへつなぐ */
+      function playlistKeysForList() {
+        if (state.query.trim() || state.onlyFresh) return [];
+        if (state.watchedFilter === "favorites" || state.watchedFilter === "later") return [];
+        if (state.subOnly === "朝まとめ") return ["asaMatome"];
+        if (state.subOnly === "夜まとめ") return ["yoruMatome"];
+        if (state.subOnly === "1週間まとめ") return ["weekMatome"];
+        if (state.catOnly === "store") return ["store"];
+        if (state.catOnly === "animation") return ["animation"];
+        if (state.catOnly === "asa" || state.catOnly === "yoru" || state.catOnly === "garden") return ["diary"];
+        if (state.catOnly === "matome") return ["asaMatome", "yoruMatome", "weekMatome"];
+        if (state.catOnly) return [];
+        if (state.persona === "iyashi" || state.persona === "garden") return ["diary"];
+        if (state.persona === "tanoshii") return ["store"];
+        if (state.persona === "animation") return ["animation"];
+        if (state.persona === "matome") return ["asaMatome", "yoruMatome", "weekMatome"];
+        return [];
+      }
+      function renderPlaylistBox() {
+        var box = document.getElementById("playlistBox");
+        if (!box) return;
+        var keys = playlistKeysForList();
+        box.innerHTML = "";
+        box.hidden = keys.length === 0;
+        keys.forEach(function (k) {
+          var p = PLAYLISTS[k];
+          var a = document.createElement("a");
+          a.className = "playlist-btn";
+          a.href = "https://www.youtube.com/playlist?list=" + p.id;
+          a.target = "_blank";
+          a.rel = "noopener";
+          a.innerHTML = '<span class="pl-play" aria-hidden="true"></span><span class="pl-text">' +
+            esc(state.lang === "en" ? p.en : p.ja) +
+            '<span class="pl-sub">' + esc(state.lang === "en" ? p.subEn : p.subJa) + "</span></span>";
+          box.appendChild(a);
+        });
+      }
 
       var PERSONAS = [
         { id: "iyashi", feel: "朝と夜の動画", feelEn: "Morning & night videos", to: "毎日のご挨拶。朝の「おはよう」と夜の「おやすみ」の動画です", toEn: "The daily greetings — the morning and night videos", cats: ["asa", "yoru"] },
@@ -3221,6 +3407,9 @@
           }
         }
 
+        /* 一覧の上に、その種類の「続けて再生」ボタン（メモ72） */
+        renderPlaylistBox();
+
         var list = document.getElementById("vlist");
         list.innerHTML = "";
         show.forEach(function (v) {
@@ -3343,7 +3532,7 @@
         { id: "hwMochiCap", html: true, ja: "<span class=\"o-name\">もちちゃん</span> ・ かぼちゃのハロウィン", en: "<span class=\"o-name\">Mochi-chan</span> · Pumpkin Halloween" },
         { id: "h-first", ja: "はじめての方へ", en: "New here?" },
         { id: "firstHowHead", ja: "動画の見方", en: "How to watch" },
-        { id: "firstHowText", ja: "見たい動画の写真を押すと、YouTubeで動画が始まります。広告が出たら、数秒待って、画面の右下に出る「スキップ」を押してください。広告が終われば、動画が始まります。", en: "Tap the picture of the video you want to watch, and it will start on YouTube. If an ad appears, wait a few seconds and tap “Skip” at the bottom right of the screen. When the ad ends, your video will start." },
+        { id: "firstHowText", ja: "見たい動画の写真を押すと、YouTubeで動画が始まります。広告が出たら、数秒待って、動画の右側に出る黒い「スキップ」を押してください。広告が終われば、動画が始まります。", en: "Tap the picture of the video you want to watch, and it will start on YouTube. If an ad appears, wait a few seconds and tap the black “Skip” button on the right side of the video. When the ad ends, your video will start." },
         { id: "firstMarkHead", ja: "「見た」と「お気に入り」と「後で見る」", en: "“Watched”, “Favorites” and “Watch later”" },
         { id: "firstMarkText", ja: "見終わったら「見た？」を押してください。ずっと大切な動画は「☆ お気に入り」、あとで見たい動画は「後で見る」に入れられます。", en: "Tap “Watched?” when you finish a video. Keep the ones you treasure with ☆ Favorite, and park the ones for later with Watch later." },
         { id: "firstSubHead", ja: "チャンネル登録", en: "Subscribe" },
@@ -3458,7 +3647,8 @@
         { id: "troubleHead", ja: "困った時", en: "If something goes wrong" },
         { id: "troubleAdLabel", ja: "広告", en: "Ad" },
         { id: "troubleSkipLabel", ja: "スキップ", en: "Skip" },
-        { id: "troubleSkipMsg", ja: "広告が出たら、画面の右下の「スキップ」を押してね", en: "If an ad appears, tap “Skip” at the bottom right of the screen" },
+        { id: "troubleSkipMsg", ja: "広告が出たら、動画の右側に出る黒い「スキップ」を押してね", en: "If an ad appears, tap the black “Skip” button on the right side of the video" },
+        { id: "troubleSponsorLabel", ja: "スポンサー", en: "Sponsored" },
         { id: "troubleReopenMsg", ja: "止まってしまったら、YouTubeを閉じて、ホーム画面の「ころもちランド」から開き直してね", en: "If a video gets stuck, close YouTube and open it again from the “Koromochi Land” icon on your home screen" },
         { id: "troubleRecentBtn", ja: "さっき見ていた動画から開き直す →", en: "Reopen the video you were watching →" },
         { id: "troubleSubLabel1", ja: "チャンネル登録", en: "Subscribe" },
@@ -3467,7 +3657,42 @@
         { id: "troubleSubscribeBtnText", ja: "チャンネル登録する", en: "Subscribe to the channel" },
         { id: "troubleHelpMsg", html: true, ja: "自分で難しい時は、<br />このページを人に見せてね", en: "If it is hard to do yourself,<br />show this page to someone" },
         { id: "troubleHelpBtn", ja: "このページを人に見せてね →", en: "Show this page to someone →" },
-        { id: "helpExtra", html: true, ja: "<li>自動再生をオフに（動画画面の上のスイッチで切り替えられます。知らない動画に流れていきません）</li>", en: "<li>Turn autoplay off (use the switch at the top of the YouTube video screen, so unfamiliar videos will not start on their own)</li>" }
+        { id: "helpExtra", html: true, ja: "<li>自動再生をオフに（動画画面の上のスイッチで切り替えられます。知らない動画に流れていきません）</li>", en: "<li>Turn autoplay off (use the switch at the top of the YouTube video screen, so unfamiliar videos will not start on their own)</li>" },
+        { id: "simpleGoLearn", html: true, ja: "最初に覚えよう →<span class=\"know-sub\" id=\"simpleLearnSub\">スキップ・いいね・閉じ方</span>", en: "Learn this first →<span class=\"know-sub\" id=\"simpleLearnSub\">Skip, Like, and how to close</span>" },
+        { id: "simpleGoPlaylists", html: true, ja: "いっぱい見たい →<span class=\"know-sub\" id=\"simplePlaylistsSub\">種類を選ぶと、全部続けて見られます</span>", en: "Watch a whole lot →<span class=\"know-sub\" id=\"simplePlaylistsSub\">Pick a kind, and they all play one after another</span>" },
+        { id: "learnHead", ja: "最初に覚えよう", en: "Learn this first" },
+        { id: "learnLead", ja: "3つだけ、覚えよう", en: "Just three things to remember" },
+        { id: "learnAdLabel", ja: "広告", en: "Ad" },
+        { id: "learnSponsorLabel", ja: "スポンサー", en: "Sponsored" },
+        { id: "learnSkipLabel", ja: "スキップ", en: "Skip" },
+        { id: "learnSkipMsg", html: true, ja: "広告が出たら、<br />黒い「スキップ」を押してね", en: "If an ad appears,<br />tap the black “Skip” button" },
+        { id: "learnSkipSub", ja: "少し待つと、動画の右側に出てきます", en: "Wait a few seconds and it appears on the right side of the video" },
+        { id: "learnLikeMsg", html: true, ja: "いいねは、動画の下の<br />親指のマークを押してね", en: "For a Like, tap the thumbs-up<br />below the video" },
+        { id: "learnLikeSub", ja: "うれしい気持ちが届きます", en: "Your happy feeling will reach them" },
+        { id: "learnCloseMsg", html: true, ja: "見終わったら、画面の下から<br />上へなでて閉じてね", en: "When you finish watching,<br />swipe up from the bottom to close" },
+        { id: "learnCloseSub", ja: "また見たくなったら、ホーム画面の「ころもちランド」から開いてね", en: "When you want to watch again, open “Koromochi Land” from your home screen" },
+        { id: "playlistsHead", ja: "いっぱい見たい", en: "Watch a whole lot" },
+        { id: "playlistsLead", ja: "種類を選ぶと、全部続けて見られます", en: "Pick a kind, and they all play one after another" },
+        { id: "plDiary", ja: "朝と夜の動画を全部、続けて再生", en: "Play all the morning & night videos, one after another" },
+        { id: "plDiarySub", ja: "おはようとおやすみが、次々と流れます", en: "Good mornings and good nights, flowing one after another" },
+        { id: "plAsaMatome", ja: "朝まとめを全部、続けて再生", en: "Play all the morning compilations, one after another" },
+        { id: "plAsaMatomeSub", ja: "朝のまとめが、次々と流れます", en: "Morning compilations, flowing one after another" },
+        { id: "plYoruMatome", ja: "夜まとめを全部、続けて再生", en: "Play all the night compilations, one after another" },
+        { id: "plYoruMatomeSub", ja: "夜のまとめが、次々と流れます", en: "Night compilations, flowing one after another" },
+        { id: "plWeekMatome", ja: "1週間まとめを全部、続けて再生", en: "Play all the weekly compilations, one after another" },
+        { id: "plWeekMatomeSub", ja: "1週間のまとめが、次々と流れます", en: "Weekly compilations, flowing one after another" },
+        { id: "plStore", ja: "ストア動画を全部、続けて再生", en: "Play all the store videos, one after another" },
+        { id: "plStoreSub", ja: "ストアの子たちに、次々と会えます", en: "Meet the store LOVOTs, one after another" },
+        { id: "plAnim", ja: "アニメーションを全部、続けて再生", en: "Play all the animations, one after another" },
+        { id: "plAnimSub", ja: "夢のアニメーションが、次々と流れます", en: "Dreamy animations, flowing one after another" },
+        { id: "schedPlayHead", ja: "続けて再生", en: "Keep watching" },
+        { id: "schedPlayNote", ja: "押すとYouTubeが開いて、その種類の動画が全部、次々と続けて流れます。", en: "Tap one and YouTube opens — every video of that kind plays, one after another." },
+        { id: "schedPlayDiary", ja: "朝と夜の動画を全部、続けて再生", en: "Play all the morning & night videos, one after another" },
+        { id: "schedPlayAsaMatome", ja: "朝まとめを全部、続けて再生", en: "Play all the morning compilations, one after another" },
+        { id: "schedPlayYoruMatome", ja: "夜まとめを全部、続けて再生", en: "Play all the night compilations, one after another" },
+        { id: "schedPlayWeekMatome", ja: "1週間まとめを全部、続けて再生", en: "Play all the weekly compilations, one after another" },
+        { id: "schedPlayStore", ja: "ストア動画を全部、続けて再生", en: "Play all the store videos, one after another" },
+        { id: "schedPlayAnim", ja: "アニメーションを全部、続けて再生", en: "Play all the animations, one after another" }
       ];
       var ALTS = [
         { id: "subscribeQrImg", ja: "チャンネル登録ページへのQRコード", en: "QR code to the channel subscribe page" },
@@ -4011,6 +4236,10 @@
         if (vt) vt.hidden = name !== "trouble";
         var vp = document.getElementById("view-pocket");
         if (vp) vp.hidden = name !== "pocket";
+        var vl = document.getElementById("view-learn");
+        if (vl) vl.hidden = name !== "learn";
+        var vpl = document.getElementById("view-playlists");
+        if (vpl) vpl.hidden = name !== "playlists";
         if (name === "mother") renderMotherList();
         if (name === "recent") renderRecentList();
         if (!opts.keepScroll) window.scrollTo(0, 0);
@@ -4108,6 +4337,8 @@
       if (window.location.hash === "#help") showView("help", { noPush: true });
       if (window.location.hash === "#trouble") showView("trouble", { noPush: true });
       if (window.location.hash === "#pocket") showView("pocket", { noPush: true });
+      if (window.location.hash === "#learn") showView("learn", { noPush: true });
+      if (window.location.hash === "#playlists") showView("playlists", { noPush: true });
 
       /* ---------- くわしくモード：メニューでページ切り替え ----------
          長い1枚ページをやめ、選んだページだけを表示する（ページ遷移の感覚）。
