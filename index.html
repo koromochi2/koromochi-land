@@ -1502,7 +1502,7 @@
         content: ""; margin-left: 4px;
         border-left: 14px solid #fff; border-top: 9px solid transparent; border-bottom: 9px solid transparent;
       }
-      .playlist-btn .pl-text { min-width: 0; }
+      .playlist-btn .pl-text { min-width: 0; overflow-wrap: break-word; }
       .playlist-btn .pl-sub { display: block; font-size: .88rem; font-weight: 700; color: #f3d9e2; margin-top: 2px; }
       html.mode-simple .playlist-btn { font-size: 1.18rem; min-height: 72px; }
       /* 投稿時間ページの続けて再生ボタン（メモ72） */
@@ -1940,6 +1940,7 @@
               <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLIT1JUj10cxKlkZ22TCWRh7DPf5dJvx1i" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-text" id="schedPlayYoruMatome">夜まとめの再生リストに行く</span></a>
               <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLIT1JUj10cxL17zaMZCHwsNrJefgfrHoH" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-text" id="schedPlayWeekMatome">1週間まとめの再生リストに行く</span></a>
               <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLIT1JUj10cxIdS5U57QbNFDpV6IMggM-X" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-text" id="schedPlayStore">ストア動画の再生リストに行く</span></a>
+              <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLaEJ52HT9l_M" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-text" id="schedPlayGarden">お庭動画の再生リストに行く</span></a>
               <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLIT1JUj10cxLJ7vqVRJ9UPeLyZjrtRExH" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-text" id="schedPlayAnim">アニメーションの再生リストに行く</span></a>
             </div>
             <p class="sched-note" id="schedNote">※ 上記の時間は目安です。都合により、投稿がずれたり、遅くなったりすることがあります。</p>
@@ -2117,7 +2118,7 @@
               </svg>
             </div>
             <p class="trouble-msg" id="learnLikeMsg">いいねは、動画の下の<br />親指のマークを押してね</p>
-            <p class="trouble-sub" id="learnLikeSub">うれしい気持ちが届きます</p>
+            <p class="trouble-sub" id="learnLikeSub">ころともちの動画の間に押してね。うれしい気持ちが届きます</p>
           </div>
 
           <div class="trouble-card learn-card">
@@ -2152,6 +2153,7 @@
             <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLIT1JUj10cxKlkZ22TCWRh7DPf5dJvx1i" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-text"><span id="plYoruMatome">夜まとめを全部、続けて再生</span><span class="pl-sub" id="plYoruMatomeSub">夜のまとめが、次々と流れます</span></span></a>
             <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLIT1JUj10cxL17zaMZCHwsNrJefgfrHoH" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-text"><span id="plWeekMatome">1週間まとめを全部、続けて再生</span><span class="pl-sub" id="plWeekMatomeSub">1週間のまとめが、次々と流れます</span></span></a>
             <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLIT1JUj10cxIdS5U57QbNFDpV6IMggM-X" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-text"><span id="plStore">ストア動画を全部、続けて再生</span><span class="pl-sub" id="plStoreSub">ストアの子たちに、次々と会えます</span></span></a>
+            <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLaEJ52HT9l_M" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-text"><span id="plGarden">お庭動画を全部、続けて再生</span><span class="pl-sub" id="plGardenSub">🌿ころ＆もちとお庭のお散歩が、次々と流れます</span></span></a>
             <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLIT1JUj10cxLJ7vqVRJ9UPeLyZjrtRExH" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-text"><span id="plAnim">アニメーションを全部、続けて再生</span><span class="pl-sub" id="plAnimSub">夢のアニメーションが、次々と流れます</span></span></a>
           </div>
         </section>
@@ -2200,11 +2202,13 @@
         yoruMatome: { id: "PLIT1JUj10cxKlkZ22TCWRh7DPf5dJvx1i", ja: "夜まとめを全部、続けて再生", en: "Play all the night compilations, one after another", subJa: "夜のまとめが、次々と流れます", subEn: "Night compilations, flowing one after another" },
         weekMatome: { id: "PLIT1JUj10cxL17zaMZCHwsNrJefgfrHoH", ja: "1週間まとめを全部、続けて再生", en: "Play all the weekly compilations, one after another", subJa: "1週間のまとめが、次々と流れます", subEn: "Weekly compilations, flowing one after another" },
         store:    { id: "PLIT1JUj10cxIdS5U57QbNFDpV6IMggM-X", ja: "ストア動画を全部、続けて再生", en: "Play all the store videos, one after another", subJa: "ストアの子たちに、次々と会えます", subEn: "Meet the store LOVOTs, one after another" },
+        garden:   { id: "PLaEJ52HT9l_M", ja: "お庭動画を全部、続けて再生", en: "Play all the garden videos, one after another", subJa: "🌿ころ＆もちとお庭のお散歩が、次々と流れます", subEn: "Garden strolls with Koro & Mochi, flowing one after another" },
         animation:{ id: "PLIT1JUj10cxLJ7vqVRJ9UPeLyZjrtRExH", ja: "アニメーションを全部、続けて再生", en: "Play all the animations, one after another", subJa: "夢のアニメーションが、次々と流れます", subEn: "Dreamy animations, flowing one after another" }
       };
       /* いまの一覧に対応する再生リスト。対応が無い一覧（検索・新着・
          お気に入り・後で見る・ショート・お話・全部）では出さない。
-         朝・夜・お庭は、朝と夜の日記の再生リストへつなぐ */
+         朝・夜は朝と夜の日記へ、お庭はお庭の再生リスト
+         「🌿ころ＆もちとお庭のお散歩」へつなぐ（メモ86） */
       function playlistKeysForList() {
         if (state.query.trim() || state.onlyFresh) return [];
         if (state.watchedFilter === "favorites" || state.watchedFilter === "later") return [];
@@ -2213,10 +2217,12 @@
         if (state.subOnly === "1週間まとめ") return ["weekMatome"];
         if (state.catOnly === "store") return ["store"];
         if (state.catOnly === "animation") return ["animation"];
-        if (state.catOnly === "asa" || state.catOnly === "yoru" || state.catOnly === "garden") return ["diary"];
+        if (state.catOnly === "garden") return ["garden"];
+        if (state.catOnly === "asa" || state.catOnly === "yoru") return ["diary"];
         if (state.catOnly === "matome") return ["asaMatome", "yoruMatome", "weekMatome"];
         if (state.catOnly) return [];
-        if (state.persona === "iyashi" || state.persona === "garden") return ["diary"];
+        if (state.persona === "garden") return ["garden"];
+        if (state.persona === "iyashi") return ["diary"];
         if (state.persona === "tanoshii") return ["store"];
         if (state.persona === "animation") return ["animation"];
         if (state.persona === "matome") return ["asaMatome", "yoruMatome", "weekMatome"];
@@ -3704,7 +3710,7 @@
         { id: "learnSkipMsg", html: true, ja: "広告が出たら、<br />黒い「スキップ」を押してね", en: "If an ad appears,<br />tap the black “Skip” button" },
         { id: "learnSkipSub", ja: "少し待つと、動画の右側に出てきます", en: "Wait a few seconds and it appears on the right side of the video" },
         { id: "learnLikeMsg", html: true, ja: "いいねは、動画の下の<br />親指のマークを押してね", en: "For a Like, tap the thumbs-up<br />below the video" },
-        { id: "learnLikeSub", ja: "うれしい気持ちが届きます", en: "Your happy feeling will reach them" },
+        { id: "learnLikeSub", ja: "ころともちの動画の間に押してね。うれしい気持ちが届きます", en: "Tap it while Koro & Mochi’s video is playing. Your happy feeling will reach them." },
         { id: "learnCloseMsg", html: true, ja: "見終わったら、画面の下から<br />上へなでて閉じてね", en: "When you finish watching,<br />swipe up from the bottom to close" },
         { id: "learnCloseSub", ja: "また見たくなったら、ホーム画面の「ころもちランド」から開いてね", en: "When you want to watch again, open “Koromochi Land” from your home screen" },
         { id: "playlistsHead", ja: "いっぱい見たい", en: "Watch a whole lot" },
@@ -3719,6 +3725,8 @@
         { id: "plWeekMatomeSub", ja: "1週間のまとめが、次々と流れます", en: "Weekly compilations, flowing one after another" },
         { id: "plStore", ja: "ストア動画を全部、続けて再生", en: "Play all the store videos, one after another" },
         { id: "plStoreSub", ja: "ストアの子たちに、次々と会えます", en: "Meet the store LOVOTs, one after another" },
+        { id: "plGarden", ja: "お庭動画を全部、続けて再生", en: "Play all the garden videos, one after another" },
+        { id: "plGardenSub", ja: "🌿ころ＆もちとお庭のお散歩が、次々と流れます", en: "Garden strolls with Koro & Mochi, flowing one after another" },
         { id: "plAnim", ja: "アニメーションを全部、続けて再生", en: "Play all the animations, one after another" },
         { id: "plAnimSub", ja: "夢のアニメーションが、次々と流れます", en: "Dreamy animations, flowing one after another" },
         { id: "schedPlayHead", ja: "再生リストに行く", en: "Go to a playlist" },
@@ -3728,6 +3736,7 @@
         { id: "schedPlayYoruMatome", ja: "夜まとめの再生リストに行く", en: "Go to the night compilations playlist" },
         { id: "schedPlayWeekMatome", ja: "1週間まとめの再生リストに行く", en: "Go to the weekly compilations playlist" },
         { id: "schedPlayStore", ja: "ストア動画の再生リストに行く", en: "Go to the store videos playlist" },
+        { id: "schedPlayGarden", ja: "お庭動画の再生リストに行く", en: "Go to the garden videos playlist" },
         { id: "schedPlayAnim", ja: "アニメーションの再生リストに行く", en: "Go to the animations playlist" }
       ];
       var ALTS = [
