@@ -470,8 +470,11 @@
       html.mode-simple .vitem .v-meta { font-size: .92rem; }
       html.mode-simple .vitem .v-desc { font-size: .95rem; }
       html.mode-simple .vitem .v-actions { width: 100%; }
-      html.mode-simple .vitem .watch-btn, html.mode-simple .vitem .fav-btn, html.mode-simple .vitem .later-btn { width: 100%; min-height: 56px; font-size: 1.05rem; padding: 8px 10px; }
-      html.mode-simple .rt-actions .watch-btn, html.mode-simple .rt-actions .fav-btn, html.mode-simple .rt-actions .later-btn { min-height: 56px; font-size: 1.05rem; padding: 8px 10px; }
+      /* 見た／お気に入り／後で見るは、高さ56pxだと縦に大きな小判型に
+         見えるため、押しやすさの目安48pxまで細くして細長い楕円にする
+         （2026-12-17 本人指摘）。横幅と文字の大きさは今まで通り */
+      html.mode-simple .vitem .watch-btn, html.mode-simple .vitem .fav-btn, html.mode-simple .vitem .later-btn { width: 100%; min-height: 48px; font-size: 1.05rem; padding: 6px 10px; }
+      html.mode-simple .rt-actions .watch-btn, html.mode-simple .rt-actions .fav-btn, html.mode-simple .rt-actions .later-btn { min-height: 48px; font-size: 1.05rem; padding: 6px 10px; }
       html.mode-simple .badge { font-size: .88rem; padding: 2px 12px; }
       html.mode-simple .badge.sm { font-size: .82rem; }
       html.mode-simple .week { grid-template-columns: 1fr; }
@@ -769,16 +772,21 @@
       html.mode-simple .v-thumb .play-circle { font-size: 11px; }
       /* 一覧のすぐ上でも、押すとYouTubeに切り替わることを
          見落とさないよう、太く大きく出す（メモ63）。赤い枠で囲む形は
-         「線が多い」ためやめ、帯そのものをYouTubeの赤で塗って
-         白い文字にする（メモ79・87）。再生マークも白い丸＋赤い三角で
+         「線が多い」ためやめ、YouTubeの赤で塗って白い文字にする
+         （メモ79・87）。ただし横幅いっぱいの赤は目立ちすぎるため、
+         文字が収まるだけの楕円（ピル型）に縮める（メモ92）。
+         狭い画面で文字が折り返すときも、画面からはみ出さないよう
+         max-width で止める。再生マークも白い丸＋赤い三角で
          YouTubeらしくする */
       .play-hint {
         display: flex; align-items: center; gap: 10px;
+        width: fit-content; max-width: 100%;
         background: var(--yt-red); color: #fff;
-        border-radius: 12px; padding: 10px 14px; margin: 0 0 12px;
+        border-radius: 999px; padding: 9px 18px 9px 14px; margin: 0 0 12px;
         font-size: 1rem; font-weight: 900; line-height: 1.55;
         box-shadow: 0 3px 12px rgba(160, 20, 10, .25);
       }
+      .play-hint > span:last-child { min-width: 0; overflow-wrap: break-word; }
       .play-hint .ph-icon {
         flex: none; width: 26px; height: 26px; border-radius: 50%;
         background: #fff;
@@ -788,7 +796,7 @@
         content: ""; margin-left: 3px;
         border-left: 8px solid var(--yt-red); border-top: 5px solid transparent; border-bottom: 5px solid transparent;
       }
-      html.mode-simple .play-hint { font-size: 1.12rem; padding: 12px 16px; }
+      html.mode-simple .play-hint { font-size: 1.12rem; padding: 11px 20px 11px 16px; }
       .shelf-card img {
         width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block;
         background: var(--surface-2);
@@ -883,6 +891,18 @@
       .b-matome-asa { background: var(--sky-soft); color: var(--sky); }
       .b-matome-yoru { background: var(--matome-yoru-soft); color: var(--matome-yoru-ink); }
       .b-matome-week { background: var(--rose-soft); color: var(--rose-ink); }
+      /* 朝・夜とまとめ・お庭のバッジは、ストアの金枠のように背景より
+         はっきり見分けられる枠を付ける（2026-12-17 本人指摘）。
+         枠の色は文字と同じ色：朝＝明るい青、夜＝ロイヤルブルー、
+         1週間まとめ＝ピンク、朝まとめ・夜まとめも文字色に合わせ、
+         お庭＝緑。currentColor なので暗い画面でも文字と一緒に
+         明るくなる（お庭は暗い画面の明るい緑の文字色そのまま） */
+      .badge.b-asa, .badge.b-yoru,
+      .badge.b-matome, .badge.b-matome-asa,
+      .badge.b-matome-yoru, .badge.b-matome-week,
+      .badge.b-garden {
+        border: 1.5px solid currentColor;
+      }
       /* ストア＝金。平坦な黄土色の塗りにせず、薄い金の地に金属光沢の枠と
          ほのかな発光を重ねて「金の光」にする（メモ30・35＋らっこの声） */
       .b-store {
@@ -902,7 +922,9 @@
       .b-story { background: var(--wisteria-soft); color: var(--wisteria); }
       /* くわしいモードのカードのカテゴリバッジは押すとその一覧へ（メモ37）。
          見た目は表示だけのバッジとそろえ、押せることは指と下線で示す */
-      button.badge-link { font-family: inherit; cursor: pointer; line-height: 1.7; }
+      /* ボタンの既定の枠（黒っぽい線）が出ないよう、枠は透明にしておく。
+         朝・夜・まとめ・お庭・ストアの枠は各バッジ側の指定が上書きする */
+      button.badge-link { font-family: inherit; cursor: pointer; line-height: 1.7; border: 1.5px solid transparent; }
       button.badge-link:hover { filter: brightness(.97); text-decoration: underline; text-underline-offset: 2px; }
       button.badge-link:focus-visible { outline: 3px solid var(--rose); outline-offset: 2px; }
 
@@ -1338,7 +1360,15 @@
       .vitem .v-main { display: contents; }
       .vitem .v-meta { grid-area: meta; font-size: .8rem; color: var(--ink-soft); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
       .vitem .v-title { grid-area: title; font-weight: 700; font-size: .98rem; margin-top: 2px; overflow-wrap: break-word; }
-      .vitem .v-desc { grid-area: desc; font-size: .82rem; color: var(--ink-soft); margin-top: 3px; line-height: 1.55; overflow-wrap: break-word; }
+      /* 説明文の抜粋は、カードごとに1行・2行が混ざらないよう
+         2行分の高さにそろえ、2行を超える分は「…」で切る
+         （2026-12-17 本人指摘）。抜粋の文字数自体も descExcerpt 側で
+         2行を満たす長さにしてある */
+      .vitem .v-desc {
+        grid-area: desc; font-size: .82rem; color: var(--ink-soft); margin-top: 3px; line-height: 1.55; overflow-wrap: break-word;
+        display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+        min-height: calc(1.55em * 2);
+      }
       .v-thumb { grid-area: thumb; flex: none; width: 132px; position: relative; display: block; }
       .v-thumb img {
         width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block;
@@ -1406,9 +1436,16 @@
       .fav-star { color: var(--gold); font-size: 1.45em; line-height: 1; text-shadow: 0 0 2px rgba(240, 140, 0, .4); }
       .s-actions { display: flex; flex-direction: column; gap: 6px; }
       .fav-help { background: var(--amber-soft); border-radius: 12px; padding: 12px 14px; font-size: .92rem; line-height: 1.7; margin: 8px 0 0; color: var(--ink); }
-      /* 暗い画面では金の枠ではなく、金を薄く透かした地で出す
-         （メモ78・87）。暗くした地は濁って見えるため */
-      @media (prefers-color-scheme: dark) { .fav-help { background: rgba(255, 196, 40, .13); } }
+      /* 暗い画面では金を薄く透かした地にすると、黒い地と混ざって
+         濁った深い黄土色になってしまう（メモ91）。地は透明にして、
+         お気に入りボタンやカードと同じ --gold-frame の金属光沢の
+         枠だけをはっきり出す。文字は本文色のまま読める */
+      @media (prefers-color-scheme: dark) {
+        .fav-help {
+          border: 2px solid transparent;
+          background: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0)) padding-box, var(--gold-frame) border-box;
+        }
+      }
       .fav-help strong { font-weight: 900; }
       html.mode-simple .fav-help { font-size: 1rem; }
       .sched .sched-note { margin: 14px 0 0; padding: 12px 14px; background: var(--sky-soft); border-radius: 12px; font-size: .92rem; font-weight: 700; color: var(--ink); }
@@ -1495,7 +1532,8 @@
         .v-thumb { width: 190px; }
         .shelf { gap: 16px; }
         .chip, .mode-btn, .lang-btn { min-height: 52px; }
-        .watch-btn, .fav-btn, .later-btn { min-height: 58px; }
+        /* 大画面でも小判型にならないよう、細長い楕円の比率を保つ */
+        .watch-btn, .fav-btn, .later-btn { min-height: 52px; }
         .more-btn, .open-btn, .back-btn, .collapse-btn, .reset-btn { min-height: 60px; }
         .big-nav-btn, .big-mood-btn { min-height: 84px; }
         .simple-tab { min-height: 76px; }
@@ -1512,7 +1550,7 @@
         .v-thumb { width: 210px; }
         html.mode-simple .vitem .v-thumb { width: 210px; }
         .chip, .mode-btn, .lang-btn { min-height: 58px; }
-        .watch-btn, .fav-btn, .later-btn { min-height: 64px; }
+        .watch-btn, .fav-btn, .later-btn { min-height: 58px; }
         .more-btn, .open-btn, .back-btn, .collapse-btn, .reset-btn { min-height: 68px; }
         .big-nav-btn, .big-mood-btn { min-height: 96px; }
         .simple-tab { min-height: 88px; }
@@ -3359,15 +3397,20 @@
         if (!need) return "";
         var raw = v.desc.replace(/\s+/g, " ");
         var rawTerms = state.query.trim().split(/[\s　]+/);
+        /* 抜粋は2行分を満たす長さまで出す（表示は .v-desc が2行で
+           「…」に切る）。短い抜粋だと1行しか出ないカードと2行読める
+           カードが混ざってしまうため（2026-12-17 本人指摘）。
+           検索した言葉は、スマホの2行の中でも見える位置に置く */
         for (var j = 0; j < rawTerms.length; j++) {
           if (!rawTerms[j]) continue;
           var idx = raw.toLowerCase().indexOf(rawTerms[j].toLowerCase());
           if (idx !== -1) {
-            var start = Math.max(0, idx - 18);
-            return (start > 0 ? "…" : "") + raw.slice(start, idx + rawTerms[j].length + 30) + "…";
+            var start = Math.max(0, idx - 24);
+            var end = idx + rawTerms[j].length + 72;
+            return (start > 0 ? "…" : "") + raw.slice(start, end) + (end < raw.length ? "…" : "");
           }
         }
-        return raw.slice(0, 60) + "…";
+        return raw.slice(0, 110) + (raw.length > 110 ? "…" : "");
       }
 
       /* ---------- 一覧の並び順（新しい順） ----------
