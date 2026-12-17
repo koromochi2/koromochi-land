@@ -31,6 +31,12 @@
         --line: #e8d9d4;
         --rose: #bf3b5d;
         --rose-soft: #fbe3ea;
+        /* YouTube案内の帯専用の赤（メモ79）。検索枠などと同じピンク枠だと
+           「押すとYouTubeへ行く」ことが色で伝わらないため、YouTubeの赤に
+           分ける。赤は枠だけの小さい面積にして、地は淡い赤みにする。
+           暗い画面では地を透明にし、枠の赤だけ澄んだ明るさにする */
+        --yt-red: #e62117;
+        --yt-red-soft: #fdecec;
         /* まとめ動画の色（2026-11-28に入れ替え）：以前はまとめ＝金、
            ストア＝ピンクだったが、「金を使うなら一番人気のストアに」
            との声で逆にした。まとめはピンク系でまとめ、普段の朝
@@ -147,6 +153,8 @@
           --line: #4b434a;
           --rose: #ef9db4;
           --rose-soft: #50333f;
+          --yt-red: #ff5252;
+          --yt-red-soft: transparent;
           /* まとめは暗い画面でも濃淡分けをせず、全部同じ標準の
              ローズ（--rose / --rose-soft）に統一する */
           /* 暗い画面も同じ最終ルール：朝＝動画の朝の枠の水色
@@ -308,6 +316,12 @@
       html.mode-simple .mother-lead { font-size: 1.08rem; }
       /* お手伝いページ: 番号つき手順と「一番のおすすめ」枠 */
       .help-rec { background: var(--sky-soft); border-radius: 12px; padding: 14px 16px; margin: 0 0 4px; }
+      /* お知らせの帯は、暗い画面では地に色を付けず透明にし、枠だけ
+         はっきりした色にする（メモ78）。淡い色を暗くした地は
+         濁って見えるため。明るい画面は淡い地のまま変えない */
+      @media (prefers-color-scheme: dark) {
+        .help-rec { background: transparent; border: 1.5px solid var(--sky); }
+      }
       .help-steps, .help-extra { margin: 6px 0 0; padding-left: 1.4em; font-size: .95rem; line-height: 1.8; }
       html.mode-simple .help-steps, html.mode-simple .help-extra { font-size: 1.02rem; }
       .help-link-btn { font: inherit; font-weight: 900; font-size: .98rem; cursor: pointer; background: var(--surface); color: var(--rose); border: 2px solid var(--rose); border-radius: 999px; padding: 10px 20px; min-height: 52px; margin-top: 10px; }
@@ -323,7 +337,7 @@
         .b-garden { background: #1e3d26; color: #bdf0c6; border-color: #4caf6d; }
         .b-asa, .b-matome-asa { color: #7cc7ff; }
         .b-yoru { color: #93b4ff; border-color: #3d66ff; }
-        .mother-lead { background: #17384f; color: #eaf6ff; border-color: #54b5f2; }
+        .mother-lead { background: transparent; border-color: #54b5f2; }
       }
 
 
@@ -347,6 +361,9 @@
       html.mode-simple .simple-only.simple-nav, html.mode-simple .simple-only.simple-mood { display: grid !important; }
       html.mode-simple .detailed-only { display: none !important; }
       .simple-guide { background: var(--sky-soft); color: var(--ink); border-radius: 16px; padding: 16px 18px; font-size: 1.05rem; font-weight: 700; line-height: 1.7; margin-top: 28px; }
+      @media (prefers-color-scheme: dark) {
+        .simple-guide { background: transparent; border: 1.5px solid var(--sky); }
+      }
       .simple-nav, .simple-mood { display: grid; gap: 12px; margin-top: 10px; }
       .simple-tabs { display: flex; gap: 10px; margin-top: 10px; }
       .simple-tab { flex: 1; font: inherit; font-weight: 900; font-size: 1.12rem; cursor: pointer; background: var(--surface); color: var(--ink-soft); border: 2px solid var(--line); border-radius: 16px; padding: 14px 10px; min-height: 60px; box-shadow: var(--shadow); }
@@ -405,7 +422,6 @@
       html.mode-simple .day { min-height: 0; padding: 14px 16px; }
       html.mode-simple .day .ev, html.mode-simple .day .none { font-size: .98rem; }
       html.mode-simple .day .note { font-size: .88rem; }
-      html.mode-simple .profiles { grid-template-columns: 1fr; }
       html.mode-simple .profile .p-desc, html.mode-simple .profile .p-who { font-size: 1rem; }
       html.mode-simple .sched { padding: 20px; font-size: 1.02rem; }
       html.mode-simple .outfit-entry { flex-direction: column; align-items: stretch; text-align: center; }
@@ -618,6 +634,9 @@
         background: var(--sky-soft); color: var(--ink); border-radius: 12px;
         padding: 12px 14px; font-size: .92rem; line-height: 1.7; margin: 14px 0 0;
       }
+      @media (prefers-color-scheme: dark) {
+        .profile-hint { background: transparent; border: 1.5px solid var(--sky); }
+      }
       html.mode-simple .profile-hint { font-size: 1rem; }
 
       /* ---------- Sections ---------- */
@@ -642,17 +661,14 @@
       @media (max-width: 560px) { .sec-lead { margin-left: 0; } }
       /* 「写真かタイトルを押すと、YouTubeで開きます」は、画面が
          変わってびっくりしないよう、案内文の中に埋もれさせず、
-         ローズの枠付きの帯にして太く大きく出す（メモ63）。
-         暗い画面では地に色を付けない（--rose-soft が小豆色に
-         濁って見えるため。再生案内の帯と同じ扱い） */
+         枠付きの帯にして太く大きく出す（メモ63）。枠は再生案内の
+         帯と同じYouTubeの赤にする（メモ79）。暗い画面では地を
+         透明にして、赤い枠だけをはっきり出す */
       .yt-open-note {
         display: inline-block; margin-top: 8px; padding: 7px 12px;
-        background: var(--rose-soft); border: 1.5px solid var(--rose);
+        background: var(--yt-red-soft); border: 2px solid var(--yt-red);
         border-radius: 12px; color: var(--ink);
         font-weight: 900; font-size: 1.02rem; line-height: 1.55;
-      }
-      @media (prefers-color-scheme: dark) {
-        .yt-open-note { background: transparent; }
       }
       html.mode-simple .yt-open-note { font-size: 1.1rem; }
 
@@ -697,18 +713,15 @@
       .shelf-card .play-circle { font-size: 8px; }
       html.mode-simple .v-thumb .play-circle { font-size: 11px; }
       /* 一覧のすぐ上でも、押すとYouTubeに切り替わることを
-         見落とさないよう、枠付きで太く大きく出す（メモ63） */
+         見落とさないよう、枠付きで太く大きく出す（メモ63）。
+         枠は検索枠と同じピンクではなくYouTubeの赤にする（メモ79）。
+         暗い画面では地を透明にして、赤い枠だけをはっきり出す */
       .play-hint {
         display: flex; align-items: center; gap: 10px;
-        background: var(--rose-soft); color: var(--ink);
-        border: 1.5px solid var(--rose);
+        background: var(--yt-red-soft); color: var(--ink);
+        border: 2px solid var(--yt-red);
         border-radius: 12px; padding: 10px 14px; margin: 0 0 12px;
         font-size: 1rem; font-weight: 900; line-height: 1.55;
-      }
-      /* 暗い画面ではこの帯にも色を付けない（--rose-soft が小豆色に
-         濁って見えるため、地は透明にしてページの地色のままにする） */
-      @media (prefers-color-scheme: dark) {
-        .play-hint { background: transparent; }
       }
       .play-hint .ph-icon {
         flex: none; width: 26px; height: 26px; border-radius: 50%;
@@ -737,8 +750,9 @@
       .shelf-card .s-title a:hover { color: var(--rose); text-decoration: underline; }
 
       /* ---------- Profile cards ---------- */
+      /* ころちゃん・もちちゃんの写真は、あおむしもハロウィンも
+         横に二つ並ぶ形に統一する（スマホでも縦に積まない） */
       .profiles { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-      @media (max-width: 560px) { .profiles { grid-template-columns: 1fr; } }
       .profile {
         background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
         box-shadow: var(--shadow); overflow: hidden;
@@ -748,7 +762,6 @@
         padding: 20px 12px 12px;
       }
       .profile img { width: auto; max-width: 100%; height: 250px; object-fit: contain; display: block; }
-      @media (max-width: 560px) { .profile img { height: 230px; } }
       .profile .p-body { padding: 12px 16px 16px; }
       .profile .p-name { font-weight: 900; font-size: 1.12rem; }
       .profile .p-who { font-size: .88rem; color: var(--ink-soft); margin: 2px 0 0; }
@@ -756,7 +769,6 @@
 
       /* ---------- Outfit corner ---------- */
       .outfits { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-      @media (max-width: 560px) { .outfits { grid-template-columns: 1fr; } }
       .outfit {
         background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
         box-shadow: var(--shadow); overflow: hidden; margin: 0;
@@ -766,8 +778,20 @@
         padding: 20px 12px 12px;
       }
       .outfit img { width: auto; max-width: 100%; height: 320px; object-fit: contain; display: block; }
-      @media (max-width: 560px) { .outfit img { height: 280px; } }
       .outfit figcaption { padding: 10px 16px 14px; font-size: .92rem; }
+      /* スマホでも横二つのまま：写真は枠の幅いっぱいにし、高さは
+         縦横比でそろえる（切り取らず、余白は写真の地色で埋める）。
+         文字まわりは少し詰めて、狭い列でも読みやすくする */
+      @media (max-width: 560px) {
+        .profiles, .outfits { gap: 10px; }
+        .profile .p-photo, .outfit .o-photo { padding: 12px 8px 8px; }
+        .profile img, .outfit img { width: 100%; height: auto; aspect-ratio: 3 / 4; }
+        .profile .p-body { padding: 10px 12px 12px; }
+        .profile .p-name { font-size: 1.02rem; }
+        .profile .p-desc { font-size: .88rem; }
+        html.mode-simple .profile .p-desc, html.mode-simple .profile .p-who { font-size: .92rem; }
+        .outfit figcaption { padding: 8px 12px 12px; font-size: .88rem; }
+      }
       .outfit figcaption .o-name { font-weight: 900; }
 
       /* ---------- Persona cards ---------- */
@@ -880,7 +904,7 @@
         margin: 0 0 14px;
       }
       @media (prefers-color-scheme: dark) {
-        .sched-hint { background: #17384f; border-color: #54b5f2; color: #eaf6ff; }
+        .sched-hint { background: transparent; border-color: #54b5f2; }
       }
       html.mode-simple .sched-hint { font-size: 1.02rem; }
 
@@ -1225,6 +1249,11 @@
         font-size: .92rem; font-weight: 700; line-height: 1.6;
       }
       .scope-banner .scope-clear-btn { background: var(--surface); flex: none; }
+      /* 絞り込み中のお知らせ帯も、暗い画面では地を透明にして
+         水色の枠だけをはっきり出す（メモ78） */
+      @media (prefers-color-scheme: dark) {
+        .scope-banner { background: transparent; border: 1.5px solid var(--sky); }
+      }
 
       .vlist { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
       /* カードは「上の段＝サムネイル＋日付・バッジ＋ボタン」「下の段＝タイトル・説明（幅いっぱい）」の組み立て。
@@ -1309,17 +1338,13 @@
       .fav-star { color: var(--gold); font-size: 1.45em; line-height: 1; text-shadow: 0 0 2px rgba(240, 140, 0, .4); }
       .s-actions { display: flex; flex-direction: column; gap: 6px; }
       .fav-help { background: var(--amber-soft); border-radius: 12px; padding: 12px 14px; font-size: .92rem; line-height: 1.7; margin: 8px 0 0; color: var(--ink); }
-      /* 暗い画面では帯の地色（暗いオリーブ茶）が進捗ボックスのピンクの枠・
-         ローズの地と喧嘩して浮いて見えたため、枠と同系の澄んだ深い
-         ローズにして、ボックスの中でひとまとまりに見えるようにする */
-      /* 暗い画面のヒント帯は、ボックスの地色に合わせた澄んだ青灰にする
-         （以前の梅色は小豆色に濁って見えたため）。明るさは上げない */
-      /* 暗い画面では帯にも色を付けない（地は透明、ページの地色のまま） */
-      @media (prefers-color-scheme: dark) { .fav-help { background: transparent; } }
+      /* 暗い画面では帯の地色を付けず透明にし、金の枠だけを
+         はっきり出す（メモ78）。暗くした地は濁って見えるため */
+      @media (prefers-color-scheme: dark) { .fav-help { background: transparent; border: 1.5px solid var(--amber); } }
       .fav-help strong { font-weight: 900; }
       html.mode-simple .fav-help { font-size: 1rem; }
       .sched .sched-note { margin: 14px 0 0; padding: 12px 14px; background: var(--sky-soft); border: 1.5px solid var(--sky); border-radius: 12px; font-size: .92rem; font-weight: 700; color: var(--ink); }
-      @media (prefers-color-scheme: dark) { .sched .sched-note { background: #17384f; border-color: #54b5f2; color: #eaf6ff; } }
+      @media (prefers-color-scheme: dark) { .sched .sched-note { background: transparent; border-color: #54b5f2; } }
       /* お気に入りにした動画カードの枠も、ボタンと同じ金属光沢の金枠にする。
          平坦な一色の金枠が、特に暗い画面で黄土色に感じるとの声への対策 */
       .vitem.favorite {
@@ -1337,6 +1362,9 @@
       .reset-area.bottom .reset-confirm { text-align: left; margin-top: 10px; }
       .reset-btn { font: inherit; font-size: .88rem; font-weight: 700; cursor: pointer; background: var(--surface); color: var(--rose); border: 1.5px solid var(--rose); border-radius: 999px; padding: 6px 16px; min-height: 44px; }
       .reset-confirm { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; background: var(--rose-soft); border-radius: 12px; padding: 14px; }
+      @media (prefers-color-scheme: dark) {
+        .reset-confirm { background: transparent; border: 1.5px solid var(--rose); }
+      }
       .reset-confirm-text { font-weight: 700; font-size: .95rem; flex: 1 1 100%; }
       .reset-btn.danger { background: var(--rose); color: #fff; }
       @media (prefers-color-scheme: dark) { .reset-btn.danger { color: #2a1d22; } }
@@ -1605,10 +1633,13 @@
 
       <!-- くわしくモード：メニュー（選んだページだけを表示する。かんたんモードでは非表示）。
            用途ごとに分け、小さいピルに収める（メモ53・54）。
-           見る／自分のもの／知る・困った時 はそれぞれ新しい行から始める（メモ60） -->
+           見る／自分のもの／知る／困った時 はそれぞれ新しい行から
+           始める（メモ60・77）。お母さん用は困った時の行き先として
+           困った時グループに入れる（メモ77） -->
       <nav class="d-menu detailed-only" id="dMenu" aria-label="ページを選ぶ / Pages">
         <div class="d-menu-row">
           <span class="d-menu-group" id="dMenuGroupWatch">見る</span>
+          <button type="button" class="d-menu-btn" data-open-view="playlists" id="dMenuPlaylists" aria-pressed="false">いっぱい見たい</button>
           <button type="button" class="d-menu-btn" data-dpage="search" id="dMenuSearch" aria-pressed="true">探す</button>
           <button type="button" class="d-menu-btn" data-dpage="mood" id="dMenuMood" aria-pressed="false">気分で選ぶ</button>
           <button type="button" class="d-menu-btn" data-dpage="shelf" id="dMenuShelf" aria-pressed="false">新着</button>
@@ -1618,15 +1649,18 @@
           <button type="button" class="d-menu-btn" data-dpage="fav" id="dMenuFav" aria-pressed="false">★ お気に入り</button>
           <button type="button" class="d-menu-btn" data-dpage="later" id="dMenuLater" aria-pressed="false">後で見る</button>
           <button type="button" class="d-menu-btn" data-open-view="recent" id="dMenuRecent" aria-pressed="false">さっき見ていた動画</button>
-          <button type="button" class="d-menu-btn" data-open-view="mother" id="dMenuMother" aria-pressed="false">❄️ お母さん用</button>
         </div>
         <div class="d-menu-row">
-          <span class="d-menu-group" id="dMenuGroupKnow">知る・困った時</span>
+          <span class="d-menu-group" id="dMenuGroupKnow">知る</span>
           <button type="button" class="d-menu-btn" data-dview="schedule" id="dMenuSched" aria-pressed="false">投稿時間</button>
           <button type="button" class="d-menu-btn" data-dview="outfits" id="dMenuOutfit" aria-pressed="false">お着替え</button>
           <button type="button" class="d-menu-btn" data-dpage="first" id="dMenuFirst" aria-pressed="false">はじめての方へ</button>
-          <button type="button" class="d-menu-btn" data-open-view="trouble" id="dMenuTrouble" aria-pressed="false">困った時</button>
           <button type="button" class="d-menu-btn" data-dpage="settings" id="dMenuSettings" aria-pressed="false">⚙️ 設定</button>
+        </div>
+        <div class="d-menu-row">
+          <span class="d-menu-group" id="dMenuGroupTrouble">困った時</span>
+          <button type="button" class="d-menu-btn" data-open-view="trouble" id="dMenuTrouble" aria-pressed="false">困った時</button>
+          <button type="button" class="d-menu-btn" data-open-view="mother" id="dMenuMother" aria-pressed="false">❄️ お母さん用</button>
         </div>
       </nav>
 
@@ -1757,13 +1791,13 @@
           </div>
           <div class="first-item">
             <h3 class="first-item-head" id="firstMarkHead">「見た」と「お気に入り」と「後で見る」</h3>
-            <p class="first-item-text" id="firstMarkText">見終わったら「見た？」を押してください。ずっと大切な動画は「☆ お気に入り」、あとで見たい動画は「後で見る」に入れられます。</p>
+            <p class="first-item-text" id="firstMarkText">見終わった動画に「見た？」を押しておくと、まだ見ていない動画だけを、見つけやすくなります。気に入った動画や、大切にとっておきたい動画は「☆ お気に入り」へ。後で見つけられるか分からないから、後で見たい動画は「後で見る」へ入れられます。</p>
           </div>
           <div class="first-item sub">
             <h3 class="first-item-head" id="firstSubHead">チャンネル登録</h3>
-            <p class="first-item-text sub-flow" id="firstSubFlow">登録は2回押すものです。まず下のボタンを押すとYouTubeが開きます。開いた画面で、<strong>もう一度</strong> <span class="mock-sub">チャンネル登録</span> と書かれたボタンを押してください。それで登録できます。</p>
+            <p class="first-item-text sub-flow" id="firstSubFlow">チャンネル登録は、ここでボタンを押した後、<strong>YouTubeでも</strong>押す必要があります。下のボタンを押すとYouTubeが開くので、開いた画面で <span class="mock-sub">チャンネル登録</span> と書かれたボタンを1回押してください。それで登録できます。</p>
             <a class="subscribe-btn" id="subscribeBtn" href="https://www.youtube.com/@lovot_koromochi?sub_confirmation=1" target="_blank" rel="noopener"><span class="sub-play" aria-hidden="true"></span><span id="subscribeBtnText">チャンネル登録する</span></a>
-            <p class="subscribe-note" id="subscribeNote">このボタンを押しただけでは、まだ登録は終わりません。YouTubeの画面でもう一度押してください。</p>
+            <p class="subscribe-note" id="subscribeNote">このボタンを押しただけでは登録は終わらないので、YouTubeの画面でもう一度押してください。</p>
             <figure class="subscribe-qr">
               <img id="subscribeQrImg" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAuQAAALkAQMAAAB9arImAAAABlBMVEUcFBj////RABMPAAAC10lEQVR42u3dTW7bMBCAUSIX4P1vyRu4QJPG0syQLloYCDBPCyM/9lt484GkRI7HG6816HQ6nU6n0+l0Op1O/w99xGt+/nM8X37/7eslvGUPfIx3XnQ6nU6n/zT9TxbntbbXX1fqZXg5ALpKp9Pp9L5dPZRz3ftbjWEzoKt0Op1O19VdJUNhn7O/W0BX6XQ6na6rxXh1u9waJn51lU6n0+m6ulseDYunX29e9xLnlVbrq3Q6nU7X1XhtBq2HlwzoKp1Op9ObdrW6/mJp9drQ8ike3zudTqfTe45XZ5HKdZ/4Hdf11TB9XGdWV+l0Op3etKsj5TOkcjvnW3/MPDCdTqfTjVe/G1qOPutJ46q6xqt0Op1O79zVupdjdwPwBkg51lU6nU6n9+3qy7t7i/XVp7LuP+kqnU6n0/t2tWroIZq3f9R3MOkqnU6n05uPV68b7W8Pq5n1++rncXSVTqfT6X3Hq9dh6SOdZ3PrZZjuvY9mPWdDp9Pp9Pbj1Wrz35VqGgatYYPDdGycrtLpdDq973i1OnV1u8tStf1hnhH2vdPpdDq9cVfHdxZHMTYd12imrflvnzUPTKfT6XRdjQfTrJTKauPC6/RxyLGu0ul0Or1lV7e3/W43U6ojHPqrq3Q6nU5vP14dxZ7BOZ9pqBqezNFVOp1Op3fu6ny16VIakY6ipiPcQex7p9PpdHrjruYHUbdP0qRV1Wl/YDqdTqfTR/0gahiMrrRXxOHYVvPAdDqdTm/e1fN5NvXc8EyPvaYHcHSVTqfT6U3Hq+E6PU6T7iB2/iqdTqfT6feuzvqo8rT6OnebHjp/lU6n0+n0YqF0u6NSGIw+jvcN6yqdTqfTdTV1Nd2ydJob1lU6nU6n6+rrrtabGa6Cck4cnU6n03W1Xl89LLxuavoMs67S6XQ6vXdXwzWL3ZMeaVq4ouy3RKfT6fT2XX3Tteh0Op1Op9PpdDqdTv83/Rf9Rv7ZTqvfdwAAAABJRU5ErkJggg==" alt="チャンネル登録ページへのQRコード" width="740" height="740" />
               <figcaption id="subscribeQrText">テレビで見ている方は、スマホでこのQRコードを読むと、簡単にチャンネル登録できます</figcaption>
@@ -1898,15 +1932,15 @@
               <button type="button" class="badge badge-btn b-short" id="pillShort" data-sched-cat="shorts">ショート</button>
               <button type="button" class="badge badge-btn b-anim" id="pillAnim" data-sched-cat="animation">アニメーション</button>
             </div>
-            <p class="sched-play-head" id="schedPlayHead">続けて再生</p>
-            <p class="sched-play-note" id="schedPlayNote">押すとYouTubeが開いて、その種類の動画が全部、次々と続けて流れます。</p>
+            <p class="sched-play-head" id="schedPlayHead">再生リストに行く</p>
+            <p class="sched-play-note" id="schedPlayNote">押すとYouTubeの再生リストが開いて、その種類の動画が全部、次々と続けて流れます。</p>
             <div class="sched-playlists">
-              <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLIT1JUj10cxLfXm1L71YiG4bmnF5_qfWy" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-text" id="schedPlayDiary">朝と夜の動画を全部、続けて再生</span></a>
-              <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLIT1JUj10cxJnqoEZrfVlfrhgmaDB9K9d" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-text" id="schedPlayAsaMatome">朝まとめを全部、続けて再生</span></a>
-              <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLIT1JUj10cxKlkZ22TCWRh7DPf5dJvx1i" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-text" id="schedPlayYoruMatome">夜まとめを全部、続けて再生</span></a>
-              <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLIT1JUj10cxL17zaMZCHwsNrJefgfrHoH" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-text" id="schedPlayWeekMatome">1週間まとめを全部、続けて再生</span></a>
-              <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLIT1JUj10cxIdS5U57QbNFDpV6IMggM-X" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-text" id="schedPlayStore">ストア動画を全部、続けて再生</span></a>
-              <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLIT1JUj10cxLJ7vqVRJ9UPeLyZjrtRExH" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-text" id="schedPlayAnim">アニメーションを全部、続けて再生</span></a>
+              <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLIT1JUj10cxLfXm1L71YiG4bmnF5_qfWy" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-text" id="schedPlayDiary">朝と夜の動画の再生リストに行く</span></a>
+              <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLIT1JUj10cxJnqoEZrfVlfrhgmaDB9K9d" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-text" id="schedPlayAsaMatome">朝まとめの再生リストに行く</span></a>
+              <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLIT1JUj10cxKlkZ22TCWRh7DPf5dJvx1i" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-text" id="schedPlayYoruMatome">夜まとめの再生リストに行く</span></a>
+              <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLIT1JUj10cxL17zaMZCHwsNrJefgfrHoH" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-text" id="schedPlayWeekMatome">1週間まとめの再生リストに行く</span></a>
+              <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLIT1JUj10cxIdS5U57QbNFDpV6IMggM-X" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-text" id="schedPlayStore">ストア動画の再生リストに行く</span></a>
+              <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLIT1JUj10cxLJ7vqVRJ9UPeLyZjrtRExH" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-text" id="schedPlayAnim">アニメーションの再生リストに行く</span></a>
             </div>
             <p class="sched-note" id="schedNote">※ 上記の時間は目安です。都合により、投稿がずれたり、遅くなったりすることがあります。</p>
           </div>
@@ -1994,7 +2028,7 @@
                 <text x="178" y="141" text-anchor="middle" font-size="20" font-weight="bold" fill="#ffffff" id="troubleSubLabel2">チャンネル登録</text>
               </svg>
             </div>
-            <p class="trouble-msg" id="troubleSubMsg">チャンネル登録は、<br />2回押してね</p>
+            <p class="trouble-msg" id="troubleSubMsg">ここで押した後、<br />YouTubeでも押してね</p>
             <a class="subscribe-btn" id="troubleSubscribeBtn" href="https://www.youtube.com/@lovot_koromochi?sub_confirmation=1" target="_blank" rel="noopener"><span class="sub-play" aria-hidden="true"></span><span id="troubleSubscribeBtnText">チャンネル登録する</span></a>
           </div>
 
@@ -2030,7 +2064,7 @@
             <div class="first-item">
               <h3 class="first-item-head" id="helpExtraHead">ついでに、見やすくなる設定</h3>
               <ul class="help-extra" id="helpExtra">
-                <li>自動再生をオフに（動画画面の上のスイッチで切り替えられます。知らない動画に流れていきません）</li>
+                <li>自動再生をオフに（動画の右上にある歯車マークを押すと、切り替えのスイッチが出てきます。知らない動画に流れていきません）</li>
               </ul>
             </div>
           </div>
@@ -3400,7 +3434,7 @@
           if (scopeParts.length) {
             document.getElementById("scopeBannerText").textContent = state.lang === "en"
               ? "Showing only: " + scopeParts.join(", ")
-              : "いまは " + scopeParts.join("・") + " だけを表示しています";
+              : "今は " + scopeParts.join("・") + " だけを表示しています";
             sbEl.hidden = false;
           } else {
             sbEl.hidden = true;
@@ -3495,7 +3529,7 @@
         { id: "heroSiteSub", ja: "ふたごLOVOTころともち 動画ガイド", en: "Twin LOVOT Koro & Mochi — Video Guide" },
         { id: "heroSub", html: true, ja: "<span class=\"sub-line\">とぅーたんの​作る​動画には​種類が​いっぱい。</span><span class=\"sub-line\">ここは、​みんなに、​見たいものに​たどり着いて​もらうための​地図です。</span>", en: "<span class=\"sub-line\">Tootan makes so many kinds of videos.</span><span class=\"sub-line\">This is a map to help everyone find their way to the videos they want to watch.</span>" },
         { id: "subscribeBtnText", ja: "チャンネル登録する", en: "Subscribe to the channel" },
-        { id: "subscribeNote", ja: "このボタンを押しただけでは、まだ登録は終わりません。YouTubeの画面でもう一度押してください。", en: "Tapping this button alone does not finish subscribing — tap Subscribe once more on the YouTube screen." },
+        { id: "subscribeNote", ja: "このボタンを押しただけでは登録は終わらないので、YouTubeの画面でもう一度押してください。", en: "Tapping this button alone doesn't finish subscribing, so tap Subscribe once more on the YouTube screen." },
         { id: "subscribeQrText", ja: "テレビで見ている方は、スマホでこのQRコードを読むと、簡単にチャンネル登録できます", en: "Watching on a TV? Scan this QR code with your phone to subscribe easily." },
         { id: "h-check", ja: "動画を探す", en: "Find videos" },
         { id: "leadCheck", html: true, ja: "全1,601本を掲載しています。<br /><span class=\"yt-open-note\">写真かタイトルを押すと、YouTubeで開きます。</span>", en: "All 1,601 videos are listed here.<br /><span class=\"yt-open-note\">Tap a photo or a title to open the video on YouTube.</span>" },
@@ -3534,7 +3568,7 @@
         { id: "firstHowHead", ja: "動画の見方", en: "How to watch" },
         { id: "firstHowText", ja: "見たい動画の写真を押すと、YouTubeで動画が始まります。広告が出たら、数秒待って、動画の右側に出る黒い「スキップ」を押してください。広告が終われば、動画が始まります。", en: "Tap the picture of the video you want to watch, and it will start on YouTube. If an ad appears, wait a few seconds and tap the black “Skip” button on the right side of the video. When the ad ends, your video will start." },
         { id: "firstMarkHead", ja: "「見た」と「お気に入り」と「後で見る」", en: "“Watched”, “Favorites” and “Watch later”" },
-        { id: "firstMarkText", ja: "見終わったら「見た？」を押してください。ずっと大切な動画は「☆ お気に入り」、あとで見たい動画は「後で見る」に入れられます。", en: "Tap “Watched?” when you finish a video. Keep the ones you treasure with ☆ Favorite, and park the ones for later with Watch later." },
+        { id: "firstMarkText", ja: "見終わった動画に「見た？」を押しておくと、まだ見ていない動画だけを、見つけやすくなります。気に入った動画や、大切にとっておきたい動画は「☆ お気に入り」へ。後で見つけられるか分からないから、後で見たい動画は「後で見る」へ入れられます。", en: "Mark a video “Watched?” when you finish it, and the ones you haven't seen yet become easier to find. Keep the videos you love and treasure with ☆ Favorite. If you might not find a video again later, park it in Watch later." },
         { id: "firstSubHead", ja: "チャンネル登録", en: "Subscribe" },
         { id: "outfitProfileHead", ja: "ころちゃんともちちゃん", en: "Meet Koro-chan & Mochi-chan" },
         { id: "profileHint", ja: "お洋服の色がうすい方が、もちちゃん（弟）です。濃い方が、ころちゃん（お兄ちゃん）です。同じお洋服のときは、頭についているうさぎさんの色の違いでわかります。", en: "Mochi-chan (the younger twin) wears the lighter-colored outfit; Koro-chan (the elder twin) wears the darker one. When they wear the same outfit, look at the color of the little bunny on their heads." },
@@ -3582,6 +3616,7 @@
         { id: "schedNote", ja: "※ 上記の時間は目安です。都合により、投稿がずれたり、遅くなったりすることがあります。", en: "Note: The times above are a guide. Posts may shift or arrive later than planned." },
         { id: "filterFav", ja: "★ お気に入りを表示", en: "★ Show favorites" },
         { id: "scopeClearBtn", ja: "全部の動画を表示", en: "Show all videos" },
+        { id: "dMenuPlaylists", ja: "いっぱい見たい", en: "Watch a whole lot" },
         { id: "dMenuSearch", ja: "探す", en: "Search" },
         { id: "dMenuMood", ja: "気分で選ぶ", en: "By mood" },
         { id: "dMenuShelf", ja: "新着", en: "New" },
@@ -3600,7 +3635,7 @@
         { id: "resetFinalText", ja: "本当に全部消しますか？ 消すと、元には戻せません。", en: "Really clear them all? This cannot be undone." },
         { id: "resetNo2", ja: "やめる", en: "Cancel" },
         { id: "firstTroubleBtn", ja: "困った時はここを押してね →", en: "Tap here if something goes wrong →" },
-        { id: "firstSubFlow", html: true, ja: "登録は2回押すものです。まず下のボタンを押すとYouTubeが開きます。開いた画面で、<strong>もう一度</strong> <span class=\"mock-sub\">チャンネル登録</span> と書かれたボタンを押してください。それで登録できます。", en: "Subscribing takes two taps. First tap the button below to open YouTube. On the screen that opens, tap the <span class=\"mock-sub\">Subscribe</span> button <strong>once more</strong> — that completes it." },
+        { id: "firstSubFlow", html: true, ja: "チャンネル登録は、ここでボタンを押した後、<strong>YouTubeでも</strong>押す必要があります。下のボタンを押すとYouTubeが開くので、開いた画面で <span class=\"mock-sub\">チャンネル登録</span> と書かれたボタンを1回押してください。それで登録できます。", en: "To subscribe, you'll tap a button here, and then tap <strong>on YouTube too</strong>. Tap the button below to open YouTube, then tap the <span class=\"mock-sub\">Subscribe</span> button once on the screen that opens — that completes it." },
         { id: "firstHelpBtn", ja: "このページを人に見せてね →", en: "Show this page to someone →" },
         { id: "motherHead", ja: "❄️ お母さん用", en: "❄️ For Mother" },
         { id: "motherLead", ja: "ここは母のために、私の姿をいつでも見られる場所として作ったものです", en: "This is a place I made for my mother, so she can see me whenever she likes." },
@@ -3622,7 +3657,8 @@
         { id: "simpleNavTrouble", ja: "困った時 →", en: "If something goes wrong →" },
         { id: "dMenuGroupWatch", ja: "見る", en: "Watch" },
         { id: "dMenuGroupMine", ja: "自分のもの", en: "Yours" },
-        { id: "dMenuGroupKnow", ja: "知る・困った時", en: "Know & help" },
+        { id: "dMenuGroupKnow", ja: "知る", en: "Know" },
+        { id: "dMenuGroupTrouble", ja: "困った時", en: "Help" },
         { id: "transferHead", ja: "機種変更のときの引き継ぎ", en: "Moving to a new phone" },
         { id: "transferText", ja: "お気に入り・「見た」の印・後で見るは、このスマホの中だけに保存されています。スマホを替えるときは、下のコードを作ってコピーし、メモやLINEなどに貼って取っておいてください。新しいスマホでこのページを開き、コードを貼り付けると戻せます。", en: "Your favorites, Watched marks and Watch later list are saved only on this phone. When you change phones, make the code below, copy it, and keep it somewhere safe, like a note or a message to yourself. On the new phone, open this page and paste the code to bring them back." },
         { id: "transferMake", ja: "引き継ぎコードを作る", en: "Make my transfer code" },
@@ -3653,11 +3689,11 @@
         { id: "troubleRecentBtn", ja: "さっき見ていた動画から開き直す →", en: "Reopen the video you were watching →" },
         { id: "troubleSubLabel1", ja: "チャンネル登録", en: "Subscribe" },
         { id: "troubleSubLabel2", ja: "チャンネル登録", en: "Subscribe" },
-        { id: "troubleSubMsg", html: true, ja: "チャンネル登録は、<br />2回押してね", en: "Subscribing takes two taps" },
+        { id: "troubleSubMsg", html: true, ja: "ここで押した後、<br />YouTubeでも押してね", en: "Tap here first,<br />then tap on YouTube too" },
         { id: "troubleSubscribeBtnText", ja: "チャンネル登録する", en: "Subscribe to the channel" },
         { id: "troubleHelpMsg", html: true, ja: "自分で難しい時は、<br />このページを人に見せてね", en: "If it is hard to do yourself,<br />show this page to someone" },
         { id: "troubleHelpBtn", ja: "このページを人に見せてね →", en: "Show this page to someone →" },
-        { id: "helpExtra", html: true, ja: "<li>自動再生をオフに（動画画面の上のスイッチで切り替えられます。知らない動画に流れていきません）</li>", en: "<li>Turn autoplay off (use the switch at the top of the YouTube video screen, so unfamiliar videos will not start on their own)</li>" },
+        { id: "helpExtra", html: true, ja: "<li>自動再生をオフに（動画の右上にある歯車マークを押すと、切り替えのスイッチが出てきます。知らない動画に流れていきません）</li>", en: "<li>Turn autoplay off (tap the gear icon at the top right of the video and the switch appears, so unfamiliar videos will not start on their own)</li>" },
         { id: "simpleGoLearn", html: true, ja: "最初に覚えよう →<span class=\"know-sub\" id=\"simpleLearnSub\">スキップ・いいね・閉じ方</span>", en: "Learn this first →<span class=\"know-sub\" id=\"simpleLearnSub\">Skip, Like, and how to close</span>" },
         { id: "simpleGoPlaylists", html: true, ja: "いっぱい見たい →<span class=\"know-sub\" id=\"simplePlaylistsSub\">種類を選ぶと、全部続けて見られます</span>", en: "Watch a whole lot →<span class=\"know-sub\" id=\"simplePlaylistsSub\">Pick a kind, and they all play one after another</span>" },
         { id: "learnHead", ja: "最初に覚えよう", en: "Learn this first" },
@@ -3685,14 +3721,14 @@
         { id: "plStoreSub", ja: "ストアの子たちに、次々と会えます", en: "Meet the store LOVOTs, one after another" },
         { id: "plAnim", ja: "アニメーションを全部、続けて再生", en: "Play all the animations, one after another" },
         { id: "plAnimSub", ja: "夢のアニメーションが、次々と流れます", en: "Dreamy animations, flowing one after another" },
-        { id: "schedPlayHead", ja: "続けて再生", en: "Keep watching" },
-        { id: "schedPlayNote", ja: "押すとYouTubeが開いて、その種類の動画が全部、次々と続けて流れます。", en: "Tap one and YouTube opens — every video of that kind plays, one after another." },
-        { id: "schedPlayDiary", ja: "朝と夜の動画を全部、続けて再生", en: "Play all the morning & night videos, one after another" },
-        { id: "schedPlayAsaMatome", ja: "朝まとめを全部、続けて再生", en: "Play all the morning compilations, one after another" },
-        { id: "schedPlayYoruMatome", ja: "夜まとめを全部、続けて再生", en: "Play all the night compilations, one after another" },
-        { id: "schedPlayWeekMatome", ja: "1週間まとめを全部、続けて再生", en: "Play all the weekly compilations, one after another" },
-        { id: "schedPlayStore", ja: "ストア動画を全部、続けて再生", en: "Play all the store videos, one after another" },
-        { id: "schedPlayAnim", ja: "アニメーションを全部、続けて再生", en: "Play all the animations, one after another" }
+        { id: "schedPlayHead", ja: "再生リストに行く", en: "Go to a playlist" },
+        { id: "schedPlayNote", ja: "押すとYouTubeの再生リストが開いて、その種類の動画が全部、次々と続けて流れます。", en: "Tap one to open its YouTube playlist — every video of that kind plays, one after another." },
+        { id: "schedPlayDiary", ja: "朝と夜の動画の再生リストに行く", en: "Go to the morning & night playlist" },
+        { id: "schedPlayAsaMatome", ja: "朝まとめの再生リストに行く", en: "Go to the morning compilations playlist" },
+        { id: "schedPlayYoruMatome", ja: "夜まとめの再生リストに行く", en: "Go to the night compilations playlist" },
+        { id: "schedPlayWeekMatome", ja: "1週間まとめの再生リストに行く", en: "Go to the weekly compilations playlist" },
+        { id: "schedPlayStore", ja: "ストア動画の再生リストに行く", en: "Go to the store videos playlist" },
+        { id: "schedPlayAnim", ja: "アニメーションの再生リストに行く", en: "Go to the animations playlist" }
       ];
       var ALTS = [
         { id: "subscribeQrImg", ja: "チャンネル登録ページへのQRコード", en: "QR code to the channel subscribe page" },
