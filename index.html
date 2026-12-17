@@ -32,6 +32,9 @@
         --line: #e8d9d4;
         --rose: #bf3b5d;
         --rose-soft: #fbe3ea;
+        /* ボタンを押した瞬間だけの色。全ボタン共通でこの色に変わる
+           （2026-12-17 本人指摘：押した反応を全画面で統一） */
+        --rose-press: #f2b8ca;
         /* ローズの淡い地の上に置く文字用。--rose のままだと淡い地で
            薄まって読めないため、文字だけ一段深くする（メモ87） */
         --rose-ink: #a82e4e;
@@ -167,6 +170,8 @@
           --line: #4b434a;
           --rose: #ef9db4;
           --rose-soft: #50333f;
+          /* 押した瞬間だけの色（暗い画面）。明るい画面と同じ決まり */
+          --rose-press: #7c465a;
           --rose-ink: #ef9db4;
           /* YouTube帯の赤は暗い画面でも同じ濃さ（白文字が読める濃さ） */
           --yt-red: #e62117;
@@ -310,7 +315,7 @@
          ボタンと同じ面の色＋影で、枠では囲まない（メモ87） */
       .simple-recent { margin: 0; }
       .recent-big-btn { font: inherit; cursor: pointer; width: 100%; text-align: left; background: var(--surface); border: none; border-radius: 16px; padding: 12px 16px; min-height: 72px; box-shadow: var(--shadow); display: flex; gap: 12px; align-items: center; color: var(--ink); }
-      .recent-big-btn:hover { background: var(--rose-soft); }
+      @media (hover: hover) { .recent-big-btn:hover { background: var(--rose-soft); } }
       .recent-big-btn .rb-label { font-weight: 900; font-size: 1.18rem; display: block; }
       .recent-big-btn .rb-title { font-size: .95rem; font-weight: 700; display: block; line-height: 1.5; }
       .recent-big-btn .rb-when { font-size: .88rem; color: var(--ink-soft); display: block; }
@@ -324,7 +329,7 @@
       .recent-top-card .rt-meta { font-size: .85rem; color: var(--ink-soft); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 10px; }
       .recent-top-card .rt-title { font-weight: 900; font-size: 1.12rem; line-height: 1.55; margin-top: 4px; overflow-wrap: break-word; }
       .recent-top-card .rt-title a { color: inherit; text-decoration: none; }
-      .recent-top-card .rt-title a:hover { color: var(--rose); text-decoration: underline; }
+      @media (hover: hover) { .recent-top-card .rt-title a:hover { color: var(--rose); text-decoration: underline; } }
       .recent-top-card .rt-actions { display: flex; gap: 8px; margin-top: 12px; }
       .recent-top-card .rt-actions .watch-btn, .recent-top-card .rt-actions .fav-btn, .recent-top-card .rt-actions .later-btn { flex: 1 1 0; min-width: 0; }
       html.mode-simple .recent-top-card .rt-title { font-size: 1.28rem; }
@@ -433,7 +438,7 @@
         border-radius: 999px; padding: 10px 24px; min-height: 56px; flex: none;
         box-shadow: var(--shadow);
       }
-      .step-back-btn:hover { background: var(--rose-soft); }
+      @media (hover: hover) { .step-back-btn:hover { background: var(--rose-soft); } }
       .step-now { font-weight: 900; font-size: 1.18rem; }
       /* 一覧画面の見出しは、「もどる」の横の .step-now だけにする
          （2026-12-17 本人指摘）。一覧側の見出し #listHead も同じ名前を
@@ -442,13 +447,15 @@
       html.mode-simple.simple-step-on #listHead { display: none; }
       /* かんたんモード：分岐パネル内の「もどる」と、主役ボタンの強調 */
       .panel-back-btn { font: inherit; font-weight: 900; font-size: 1.05rem; cursor: pointer; justify-self: start; background: var(--surface); color: var(--ink); border: none; border-radius: 999px; padding: 10px 24px; min-height: 56px; box-shadow: var(--shadow); }
-      .panel-back-btn:hover { background: var(--rose-soft); }
-      .big-nav-btn.primary, .big-nav-btn.primary[aria-pressed="true"] { background: var(--rose); color: #fff; }
-      @media (prefers-color-scheme: dark) { .big-nav-btn.primary, .big-nav-btn.primary[aria-pressed="true"] { color: #2a1d22; } }
+      @media (hover: hover) { .panel-back-btn:hover { background: var(--rose-soft); } }
+      /* 大きなメニューボタンは、開いただけではどれも色なしの普通の
+         状態にする（2026-12-17 本人指摘）。以前は「見てない動画を
+         探す」だけ全体がピンクで、他のボタンと見え方が違っていた */
       .big-nav-btn, .big-mood-btn { font: inherit; font-weight: 900; font-size: 1.18rem; cursor: pointer; text-align: left; background: var(--surface); color: var(--ink); border: none; border-radius: 16px; padding: 16px 20px; min-height: 64px; box-shadow: var(--shadow); width: 100%; }
-      .big-nav-btn:hover, .big-mood-btn:hover { background: var(--rose-soft); }
+      @media (hover: hover) { .big-nav-btn:hover, .big-mood-btn:hover { background: var(--rose-soft); } }
       a.big-nav-btn { display: block; text-decoration: none; }
-      .big-nav-btn[aria-pressed="true"], .big-mood-btn[aria-pressed="true"] { background: var(--rose-soft); }
+      /* 選んだ大きなボタンの色は残さない。色が変わるのは押した瞬間だけ
+         （下の共通ルール）。戻ってきた画面でも全ボタン色なしで開く */
       /* かんたんモードの大きなボタンには絵のマークを付ける（メモ90）。
          文字ばかり並ぶと指が覚えられないため、左に大きな絵のタイルを
          置き、種類ごとに絵と地の色を固定する。同じ行き先は、どの
@@ -469,7 +476,6 @@
       .mk-teal { background: var(--teal-soft); }
       .mk-anim { background: var(--anim-pill-soft); }
       .mk-short { background: var(--short-soft); }
-      .mk-surface { background: var(--surface); }
       .mk-gold { background: var(--gold-frame); }
       .mk-duo { background: linear-gradient(90deg, var(--sky-soft) 0 50%, var(--night-soft) 50% 100%); }
       .mk-duo-asa { background: linear-gradient(90deg, var(--sky-soft) 0 50%, var(--rose-soft) 50% 100%); }
@@ -558,7 +564,7 @@
         width: 2em; height: 1.6em; border-radius: .5em;
         font-size: 1em; line-height: 1; vertical-align: middle; margin-right: .4em;
       }
-      .d-menu-btn:hover { background: var(--rose-soft); }
+      @media (hover: hover) { .d-menu-btn:hover { background: var(--rose-soft); } }
       .d-menu-btn[aria-pressed="true"] { background: var(--rose); color: #fff; }
       @media (prefers-color-scheme: dark) { .d-menu-btn[aria-pressed="true"] { color: #2a1d22; } }
       /* くわしいモードの各ページの「もどる」（メモ47）。
@@ -573,7 +579,7 @@
         padding: 10px 24px; min-height: 56px; margin: 0 0 14px;
         box-shadow: var(--shadow);
       }
-      .dpage-back-btn:hover { background: var(--rose-soft); }
+      @media (hover: hover) { .dpage-back-btn:hover { background: var(--rose-soft); } }
       .dpage-back-btn.bottom { margin: 22px 0 0; }
       html.mode-simple .dpage-back-btn { display: none; }
       html.mode-detailed .dpage { display: none; }
@@ -622,7 +628,7 @@
       /* 「← 動画ガイドに戻る」も他の画面の「もどる」と同じ色・大きさに
          統一する（2026-12-17 本人指摘）。以前は薄いピンクで小さかった */
       .back-btn { background: var(--surface); color: var(--ink); font-size: 1.05rem; padding: 10px 24px; min-height: 56px; box-shadow: var(--shadow); margin-bottom: 18px; }
-      .back-btn:hover { background: var(--rose-soft); }
+      @media (hover: hover) { .back-btn:hover { background: var(--rose-soft); } }
       .back-btn.bottom { margin: 20px 0 0; }
       .outfit-head { margin-top: 4px; }
       /* タイトルとサブタイトルはひと組。「間が空きすぎ」との声で、
@@ -690,7 +696,8 @@
         border-radius: 999px; padding: 12px 28px; min-height: 52px;
         box-shadow: 0 3px 12px rgba(160, 20, 10, .28);
       }
-      .subscribe-btn:hover, .subscribe-btn:focus-visible { background: #c81e12; }
+      @media (hover: hover) { .subscribe-btn:hover { background: #c81e12; } }
+      html.using-keys .subscribe-btn:focus-visible { background: #c81e12; }
       .subscribe-btn .sub-play {
         flex: none; width: 26px; height: 19px; border-radius: 5px;
         background: #fff; display: inline-flex; align-items: center; justify-content: center;
@@ -804,7 +811,8 @@
         content: ""; margin-left: .26em;
         border-left: .92em solid #fff; border-top: .57em solid transparent; border-bottom: .57em solid transparent;
       }
-      a:hover .play-circle, a:focus-visible .play-circle { background: var(--rose); }
+      @media (hover: hover) { a:hover .play-circle { background: var(--rose); } }
+      html.using-keys a:focus-visible .play-circle { background: var(--rose); }
       .shelf-card .play-mark { right: 4px; bottom: 4px; }
       .shelf-card .play-circle { font-size: 8px; }
       html.mode-simple .v-thumb .play-circle { font-size: 11px; }
@@ -850,7 +858,7 @@
         color: inherit; text-decoration: none; display: -webkit-box;
         -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
       }
-      .shelf-card .s-title a:hover { color: var(--rose); text-decoration: underline; }
+      @media (hover: hover) { .shelf-card .s-title a:hover { color: var(--rose); text-decoration: underline; } }
 
       /* ---------- Profile cards ---------- */
       /* ころちゃん・もちちゃんの写真は、あおむしもハロウィンも
@@ -914,7 +922,6 @@
          hover はマウスのある画面だけに限る：タッチ画面ではタップ後に
          hover が残って、同じ「色が残る」見え方になるため */
       @media (hover: hover) { .persona:hover { background: var(--rose-soft); } }
-      .persona:active { background: var(--rose-soft); }
       .persona .p-feel { font-weight: 900; font-size: 1.05rem; display: block; }
       .persona .p-to { display: block; font-size: .86rem; color: var(--ink-soft); margin-top: 2px; }
       .persona .p-cats { display: block; margin-top: 8px; }
@@ -995,8 +1002,8 @@
       /* ボタンの既定の枠（黒っぽい線）が出ないよう、枠は透明にしておく。
          朝・夜・まとめ・お庭・ストアの枠は各バッジ側の指定が上書きする */
       button.badge-link { font-family: inherit; cursor: pointer; line-height: 1.7; border: 1.5px solid transparent; }
-      button.badge-link:hover { filter: brightness(.97); text-decoration: underline; text-underline-offset: 2px; }
-      button.badge-link:focus-visible { outline: 3px solid var(--rose); outline-offset: 2px; }
+      @media (hover: hover) { button.badge-link:hover { filter: brightness(.97); text-decoration: underline; text-underline-offset: 2px; } }
+      html.using-keys button.badge-link:focus-visible { outline: 3px solid var(--rose); outline-offset: 2px; }
 
       /* ---------- Schedule badges that jump to a video list ---------- */
       button.badge-btn {
@@ -1006,8 +1013,8 @@
         text-decoration: underline; text-underline-offset: 2px;
       }
       button.badge-btn.sm { font-size: .7rem; }
-      button.badge-btn:hover { filter: brightness(.96); text-decoration-thickness: 2px; }
-      button.badge-btn:focus-visible { outline: 3px solid var(--rose); outline-offset: 2px; }
+      @media (hover: hover) { button.badge-btn:hover { filter: brightness(.96); text-decoration-thickness: 2px; } }
+      html.using-keys button.badge-btn:focus-visible { outline: 3px solid var(--rose); outline-offset: 2px; }
       button.badge-btn::after { content: " →"; font-weight: 900; text-decoration: none; }
       /* リンク型のマーク。見た目はボタン型マークと揃える */
       a.badge-btn {
@@ -1016,7 +1023,7 @@
         border: none; border-radius: 999px;
         text-decoration: underline; text-underline-offset: 2px;
       }
-      a.badge-btn:hover { filter: brightness(.96); text-decoration-thickness: 2px; }
+      @media (hover: hover) { a.badge-btn:hover { filter: brightness(.96); text-decoration-thickness: 2px; } }
       .sched-pills { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0 4px; }
       .sched-pills .badge-btn { font-size: 1rem; padding: 10px 22px; border-width: 2px; }
       a.badge-btn::after { content: " →"; font-weight: 900; text-decoration: none; }
@@ -1458,7 +1465,7 @@
         border-radius: 10px; background: var(--surface-2);
       }
       .v-title a { color: inherit; text-decoration: none; }
-      .v-title a:hover { color: var(--rose); text-decoration: underline; }
+      @media (hover: hover) { .v-title a:hover { color: var(--rose); text-decoration: underline; } }
       @media (max-width: 560px) {
         .v-thumb { width: 104px; }
         html.mode-simple .vitem .v-thumb { width: 112px; }
@@ -1605,9 +1612,33 @@
       footer { margin-top: 44px; text-align: center; color: var(--ink-soft); font-size: .85rem; }
       footer .names { font-weight: 700; color: var(--ink); }
 
+      /* ---------- 押した瞬間の反応（全ボタン共通・2026-12-17 本人指摘） ---------- */
+      /* どの画面の、どのボタンでも、押した瞬間は同じ色（--rose-press）に
+         変わって、離すと元の色に戻る。もどるボタンも、リンク型の
+         ボタン（再生リスト・チャンネル登録・バッジ）も同じ決まり。
+         タップ時の端末既定の色かぶりは消して、この色だけを見せる */
+      button, a, input, [tabindex] { -webkit-tap-highlight-color: transparent; }
+      button:not([disabled]):active,
+      a.big-nav-btn:active, a.playlist-btn:active,
+      a.subscribe-btn:active, a.badge-btn:active {
+        background: var(--rose-press) !important;
+        background-image: none !important;
+        color: var(--ink) !important;
+      }
+      /* ボタンの中の小さい説明文も、押した色の上で読めるよう文字色に合わせる */
+      button:not([disabled]):active .pocket-sub,
+      button:not([disabled]):active .know-sub,
+      button:not([disabled]):active .p-to,
+      a.playlist-btn:active .pl-sub { color: inherit !important; }
+
       /* ---------- フォーカス表示（リモコンの十字キー・キーボード操作用） ---------- */
-      /* 離れた場所からでも「今どこを選んでいるか」が分かるよう、太い輪郭＋二重の輪で示す */
-      a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-visible {
+      /* 離れた場所からでも「今どこを選んでいるか」が分かるよう、太い輪郭＋
+         二重の輪で示す。ただし枠が出るのはキー／リモコンで操作している
+         時だけ（html.using-keys）。指で押して画面を開いただけでは、
+         どのボタンにも枠はつかない（2026-12-17 本人指摘：太いピンク枠が
+         出る時と出ない時があり、もどるボタンでも同じだった） */
+      html.using-keys a:focus-visible, html.using-keys button:focus-visible,
+      html.using-keys input:focus-visible, html.using-keys [tabindex]:focus-visible {
         outline: 4px solid var(--rose);
         outline-offset: 3px;
         box-shadow: 0 0 0 7px var(--bg), 0 0 0 11px var(--rose);
@@ -1655,8 +1686,9 @@
         .subscribe-btn { min-height: 76px; }
       }
       /* ---------- ポケットの入口ボタン（かんたんモード） ---------- */
-      /* ポケットは破線の枠ではなく、淡いローズの地で分ける（メモ87） */
-      .pocket-btn { background: var(--rose-soft); }
+      /* ポケットも他の入口と同じ面の色にする（2026-12-17 本人指摘：
+         開いただけでは、どのボタンも色がついていない普通の状態）。
+         区別は絵のタイルと文字で足りる */
       .pocket-btn .pocket-sub, .know-btn .know-sub { display: block; font-size: .88rem; font-weight: 700; color: var(--ink-soft); margin-top: 2px; }
       /* かんたんモードの「知る」（メモ61）：投稿時間・お着替え・
          はじめての方へ・困った時 を入口に並べず、「知る」を押した
@@ -1697,8 +1729,8 @@
         padding: 14px 16px; min-height: 64px; box-shadow: var(--shadow);
         font-weight: 900; font-size: 1.12rem; line-height: 1.5; text-align: left;
       }
-      .playlist-btn:hover { background: #372a30; }
-      .playlist-btn:focus-visible { outline: 3px solid var(--rose); outline-offset: 2px; }
+      @media (hover: hover) { .playlist-btn:hover { background: #372a30; } }
+      html.using-keys .playlist-btn:focus-visible { outline: 3px solid var(--rose); outline-offset: 2px; }
       .playlist-btn .pl-play {
         flex: none; width: 40px; height: 40px; border-radius: 50%;
         background: #e62117; display: inline-flex; align-items: center; justify-content: center;
@@ -1985,7 +2017,7 @@
         <div class="simple-nav simple-only" id="simplePanelTop" role="group" aria-label="したいことを選ぶ">
           <button type="button" class="big-nav-btn mark-btn" data-simple-goto="watch" id="simpleGoWatch"><span class="nav-mark mk-rose" aria-hidden="true">📺</span><span class="nav-label">動画を見る →</span></button>
           <button type="button" class="big-nav-btn mark-btn" data-simple-goto="check" id="simpleGoCheck"><span class="nav-mark mk-sky" aria-hidden="true">🔍</span><span class="nav-label">動画を探す →</span></button>
-          <button type="button" class="big-nav-btn mark-btn pocket-btn" data-open-view="pocket" id="simpleGoPocket"><span class="nav-mark mk-surface" aria-hidden="true">👝</span><span class="nav-label">ポケット →<span class="pocket-sub" id="simplePocketSub">後で見る・お気に入り・困った時</span></span></button>
+          <button type="button" class="big-nav-btn mark-btn pocket-btn" data-open-view="pocket" id="simpleGoPocket"><span class="nav-mark mk-rose" aria-hidden="true">👝</span><span class="nav-label">ポケット →<span class="pocket-sub" id="simplePocketSub">後で見る・お気に入り・困った時</span></span></button>
           <button type="button" class="big-nav-btn mark-btn know-btn" data-simple-goto="know" id="simpleGoKnow"><span class="nav-mark mk-amber" aria-hidden="true">💡</span><span class="nav-label">知る →<span class="know-sub" id="simpleKnowSub">投稿時間・お着替え・はじめての方へ</span></span></button>
           <button type="button" class="big-nav-btn mark-btn know-btn" data-open-view="learn" id="simpleGoLearn"><span class="nav-mark mk-green" aria-hidden="true">🌱</span><span class="nav-label">最初に覚えよう →<span class="know-sub" id="simpleLearnSub">スキップ・いいね・閉じ方</span></span></button>
         </div>
@@ -2012,7 +2044,7 @@
         <div class="simple-nav simple-only panel-off" id="simplePanelCheck" role="group" aria-label="動画を探す">
           <button type="button" class="panel-back-btn" data-simple-goto="top" id="simpleBackCheck">← もどる</button>
           <h3 class="subhead" id="simpleCheckHead">どれを探しますか？</h3>
-          <button type="button" class="big-nav-btn mark-btn primary" data-simple-nav="check" id="simpleNavCheck"><span class="nav-mark mk-surface" aria-hidden="true">👀</span><span class="nav-label">見てない動画を探す →</span></button>
+          <button type="button" class="big-nav-btn mark-btn" data-simple-nav="check" id="simpleNavCheck"><span class="nav-mark mk-rose" aria-hidden="true">👀</span><span class="nav-label">見てない動画を探す →</span></button>
           <button type="button" class="big-nav-btn mark-btn" data-simple-nav="all" id="simpleNavAll"><span class="nav-mark mk-wisteria" aria-hidden="true">📚</span><span class="nav-label">全部の動画から探す →</span></button>
           <button type="button" class="big-nav-btn mark-btn" data-simple-nav="watched" id="simpleNavWatched"><span class="nav-mark mk-green" aria-hidden="true">✅</span><span class="nav-label">見た動画を探す →</span></button>
           <!-- さっき見ていた動画は「動画を探す」側に置く（メモ88）。
@@ -4005,7 +4037,7 @@
         { id: "simpleBackWatch", ja: "← もどる", en: "← Back" },
         { id: "simpleBackCheck", ja: "← もどる", en: "← Back" },
         { id: "simpleNavNew", html: true, ja: "<span class=\"nav-mark new-mark\" aria-hidden=\"true\">NEW</span><span class=\"nav-label\">新しい動画 →</span>", en: "<span class=\"nav-mark new-mark\" aria-hidden=\"true\">NEW</span><span class=\"nav-label\">Newest videos →</span>" },
-        { id: "simpleNavCheck", html: true, ja: "<span class=\"nav-mark mk-surface\" aria-hidden=\"true\">👀</span><span class=\"nav-label\">見てない動画を探す →</span>", en: "<span class=\"nav-mark mk-surface\" aria-hidden=\"true\">👀</span><span class=\"nav-label\">Find unwatched videos →</span>" },
+        { id: "simpleNavCheck", html: true, ja: "<span class=\"nav-mark mk-rose\" aria-hidden=\"true\">👀</span><span class=\"nav-label\">見てない動画を探す →</span>", en: "<span class=\"nav-mark mk-rose\" aria-hidden=\"true\">👀</span><span class=\"nav-label\">Find unwatched videos →</span>" },
         { id: "simpleNavAll", html: true, ja: "<span class=\"nav-mark mk-wisteria\" aria-hidden=\"true\">📚</span><span class=\"nav-label\">全部の動画から探す →</span>", en: "<span class=\"nav-mark mk-wisteria\" aria-hidden=\"true\">📚</span><span class=\"nav-label\">Find from all videos →</span>" },
         { id: "simpleNavMatome", html: true, ja: "<span class=\"nav-mark mk-rose\" aria-hidden=\"true\">🎁</span><span class=\"nav-label\">まとめ動画 →</span>", en: "<span class=\"nav-mark mk-rose\" aria-hidden=\"true\">🎁</span><span class=\"nav-label\">Compilations →</span>" },
         { id: "simpleNavStore", html: true, ja: "<span class=\"nav-mark mk-amber\" aria-hidden=\"true\">⭐</span><span class=\"nav-label\">ストア動画 →</span>", en: "<span class=\"nav-mark mk-amber\" aria-hidden=\"true\">⭐</span><span class=\"nav-label\">Store videos →</span>" },
@@ -4068,7 +4100,7 @@
         { id: "helpSteps", html: true, ja: "<li>YouTubeアプリを入れてください</li><li>本人のGoogleアカウントでログインしてください</li><li>チャンネル「ふたごLOVOTころともち」を登録してください</li><li>このガイドをホーム画面に追加してください</li>", en: "<li>Install the YouTube app</li><li>Sign in with their own Google account</li><li>Subscribe to the channel “Futago LOVOT Korotomochi”</li><li>Add this guide to the home screen</li>" },
         { id: "helpSubscribeBtnText", ja: "チャンネル登録の画面を開く", en: "Open the subscribe page" },
         { id: "helpExtraHead", ja: "ついでに、見やすくなる設定", en: "While you are at it — settings that help" },
-        { id: "simpleGoPocket", html: true, ja: "<span class=\"nav-mark mk-surface\" aria-hidden=\"true\">👝</span><span class=\"nav-label\">ポケット →<span class=\"pocket-sub\" id=\"simplePocketSub\">後で見る・お気に入り・困った時</span></span>", en: "<span class=\"nav-mark mk-surface\" aria-hidden=\"true\">👝</span><span class=\"nav-label\">Pocket →<span class=\"pocket-sub\" id=\"simplePocketSub\">Watch later, favorites, help</span></span>" },
+        { id: "simpleGoPocket", html: true, ja: "<span class=\"nav-mark mk-rose\" aria-hidden=\"true\">👝</span><span class=\"nav-label\">ポケット →<span class=\"pocket-sub\" id=\"simplePocketSub\">後で見る・お気に入り・困った時</span></span>", en: "<span class=\"nav-mark mk-rose\" aria-hidden=\"true\">👝</span><span class=\"nav-label\">Pocket →<span class=\"pocket-sub\" id=\"simplePocketSub\">Watch later, favorites, help</span></span>" },
         { id: "pocketHead", ja: "ポケット", en: "Pocket" },
         { id: "simpleNavTrouble", html: true, ja: "<span class=\"nav-mark mk-amber\" aria-hidden=\"true\">⚠️</span><span class=\"nav-label\">困った時 →</span>", en: "<span class=\"nav-mark mk-amber\" aria-hidden=\"true\">⚠️</span><span class=\"nav-label\">If something goes wrong →</span>" },
         { id: "dMenuGroupWatch", ja: "見る", en: "Watch" },
@@ -5287,6 +5319,21 @@
     <script>
       /* リモコンの十字キー（矢印キー）対応：今選んでいる要素から、押した方向に一番近いボタン・リンクへ選択を移す */
       (function () {
+        /* キー／リモコンで操作している時だけ、選択中のボタンに太い枠を
+           出す（html.using-keys）。指・マウスで押したら枠は出さない：
+           画面を開いただけでは、どのボタンにも枠がつかないようにする
+           （2026-12-17 本人指摘） */
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Tab" || e.key === "Enter" || e.key === " " ||
+              e.key.indexOf("Arrow") === 0) {
+            document.documentElement.classList.add("using-keys");
+          }
+        }, true);
+        ["pointerdown", "touchstart", "mousedown"].forEach(function (t) {
+          document.addEventListener(t, function () {
+            document.documentElement.classList.remove("using-keys");
+          }, true);
+        });
         var SEL = 'a[href], button:not([disabled]), input:not([disabled]), [tabindex="0"]';
         function visible(el) {
           if (!el) return false;
