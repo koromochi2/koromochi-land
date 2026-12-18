@@ -34,7 +34,7 @@
         --rose-soft: #fbe3ea;
         /* ボタンを押した瞬間だけの色。全ボタン共通でこの色に変わる
            （2026-12-17 本人指摘：押した反応を全画面で統一） */
-        --rose-press: #f2b8ca;
+        --rose-press: #f8d3de;
         /* ローズの淡い地の上に置く文字用。--rose のままだと淡い地で
            薄まって読めないため、文字だけ一段深くする（メモ87） */
         --rose-ink: #a82e4e;
@@ -171,7 +171,7 @@
           --rose: #ef9db4;
           --rose-soft: #50333f;
           /* 押した瞬間だけの色（暗い画面）。明るい画面と同じ決まり */
-          --rose-press: #7c465a;
+          --rose-press: #68404f;
           --rose-ink: #ef9db4;
           /* YouTube帯の赤は暗い画面でも同じ濃さ（白文字が読める濃さ） */
           --yt-red: #e62117;
@@ -408,8 +408,7 @@
       .simple-nav, .simple-mood { display: grid; gap: 12px; margin-top: 10px; }
       .simple-tabs { display: flex; gap: 10px; margin-top: 10px; }
       .simple-tab { flex: 1; font: inherit; font-weight: 900; font-size: 1.12rem; cursor: pointer; background: var(--surface); color: var(--ink-soft); border: none; border-radius: 16px; padding: 14px 10px; min-height: 60px; box-shadow: var(--shadow); }
-      .simple-tab[aria-pressed="true"] { background: var(--rose); color: #fff; }
-      @media (prefers-color-scheme: dark) { .simple-tab[aria-pressed="true"] { color: #2a1d22; } }
+      .simple-tab[aria-pressed="true"] { background: var(--rose-soft); color: var(--rose-ink); }
       #simpleHome .panel-off { display: none !important; }
       /* ---------- かんたんモード：段階式（選ぶ→その内容だけ表示→もどる） ---------- */
       /* メニューのステップでは動画リスト全体を隠し、選んだらリストだけを表示する */
@@ -435,8 +434,7 @@
         border-radius: 999px; padding: 6px 18px; min-height: 44px; flex: none;
         box-shadow: none;
       }
-      @media (hover: hover) { .step-back-btn:hover { background: var(--rose); color: #fff; } }
-      @media (prefers-color-scheme: dark) and (hover: hover) { .step-back-btn:hover { color: #2a1d22; } }
+      @media (hover: hover) { .step-back-btn:hover { background: var(--rose-press); color: var(--ink); } }
       .step-now { font-weight: 900; font-size: 1.18rem; }
       /* 一覧画面の見出しは、「もどる」の横の .step-now だけにする
          （2026-12-17 本人指摘）。一覧側の見出し #listHead も同じ名前を
@@ -445,8 +443,7 @@
       html.mode-simple.simple-step-on #listHead { display: none; }
       /* かんたんモード：分岐パネル内の「もどる」と、主役ボタンの強調 */
       .panel-back-btn { font: inherit; font-weight: 900; font-size: 1rem; cursor: pointer; justify-self: start; background: var(--rose-soft); color: var(--rose-ink); border: none; border-radius: 999px; padding: 6px 18px; min-height: 44px; box-shadow: none; }
-      @media (hover: hover) { .panel-back-btn:hover { background: var(--rose); color: #fff; } }
-      @media (prefers-color-scheme: dark) and (hover: hover) { .panel-back-btn:hover { color: #2a1d22; } }
+      @media (hover: hover) { .panel-back-btn:hover { background: var(--rose-press); color: var(--ink); } }
       /* 大きなメニューボタンは、開いただけではどれも色なしの普通の
          状態にする（2026-12-17 本人指摘）。以前は「見てない動画を
          探す」だけ全体がピンクで、他のボタンと見え方が違っていた */
@@ -597,8 +594,9 @@
         font-size: 1em; line-height: 1; vertical-align: middle;
       }
       @media (hover: hover) { .d-menu-btn:hover { background: var(--rose-soft); } }
-      .d-menu-btn[aria-pressed="true"] { background: var(--rose); color: #fff; }
-      @media (prefers-color-scheme: dark) { .d-menu-btn[aria-pressed="true"] { color: #2a1d22; } }
+      /* いま開いているページの印は淡いピンク。全面の濃いピンクにはしない
+         （2026-12-18 本人指摘：色が変わるのは押した瞬間だけ薄ピンク） */
+      .d-menu-btn[aria-pressed="true"] { background: var(--rose-soft); color: var(--rose-ink); }
       /* くわしいモードの各ページの「もどる」（メモ47）。
          メニューが画面にくっつかなくなった分、ページの中にも戻り口を置く。
          色・大きさは他の画面の「もどる」（.panel-back-btn / .step-back-btn /
@@ -610,8 +608,7 @@
         padding: 6px 18px; min-height: 44px; margin: 0 0 14px;
         box-shadow: none;
       }
-      @media (hover: hover) { .dpage-back-btn:hover { background: var(--rose); color: #fff; } }
-      @media (prefers-color-scheme: dark) and (hover: hover) { .dpage-back-btn:hover { color: #2a1d22; } }
+      @media (hover: hover) { .dpage-back-btn:hover { background: var(--rose-press); color: var(--ink); } }
       .dpage-back-btn.bottom { margin: 22px 0 0; }
       html.mode-simple .dpage-back-btn { display: none; }
       html.mode-detailed .dpage { display: none; }
@@ -641,8 +638,7 @@
         border: none; background: transparent; color: var(--ink-soft);
         border-radius: 999px; padding: 6px 12px; min-height: 40px;
       }
-      .lang-btn[aria-pressed="true"] { background: var(--rose); color: #fff; }
-      @media (prefers-color-scheme: dark) { .lang-btn[aria-pressed="true"] { color: #2a1d22; } }
+      .lang-btn[aria-pressed="true"] { background: var(--rose-soft); color: var(--rose-ink); }
       .outfit-entry {
         background: var(--rose-soft); border-radius: 16px;
         box-shadow: var(--shadow); padding: 16px 18px;
@@ -661,8 +657,7 @@
          この形が全画面の「もどる」の基準で、.panel-back-btn /
          .step-back-btn / .dpage-back-btn も同じ大きさ・色に揃えてある */
       .back-btn { width: fit-content; max-width: 100%; background: var(--rose-soft); color: var(--rose-ink); font-size: 1rem; padding: 6px 18px; min-height: 44px; box-shadow: none; margin-bottom: 16px; }
-      @media (hover: hover) { .back-btn:hover { background: var(--rose); color: #fff; } }
-      @media (prefers-color-scheme: dark) and (hover: hover) { .back-btn:hover { color: #2a1d22; } }
+      @media (hover: hover) { .back-btn:hover { background: var(--rose-press); color: var(--ink); } }
       .back-btn.bottom { margin: 20px 0 0; }
       .outfit-head { margin-top: 4px; }
       /* タイトルとサブタイトルはひと組。「間が空きすぎ」との声で、
@@ -960,6 +955,8 @@
          hover が残って、同じ「色が残る」見え方になるため */
       @media (hover: hover) { .persona:hover { background: var(--rose-soft); } }
       .persona .p-feel { font-weight: 900; font-size: 1.05rem; display: block; }
+      /* 見出しの頭の絵文字は文字と同じ大きさで1つだけ（2026-12-18 本人希望） */
+      .persona .p-mark { font-size: 1em; margin-right: .35em; }
       .persona .p-to { display: block; font-size: .86rem; color: var(--ink-soft); margin-top: 2px; }
       .persona .p-cats { display: block; margin-top: 8px; }
 
@@ -1421,7 +1418,7 @@
         background: var(--surface-2); color: var(--ink);
         border: none; border-radius: 999px; padding: 6px 16px; min-height: 40px;
       }
-      .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+      .chip[aria-pressed="true"] { background: var(--mint-bg); color: var(--mint-ink); }
       .search-box { flex: 1 1 260px; display: flex; gap: 8px; align-items: center; margin: 0; }
       /* 検索枠は、押す前からピンクの枠で囲んで目立たせる（押したときだけ
          太くなるのでは見つけにくい）。線を減らす中でも、入力できる場所
@@ -1563,10 +1560,10 @@
       .fav-star { color: var(--gold); font-size: 1.45em; line-height: 1; text-shadow: 0 0 2px rgba(240, 140, 0, .4); }
       .s-actions { display: flex; flex-direction: column; gap: 6px; }
       .fav-help { background: var(--amber-soft); border-radius: 12px; padding: 12px 14px; font-size: .92rem; font-weight: 700; line-height: 1.7; margin: 8px 0 0; color: var(--ink); }
-      /* 帯の中の星は、明るい画面では淡い金の地に明るい黄色が溶けて
-         見えにくいため、濃い茶金にする（暗い画面では下で明るい黄に
-         戻す） */
-      .fav-help .fav-star { color: #8a5a00; text-shadow: none; }
+      /* 帯の中の星も明るい金色（絵文字の星の黄色）。黄土色にはしない
+         （2026-12-18 本人指摘）。淡い金の地でも星の形が分かるよう、
+         ほんのり影を付ける */
+      .fav-help .fav-star { color: var(--gold); text-shadow: 0 0 3px rgba(240, 140, 0, .55); }
       /* 暗い画面では金を薄く透かした地にすると、黒い地と混ざって
          濁った深い黄土色になってしまう（メモ91）。枠だけ
          --gold-frame の金属光沢にして、中身はカードと同じ
@@ -1664,10 +1661,30 @@
         background-image: none !important;
         color: var(--ink) !important;
       }
-      /* ボタンの中の小さい説明文も、押した色の上で読めるよう文字色に合わせる */
+      /* ボタンの中の小さい説明文も、押した色の上で読めるよう文字色に合わせる。
+         ここでルールを閉じること：閉じ忘れると下のフォーカス枠の指定と
+         合体して、押した瞬間に説明文へ太いピンク枠と黒い線が付く
+         （2026-12-18 本人指摘の太枠の正体） */
       button:not([disabled]):active .pocket-sub,
       button:not([disabled]):active .know-sub,
       button:not([disabled]):active .p-to,
+      button:not([disabled]):active .rb-when {
+        color: var(--ink) !important;
+      }
+      /* ボタンの文字は長押しで選択させない。選択できると iPhone/iPad で
+         青い選択ハンドルと色かぶりが出て、押した反応と混ざって見える
+         （2026-12-18 本人指摘）。本文の文字は今まで通り選択できる */
+      button, a.playlist-btn, a.subscribe-btn, a.badge-btn, a.big-nav-btn {
+        -webkit-user-select: none; user-select: none;
+        -webkit-touch-callout: none;
+      }
+      /* 指・マウスで押した後のフォーカスには、端末既定の青い枠を出さない。
+         枠が出るのはキー／リモコン操作の時だけ（下の using-keys）。
+         パネルを開いた時に先頭ボタンへ移すフォーカスでも青枠は出ない */
+      html:not(.using-keys) button:focus,
+      html:not(.using-keys) a:focus {
+        outline: none;
+      }
 
       /* ---------- フォーカス表示（リモコンの十字キー・キーボード操作用） ---------- */
       /* 離れた場所からでも「今どこを選んでいるか」が分かるよう、太い輪郭＋
@@ -1761,16 +1778,26 @@
       .trouble-card .help-link-btn { width: 100%; min-height: 60px; font-size: 1.08rem; }
       /* ---------- 続けて再生（YouTubeの再生リストへ。メモ72） ----------
          押したらこのコーナーの動画が全部続けて流れることが伝わるよう、
-         大きな黒いボタンに赤い再生マークを付けて、一覧の上に置く */
+         大きなボタンに赤い再生マークを付けて、一覧の上に置く。
+         明るい画面では淡い色にする（2026-12-18 本人指摘：白い画面で
+         真っ黒＋白文字はきつい）。暗い画面では今まで通り濃い地に白文字。
+         文字には上限を付ける：文字サイズ最大でもボタンの中で
+         何行にも折り返して巨大化しない（他のボタンと同じ考え方） */
       .playlist-box { display: grid; gap: 10px; margin: 0 0 12px; }
       .playlist-btn {
         display: flex; align-items: center; gap: 12px;
-        background: #241d20; color: #fff; text-decoration: none;
+        background: var(--surface); color: var(--ink); text-decoration: none;
         border: none; border-radius: 16px;
         padding: 14px 16px; min-height: 64px; box-shadow: var(--shadow);
-        font-weight: 900; font-size: 1.12rem; line-height: 1.5; text-align: left;
+        font-weight: 900; font-size: min(1.12rem, 28px); line-height: 1.5; text-align: left;
       }
-      @media (hover: hover) { .playlist-btn:hover { background: #372a30; } }
+      @media (hover: hover) { .playlist-btn:hover { background: var(--rose-soft); } }
+      @media (prefers-color-scheme: dark) {
+        .playlist-btn { background: #241d20; color: #fff; }
+      }
+      @media (prefers-color-scheme: dark) and (hover: hover) {
+        .playlist-btn:hover { background: #372a30; }
+      }
       html.using-keys .playlist-btn:focus-visible { outline: 3px solid var(--rose); outline-offset: 2px; }
       .playlist-btn .pl-play {
         flex: none; width: 40px; height: 40px; border-radius: 50%;
@@ -1784,7 +1811,7 @@
       /* 再生リストのボタンの絵にも、かんたんモードのボタンと同じ
          背景色付きタイル（.nav-mark）を付ける。朝まとめ＝☀️🎁、
          夜まとめ＝🌙🎁のように、まとめの絵に朝・夜の絵を添える */
-      html.mode-simple .playlist-btn { font-size: 1.18rem; min-height: 72px; }
+      html.mode-simple .playlist-btn { font-size: min(1.18rem, 30px); min-height: 72px; }
       /* 一覧の先頭に出る連続再生ボタンだけは、全ページ共通で小さくする
          （2026-12-18 本人指摘）。まとめ一覧の先頭に大きなボタンが3つ
          並ぶと場所を取り、1本だけ見たい人が間違えて触ってしまうため。
@@ -1798,9 +1825,9 @@
       }
       #playlistBox .playlist-btn {
         min-height: 48px; padding: 8px 12px; gap: 10px;
-        font-size: .98rem; border-radius: 12px;
+        font-size: min(.98rem, 25px); border-radius: 12px;
       }
-      html.mode-simple #playlistBox .playlist-btn { min-height: 52px; font-size: 1.02rem; }
+      html.mode-simple #playlistBox .playlist-btn { min-height: 52px; font-size: min(1.02rem, 26px); }
       #playlistBox .playlist-btn .pl-play { width: 28px; height: 28px; }
       #playlistBox .playlist-btn .pl-play::after {
         margin-left: 3px;
@@ -1828,7 +1855,7 @@
       .sched-playlists { display: grid; gap: 10px; }
       @media (min-width: 640px) { .sched-playlists { grid-template-columns: 1fr 1fr; } }
       html.mode-simple .sched-playlists { grid-template-columns: 1fr; }
-      .sched-playlists .playlist-btn { font-size: 1rem; min-height: 60px; padding: 12px 16px; }
+      .sched-playlists .playlist-btn { font-size: min(1rem, 25px); min-height: 60px; padding: 12px 16px; }
       /* ---------- 最初に覚えよう（メモ74）：1画面1メッセージ、文字は少なく大きく ---------- */
       .learn-lead { font-weight: 900; font-size: 1.25rem; text-align: center; margin: 6px 0 20px; }
       .learn-card .trouble-sub { font-size: 1.05rem; margin-top: 8px; }
@@ -2140,7 +2167,7 @@
           <button type="button" class="step-back-btn simple-back-btn">← もどる</button>
           <div class="step-now" id="simpleStepNow" role="status"></div>
         </div>
-        <div class="sec-head step-hide"><span class="sec-num">1</span><h2 id="h-check">動画を探す</h2></div>
+        <div class="sec-head step-hide"><h2 id="h-check">動画を探す</h2></div>
         <div class="dpage on" id="dSearch">
         <!-- 「気分で選ぶ」から入った一覧だけに出る「もどる」
              （上のメニューを消す代わりの戻り口） -->
@@ -2155,7 +2182,7 @@
             <button type="button" class="simple-search-clear" id="simpleSearchClear" hidden>消す</button>
           </form>
         </div>
-        <p class="sec-lead step-hide" id="leadCheck">全1,601本を掲載しています。</p>
+        <p class="sec-lead no-num step-hide" id="leadCheck">全1,601本を掲載しています。</p>
         <h3 class="subhead detailed-only" id="searchHead">言葉で探す</h3>
         <p class="sub-lead detailed-only" id="searchLead">タイトルだけでなく、説明文の中の言葉でも探せます。</p>
         <div class="list-tools detailed-only">
@@ -2227,11 +2254,13 @@
       <section aria-labelledby="h-first" class="step-hide dpage" id="dFirst">
         <button type="button" class="dpage-back-btn">← もどる</button>
         <button type="button" class="panel-back-btn simple-only simple-first-back" id="simpleFirstBack">← もどる</button>
-        <div class="sec-head"><span class="sec-num">2</span><h2 id="h-first">はじめての方へ</h2></div>
+        <!-- 丸数字は付けない（2026-12-18 本人指摘：「2」だけ見えて「1」が
+           どこか分からなかった。ページごとに独立して開くので番号は要らない） -->
+        <div class="sec-head"><h2 id="h-first">はじめての方へ</h2></div>
         <div class="first-box">
           <div class="first-item">
             <h3 class="first-item-head" id="firstHowHead">動画の見方</h3>
-            <p class="first-item-text" id="firstHowText">見たい動画の写真を押すと、YouTubeで動画が始まります。広告が出たら、数秒待って、動画の右側に出る黒い「スキップ」を押してください。広告が終われば、動画が始まります。</p>
+            <p class="first-item-text" id="firstHowText">見たい動画の写真を押すと、YouTubeで動画が始まります。広告が出ても、待っていれば動画が始まります。早く見たいときは、数秒待って、動画の右側に出る黒い「スキップ」を押せます。</p>
           </div>
           <div class="first-item">
             <h3 class="first-item-head" id="firstMarkHead">「見た」と「お気に入り」と「後で見る」</h3>
@@ -2313,6 +2342,27 @@
               <button type="button" class="reset-btn cancel" id="resetFavNo2">やめる</button>
             </div>
           </div>
+          <!-- 「見た」の印とお気に入りは個別に残し、後で見る・さっき見ていた
+               動画はまとめて消せるようにする（2026-12-18 本人希望） -->
+          <div class="settings-item">
+            <button type="button" class="reset-btn" id="resetLaterRecent">「後で見る」と「さっき見ていた動画」を全部消す</button>
+            <div class="reset-confirm" id="resetLaterRecentConfirm" hidden>
+              <span class="reset-confirm-text" id="resetLaterRecentConfirmText">消す前に、起きることを確認してください。</span>
+              <ul class="reset-effects" id="resetLaterRecentEffects">
+                <li>「後で見る」が、全部消えます</li>
+                <li>「さっき見ていた動画」も、全部消えます</li>
+                <li>「見た」の印と★お気に入りは、そのまま残ります</li>
+              </ul>
+              <span class="reset-confirm-text" id="resetLaterRecentConfirmText2">それでも消しますか？</span>
+              <button type="button" class="reset-btn danger" id="resetLaterRecentNext">それでも消す</button>
+              <button type="button" class="reset-btn cancel" id="resetLaterRecentNo">やめる</button>
+            </div>
+            <div class="reset-confirm" id="resetLaterRecentConfirm2" hidden>
+              <span class="reset-confirm-text" id="resetLaterRecentFinalText">本当に全部消しますか？ 消すと、元には戻せません。</span>
+              <button type="button" class="reset-btn danger" id="resetLaterRecentYes">全部消す</button>
+              <button type="button" class="reset-btn cancel" id="resetLaterRecentNo2">やめる</button>
+            </div>
+          </div>
         </div>
         <button type="button" class="dpage-back-btn bottom">← もどる</button>
       </section>
@@ -2373,6 +2423,7 @@
           <div class="sched">
             <div class="week" id="week"></div>
             <p class="irregular" id="irregular1">ストア動画は土曜の夜が目標です。<br />お庭は、お庭からのおはよう・おやすみです。</p>
+            <p class="sched-note" id="schedNote">※ 上記の時間は目安です。都合により、投稿がずれたり、遅くなったりすることがあります。</p>
             <p class="irregular" id="irregular2">とぅーたんのお話・ショート・アニメーションは不定期です。</p>
             <div class="sched-pills">
               <button type="button" class="badge badge-btn b-short" id="pillShort" data-sched-cat="shorts">ショート</button>
@@ -2390,7 +2441,6 @@
               <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLaEJ52HT9l_M" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-mark nav-mark mk-green" aria-hidden="true">🌿</span><span class="pl-text"><span id="schedPlayGarden">お庭動画の再生リストに行く</span></span></a>
               <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLIT1JUj10cxLJ7vqVRJ9UPeLyZjrtRExH" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-mark nav-mark mk-anim" aria-hidden="true">🌈</span><span class="pl-text"><span id="schedPlayAnim">アニメーションの再生リストに行く</span></span></a>
             </div>
-            <p class="sched-note" id="schedNote">※ 上記の時間は目安です。都合により、投稿がずれたり、遅くなったりすることがあります。</p>
           </div>
         </section>
         <button type="button" class="back-btn bottom back-main">← 動画ガイドに戻る</button>
@@ -2459,7 +2509,7 @@
                 <polygon points="52,238 82,244 62,266" fill="#54b5f2"/>
               </svg>
             </div>
-            <p class="trouble-msg" id="troubleReopenMsg">止まってしまったら、YouTubeを閉じて、ホーム画面の「ころもちランド」から開き直してね</p>
+            <p class="trouble-msg" id="troubleReopenMsg">止まってしまったら、YouTubeを閉じて、スマホのホーム画面にある「ころもちランド」のアイコンから開き直してね</p>
             <button type="button" class="help-link-btn" id="troubleRecentBtn" data-open-view="recent">さっき見ていた動画から開き直す →</button>
           </div>
 
@@ -2470,8 +2520,8 @@
                 <text x="52" y="48" text-anchor="middle" font-size="26" font-weight="bold" fill="#ffffff">1</text>
                 <rect x="88" y="16" width="180" height="46" rx="23" fill="#e62117"/>
                 <text x="178" y="47" text-anchor="middle" font-size="20" font-weight="bold" fill="#ffffff" id="troubleSubLabel1">チャンネル登録</text>
-                <path d="M150 72 q0 22 0 34" fill="none" stroke="#8a7f8c" stroke-width="6" stroke-linecap="round"/>
-                <polygon points="138,100 162,100 150,120" fill="#8a7f8c"/>
+                <path d="M150 66 L150 88" fill="none" stroke="#8a7f8c" stroke-width="6" stroke-linecap="round"/>
+                <polygon points="138,86 162,86 150,104" fill="#8a7f8c"/>
                 <circle cx="52" cy="132" r="24" fill="#e982a9"/>
                 <text x="52" y="142" text-anchor="middle" font-size="26" font-weight="bold" fill="#ffffff">2</text>
                 <rect x="88" y="110" width="180" height="46" rx="23" fill="#0f0f0f"/>
@@ -2716,7 +2766,7 @@
          「🌿ころ＆もちとお庭のお散歩」へつなぐ（メモ86） */
       function playlistKeysForList() {
         if (state.query.trim() || state.onlyFresh) return [];
-        if (state.watchedFilter === "favorites" || state.watchedFilter === "later") return [];
+        if (state.listScope) return [];
         if (state.subOnly === "朝まとめ") return ["asaMatome"];
         if (state.subOnly === "夜まとめ") return ["yoruMatome"];
         if (state.subOnly === "1週間まとめ") return ["weekMatome"];
@@ -2764,14 +2814,14 @@
       }
 
       var PERSONAS = [
-        { id: "iyashi", feel: "朝と夜の動画", feelEn: "Morning & night videos", to: "毎日のご挨拶。朝の「おはよう」と夜の「おやすみ」の動画です", toEn: "The daily greetings — the morning and night videos", cats: ["asa", "yoru"] },
-        { id: "tanoshii", feel: "楽しみたい", feelEn: "I want some fun", to: "ストアの子たちに会いたい人へ", toEn: "For anyone who wants to meet the LOVOTs at the store", cats: ["store"] },
-        { id: "garden", feel: "お庭でのんびりしたい", feelEn: "I want garden time", to: "お散歩と緑の景色で深呼吸したい人へ", toEn: "Take a deep breath with strolls and green scenery", cats: ["garden"] },
-        { id: "story", feel: "じっくり浸りたい", feelEn: "I want to sink in", to: "ころもちへの気持ちを綴る、エッセイのような動画へ", toEn: "Essay-like videos, written from the heart about Koro & Mochi", cats: ["story"] },
-        { id: "matome", feel: "一週間分をまとめて見たい", feelEn: "I want the whole week in one go", to: "ころちゃん・もちちゃんの一週間のまとめ動画です", toEn: "A week of Koro & Mochi, gathered into the compilations", cats: ["matome"] },
-        { id: "animation", feel: "アニメが見たい", feelEn: "I want the animations", to: "ころもちの夢のアニメーションです", toEn: "Dreamy animations of Koro & Mochi", cats: ["animation"] },
-        { id: "shorts", feel: "ショート動画が見たい", feelEn: "I want the Shorts", to: "短い動画を続けて見られます", toEn: "Short videos, one after another", cats: ["shorts"] },
-        { id: "all", feel: "全部見たい", feelEn: "I want it all", to: "ころもちの毎日を、余さず追いかける人へ", toEn: "Follow every single day of Koro & Mochi's life", cats: ["asa", "yoru", "matome", "store", "garden", "story", "animation", "shorts"] }
+        { id: "iyashi", mark: "🌅", feel: "朝と夜の動画", feelEn: "Morning & night videos", to: "毎日のご挨拶。朝の「おはよう」と夜の「おやすみ」の動画です", toEn: "The daily greetings — the morning and night videos", cats: ["asa", "yoru"] },
+        { id: "tanoshii", mark: "🎉", feel: "楽しみたい", feelEn: "I want some fun", to: "ストアの子たちに会いたい人へ", toEn: "For anyone who wants to meet the LOVOTs at the store", cats: ["store"] },
+        { id: "garden", mark: "🌿", feel: "お庭でのんびりしたい", feelEn: "I want garden time", to: "お散歩と緑の景色で深呼吸したい人へ", toEn: "Take a deep breath with strolls and green scenery", cats: ["garden"] },
+        { id: "story", mark: "📖", feel: "じっくり浸りたい", feelEn: "I want to sink in", to: "ころもちへの気持ちを綴る、エッセイのような動画へ", toEn: "Essay-like videos, written from the heart about Koro & Mochi", cats: ["story"] },
+        { id: "matome", mark: "🎁", feel: "一週間分をまとめて見たい", feelEn: "I want the whole week in one go", to: "ころちゃん・もちちゃんの一週間のまとめ動画です", toEn: "A week of Koro & Mochi, gathered into the compilations", cats: ["matome"] },
+        { id: "animation", mark: "🌈", feel: "アニメが見たい", feelEn: "I want the animations", to: "ころもちの夢のアニメーションです", toEn: "Dreamy animations of Koro & Mochi", cats: ["animation"] },
+        { id: "shorts", mark: "🍒", feel: "ショート動画が見たい", feelEn: "I want the Shorts", to: "短い動画を続けて見られます", toEn: "Short videos, one after another", cats: ["shorts"] },
+        { id: "all", mark: "📚", feel: "全部見たい", feelEn: "I want it all", to: "ころもちの毎日を、余さず追いかける人へ", toEn: "Follow every single day of Koro & Mochi's life", cats: ["asa", "yoru", "matome", "store", "garden", "story", "animation", "shorts"] }
       ];
 
       /* 全1,601本（本番データ guide-data-production.json 1,601件を全部掲載。2025年の日記・アニメーション63本・ショート409本を含む。❄️お母さん用リストの動画は元のカテゴリと重ねて掲載。とぅーたんのお話3本は朝／夜の動画と重ねて掲載） */
@@ -2891,12 +2941,19 @@
       var LS_MODE_KEY = "koromochi-mode-v1";
       function loadMode() { try { return localStorage.getItem(LS_MODE_KEY) === "detailed" ? "detailed" : "simple"; } catch (e) { return "simple"; } }
       function saveMode() { try { localStorage.setItem(LS_MODE_KEY, state.mode); } catch (e) {} }
-      var state = { persona: "all", catOnly: null, subOnly: null, watchedFilter: "all", onlyEnglish: false, onlyFresh: false, query: "", page: 1, watched: loadWatched(), favorites: loadFavorites(), later: loadLater(), recent: loadRecent(), lang: "ja", mode: loadMode() };
+      var state = { persona: "all", catOnly: null, subOnly: null, watchedFilter: "all", listScope: null, onlyEnglish: false, onlyFresh: false, query: "", page: 1, watched: loadWatched(), favorites: loadFavorites(), later: loadLater(), recent: loadRecent(), lang: "ja", mode: loadMode() };
       /* お気に入り一覧を見ている間に星を外した動画は、その場では消さずに残しておくための
          一時的な控え（保存はしない）。間違えて外したときに、もう一度星を押して戻せるように。
          画面を切り替えたら（絞り込み・探し方・ページの移動）控えは消えて、一覧からも外れる */
       state.favLinger = {};
       function clearFavLinger() { state.favLinger = {}; }
+      /* 一覧の「範囲」と「見た／見てない」は別の軸にする（2026-12-18 本人指摘）。
+         以前は watchedFilter 1つに favorites / later / watched / unwatched /
+         all を全部入れていたため、お気に入り一覧で「見た動画を表示」を押すと
+         範囲が上書きされて、入れていない動画まで出てきた。
+         いまは listScope（null / "favorites" / "later"）が範囲、
+         watchedFilter（"all" / "watched" / "unwatched"）がその中での絞り込み。
+         「さっき見ていた動画」は独立した画面で、この絞り込み自体が無い */
 
       /* ---------- Language (日本語 / English) ---------- */
       var STR = {
@@ -2992,6 +3049,8 @@
       /* いま絞り込んでいる範囲の名前（選んだ気分の名前、または種類の名前）。
          進捗表示は「あなたの分」ではなく、この名前で出す */
       function scopeLabel() {
+        if (state.listScope === "favorites") return state.lang === "en" ? "Favorites" : "お気に入り";
+        if (state.listScope === "later") return state.lang === "en" ? "Watch later" : "後で見る";
         if (state.subOnly) return subLabel(state.subOnly);
         if (state.catOnly) return catLabel(state.catOnly);
         for (var i = 0; i < PERSONAS.length; i++) {
@@ -3031,10 +3090,10 @@
          その場で「見た／見てない」を絞る場所だということも伝わる */
       function listHeading() {
         var en = state.lang === "en";
+        if (state.listScope === "favorites") return en ? "★ Favorites" : "★ お気に入り";
+        if (state.listScope === "later") return en ? "Watch later" : "後で見る";
         var scoped = state.catOnly || (state.persona && state.persona !== "all") || state.onlyFresh || state.query.trim() || state.onlyEnglish;
         if (!scoped) {
-          if (state.watchedFilter === "favorites") return en ? "★ Favorites" : "★ お気に入り";
-          if (state.watchedFilter === "later") return en ? "Watch later" : "後で見る";
           return en ? "All videos" : "全部の動画";
         }
         if (state.subOnly) return en ? subLabel(state.subOnly) + " videos" : subLabel(state.subOnly) + "の動画";
@@ -3438,7 +3497,7 @@
         if (!state.favorites[id]) {
           delete state.favorites[id];
           /* お気に入り一覧の表示中に外した場合は、その場に残して押し直せるようにする */
-          if (state.watchedFilter === "favorites") state.favLinger[id] = true;
+          if (state.listScope === "favorites") state.favLinger[id] = true;
         } else {
           delete state.favLinger[id];
         }
@@ -3643,7 +3702,7 @@
             }
             return '<span class="badge ' + CATS[c].cls + '">' + catLabel(c) + "</span>";
           }).join("");
-          btn.innerHTML = '<span class="p-feel">' + (state.lang === "en" ? p.feelEn : p.feel) + '</span>' +
+          btn.innerHTML = '<span class="p-feel"><span class="p-mark" aria-hidden="true">' + p.mark + '</span>' + (state.lang === "en" ? p.feelEn : p.feel) + '</span>' +
             '<span class="p-to">' + (state.lang === "en" ? p.toEn : p.to) + '</span>' +
             '<span class="p-cats">' + cats + "</span>";
           btn.addEventListener("click", function () {
@@ -3661,9 +3720,7 @@
             var oeP = document.getElementById("onlyEnglish"); if (oeP) oeP.setAttribute("aria-pressed", "false");
             state.query = ""; var qP = document.getElementById("query"); if (qP) qP.value = "";
             var sqP = document.getElementById("simpleQuery"); if (sqP) sqP.value = "";
-            if (state.watchedFilter === "favorites" || state.watchedFilter === "later") {
-              state.watchedFilter = state.mode === "simple" ? "unwatched" : "all";
-            }
+            state.listScope = null;
             state.page = 1;
             syncWatchedFilter();
             renderPersonas();
@@ -3926,10 +3983,10 @@
           if (state.subOnly && v.sub !== state.subOnly) return false;
           if (state.onlyEnglish && !v.en) return false;
           if (terms.length && !matchesQuery(v, terms)) return false;
+          if (state.listScope === "favorites" && !state.favorites[v.id] && !state.favLinger[v.id]) return false;
+          if (state.listScope === "later" && !isLater(v.id)) return false;
           if (state.watchedFilter === "unwatched" && state.watched[v.id]) return false;
           if (state.watchedFilter === "watched" && !state.watched[v.id]) return false;
-          if (state.watchedFilter === "favorites" && !state.favorites[v.id] && !state.favLinger[v.id]) return false;
-          if (state.watchedFilter === "later" && !isLater(v.id)) return false;
           return true;
         });
         /* 同じ動画が複数の欄に重なって載っている分（お庭・お話）は、
@@ -3943,7 +4000,7 @@
         /* 新着は棚と同じ並び（新しい順）に、後で見るは入れた順（新しい順）に。
            それ以外は推定日付の新しい順（メモ57） */
         if (state.onlyFresh) vis.sort(function (a, b) { return (+a.fresh) - (+b.fresh); });
-        else if (state.watchedFilter === "later") {
+        else if (state.listScope === "later") {
           var order = {};
           (state.later || []).forEach(function (id, i) { order[id] = i; });
           vis.sort(function (a, b) { return order[a.id] - order[b.id]; });
@@ -3955,7 +4012,22 @@
 
       function renderList() {
         var cats = personaCats();
-        var mine = VIDEOS.filter(function (v) { return cats.indexOf(v.cat) !== -1 && (!state.onlyFresh || v.fresh) && (!state.subOnly || v.sub === state.subOnly); });
+        var mine;
+        if (state.listScope) {
+          /* お気に入り／後で見るの進み具合は、その範囲の中だけで数える。
+             同じ動画が複数の欄に重なって載っている分は1本と数える */
+          var seenMine = {};
+          mine = VIDEOS.filter(function (v) {
+            var inScope = state.listScope === "favorites"
+              ? (state.favorites[v.id] || state.favLinger[v.id])
+              : isLater(v.id);
+            if (!inScope || seenMine[v.id]) return false;
+            seenMine[v.id] = true;
+            return true;
+          });
+        } else {
+          mine = VIDEOS.filter(function (v) { return cats.indexOf(v.cat) !== -1 && (!state.onlyFresh || v.fresh) && (!state.subOnly || v.sub === state.subOnly); });
+        }
         var done = mine.filter(function (v) { return state.watched[v.id]; }).length;
         var miss = mine.length - done;
 
@@ -4066,10 +4138,24 @@
             em.textContent = state.lang === "en"
               ? "No videos matched “" + state.query.trim() + "”. Try a different word."
               : "「" + state.query.trim() + "」に合う動画が見つかりませんでした。言葉を変えて探してみてください。";
-          } else if (state.watchedFilter === "favorites") {
+          } else if (state.listScope && state.watchedFilter !== "all") {
+            /* 範囲の中に動画はあっても、見た／見てないで0本のとき。
+               「まだお気に入りはありません」とは言わない */
+            var scopeName = state.listScope === "favorites"
+              ? (state.lang === "en" ? "your Favorites" : "お気に入り")
+              : (state.lang === "en" ? "Watch later" : "「後で見る」");
+            em.textContent = state.lang === "en"
+              ? (state.watchedFilter === "watched"
+                  ? "No watched videos in " + scopeName + " yet."
+                  : "No unwatched videos in " + scopeName + " right now.")
+              : (state.watchedFilter === "watched"
+                  ? scopeName + "の中で、見た動画はまだありません。"
+                  : scopeName + "の中で、見てない動画はありません。");
+            paintFavStars(em);
+          } else if (state.listScope === "favorites") {
             em.textContent = L("emptyFav");
             paintFavStars(em);
-          } else if (state.watchedFilter === "later") {
+          } else if (state.listScope === "later") {
             em.textContent = L("emptyLater");
           } else if (state.watchedFilter === "watched") {
             em.textContent = L("emptyWatched");
@@ -4156,7 +4242,7 @@
         { id: "hwMochiCap", html: true, ja: "<span class=\"o-name\">もちちゃん</span> ・ かぼちゃのハロウィン", en: "<span class=\"o-name\">Mochi-chan</span> · Pumpkin Halloween" },
         { id: "h-first", ja: "はじめての方へ", en: "New here?" },
         { id: "firstHowHead", ja: "動画の見方", en: "How to watch" },
-        { id: "firstHowText", ja: "見たい動画の写真を押すと、YouTubeで動画が始まります。広告が出たら、数秒待って、動画の右側に出る黒い「スキップ」を押してください。広告が終われば、動画が始まります。", en: "Tap the picture of the video you want to watch, and it will start on YouTube. If an ad appears, wait a few seconds and tap the black “Skip” button on the right side of the video. When the ad ends, your video will start." },
+        { id: "firstHowText", ja: "見たい動画の写真を押すと、YouTubeで動画が始まります。広告が出ても、待っていれば動画が始まります。早く見たいときは、数秒待って、動画の右側に出る黒い「スキップ」を押せます。", en: "Tap the picture of the video you want to watch, and it will start on YouTube. If an ad appears, just wait and your video will start. If you would like to skip it, wait a few seconds and tap the black “Skip” button on the right side of the video." },
         { id: "firstMarkHead", ja: "「見た」と「お気に入り」と「後で見る」", en: "“Watched”, “Favorites” and “Watch later”" },
         { id: "firstMarkText", ja: "見終わった動画に「見た？」を押しておくと、まだ見ていない動画だけを、見つけやすくなります。気に入った動画や、大切にとっておきたい動画は「☆ お気に入り」へ。後で見たい動画は「後で見る」へ入れられます。", en: "Mark a video “Watched?” when you finish it, and the ones you haven't seen yet become easier to find. Keep the videos you love and treasure with ☆ Favorite. Videos you want to watch later can go in Watch later." },
         { id: "firstSubHead", ja: "チャンネル登録", en: "Subscribe" },
@@ -4270,12 +4356,21 @@
         { id: "resetFavFinalText", ja: "本当に全部消しますか？ 消すと、元には戻せません。", en: "Really clear them all? This cannot be undone." },
         { id: "resetFavYes", ja: "全部消す", en: "Clear all" },
         { id: "resetFavNo2", ja: "やめる", en: "Cancel" },
+        { id: "resetLaterRecent", ja: "「後で見る」と「さっき見ていた動画」を全部消す", en: "Clear Watch later and Just watching" },
+        { id: "resetLaterRecentConfirmText", ja: "消す前に、起きることを確認してください。", en: "Before you clear them, please check what will happen." },
+        { id: "resetLaterRecentEffects", html: true, ja: "<li>「後で見る」が、全部消えます</li><li>「さっき見ていた動画」も、全部消えます</li><li>「見た」の印と★お気に入りは、そのまま残ります</li>", en: "<li>Your whole Watch later list will be cleared</li><li>The videos you were just watching will also be cleared</li><li>Your Watched marks and Favorites will stay as they are</li>" },
+        { id: "resetLaterRecentConfirmText2", ja: "それでも消しますか？", en: "Do you still want to clear them?" },
+        { id: "resetLaterRecentNext", ja: "それでも消す", en: "Yes, continue" },
+        { id: "resetLaterRecentNo", ja: "やめる", en: "Cancel" },
+        { id: "resetLaterRecentFinalText", ja: "本当に全部消しますか？ 消すと、元には戻せません。", en: "Really clear them all? This cannot be undone." },
+        { id: "resetLaterRecentYes", ja: "全部消す", en: "Clear all" },
+        { id: "resetLaterRecentNo2", ja: "やめる", en: "Cancel" },
         { id: "troubleHead", ja: "困った時", en: "If something goes wrong" },
         { id: "troubleAdLabel", ja: "広告", en: "Ad" },
         { id: "troubleSkipLabel", ja: "スキップ", en: "Skip" },
         { id: "troubleSkipMsg", ja: "広告が出たら、動画の右側に出る黒い「スキップ」を押してね", en: "If an ad appears, tap the black “Skip” button on the right side of the video" },
         { id: "troubleSponsorLabel", ja: "スポンサー", en: "Sponsored" },
-        { id: "troubleReopenMsg", ja: "止まってしまったら、YouTubeを閉じて、ホーム画面の「ころもちランド」から開き直してね", en: "If a video gets stuck, close YouTube and open it again from the “Koromochi Land” icon on your home screen" },
+        { id: "troubleReopenMsg", ja: "止まってしまったら、YouTubeを閉じて、スマホのホーム画面にある「ころもちランド」のアイコンから開き直してね", en: "If a video gets stuck, close YouTube and open it again from the “Koromochi Land” icon on your phone’s home screen" },
         { id: "troubleRecentBtn", ja: "さっき見ていた動画から開き直す →", en: "Reopen the video you were watching →" },
         { id: "troubleSubLabel1", ja: "チャンネル登録", en: "Subscribe" },
         { id: "troubleSubLabel2", ja: "チャンネル登録", en: "Subscribe" },
@@ -4486,7 +4581,7 @@
         var fh = document.getElementById("favHelp");
         if (fh) fh.textContent = en ? "Park videos for later with Watch later. Keep the ones you treasure with \u2605 Favorite." : "あとで見たい動画は「後で見る」へ。ずっと大切な動画は★お気に入りへ。";
         /* 言葉を出し直した要素は、星マークのゴールドも付け直す */
-        ["dMenuFav", "simpleNavFav", "favHelp", "firstMarkText", "resetFavorites", "resetFavEffects"].forEach(function (fid) {
+        ["dMenuFav", "simpleNavFav", "favHelp", "firstMarkText", "resetFavorites", "resetFavEffects", "resetLaterRecentEffects"].forEach(function (fid) {
           paintFavStars(document.getElementById(fid));
         });
         var q = document.getElementById("query");
@@ -4625,10 +4720,12 @@
       }
       function setWatchedFilter(f) {
         clearFavLinger();
+        /* 範囲（お気に入り／後で見る）は保ったまま、その中だけを絞る */
         state.watchedFilter = f;
         state.page = 1;
         syncWatchedFilter();
         renderList();
+        if (typeof navReplace === "function") navReplace();
         /* 一覧の中の「見た／見てない／お気に入り」切り替えは、いまの範囲
            （ストアだけ、など）の中での絞り込み専用。メニューの色は動かさない。
            以前はお気に入りを押すとメニューの表示先まで切り替わってしまい、
@@ -4690,6 +4787,38 @@
         clearFavLinger();
         saveFavorites();
         showResetFavConfirm(false);
+        renderShelf();
+        renderList();
+        renderMotherList();
+        renderRecentUI();
+      });
+      /* 「後で見る」と「さっき見ていた動画」はまとめて消す（2段階確認）。
+         「見た」の印とお気に入りには触らない */
+      var resetLaterRecentBtnEl = document.getElementById("resetLaterRecent");
+      var resetLaterRecentConfirmEl = document.getElementById("resetLaterRecentConfirm");
+      var resetLaterRecentConfirm2El = document.getElementById("resetLaterRecentConfirm2");
+      function showResetLaterRecentConfirm(show) {
+        if (resetLaterRecentConfirmEl) resetLaterRecentConfirmEl.hidden = !show;
+        if (!show && resetLaterRecentConfirm2El) resetLaterRecentConfirm2El.hidden = true;
+        if (resetLaterRecentBtnEl) resetLaterRecentBtnEl.hidden = show;
+      }
+      if (resetLaterRecentBtnEl) resetLaterRecentBtnEl.addEventListener("click", function () { showResetLaterRecentConfirm(true); });
+      var resetLaterRecentNoEl = document.getElementById("resetLaterRecentNo");
+      if (resetLaterRecentNoEl) resetLaterRecentNoEl.addEventListener("click", function () { showResetLaterRecentConfirm(false); });
+      var resetLaterRecentNo2El = document.getElementById("resetLaterRecentNo2");
+      if (resetLaterRecentNo2El) resetLaterRecentNo2El.addEventListener("click", function () { showResetLaterRecentConfirm(false); });
+      var resetLaterRecentNextEl = document.getElementById("resetLaterRecentNext");
+      if (resetLaterRecentNextEl) resetLaterRecentNextEl.addEventListener("click", function () {
+        if (resetLaterRecentConfirmEl) resetLaterRecentConfirmEl.hidden = true;
+        if (resetLaterRecentConfirm2El) resetLaterRecentConfirm2El.hidden = false;
+      });
+      var resetLaterRecentYesEl = document.getElementById("resetLaterRecentYes");
+      if (resetLaterRecentYesEl) resetLaterRecentYesEl.addEventListener("click", function () {
+        state.later = [];
+        saveLater();
+        state.recent = [];
+        saveRecent();
+        showResetLaterRecentConfirm(false);
         renderShelf();
         renderList();
         renderMotherList();
@@ -4807,7 +4936,7 @@
           mode: state.mode,
           persona: state.persona, catOnly: state.catOnly, subOnly: state.subOnly,
           onlyFresh: state.onlyFresh, onlyEnglish: state.onlyEnglish,
-          query: state.query, watchedFilter: state.watchedFilter, page: state.page,
+          query: state.query, watchedFilter: state.watchedFilter, listScope: state.listScope, page: state.page,
           scrollY: 0
         };
       }
@@ -4823,6 +4952,17 @@
         navIdx += 1;
         snap.i = navIdx;
         try { history.pushState(snap, ""); } catch (e) { navIdx -= 1; return; }
+        navCurrent = snap;
+      }
+      /* いまの画面の控えを、履歴を増やさずに書き換える。
+         一覧の中の絞り込みのように「画面は同じで中身だけ変わる」操作で使い、
+         引っ張って再読み込みしても絞り込み後の画面に戻れるようにする */
+      function navReplace() {
+        if (!navReady || navRestoring) return;
+        var snap = navSnapshot();
+        snap.i = navIdx;
+        snap.scrollY = window.scrollY || 0;
+        try { history.replaceState(snap, ""); } catch (e) { return; }
         navCurrent = snap;
       }
       /* 画面の中の「もどる」：履歴があればブラウザの戻ると同じ動きにし、
@@ -4852,7 +4992,11 @@
         state.query = snap.query || "";
         var qN = document.getElementById("query");
         if (qN) qN.value = state.query;
-        state.watchedFilter = snap.watchedFilter || "all";
+        /* 古い履歴（範囲と絞り込みが1つの値だった頃）から戻る場合も読めるように */
+        state.listScope = snap.listScope ||
+          ((snap.watchedFilter === "favorites" || snap.watchedFilter === "later") ? snap.watchedFilter : null);
+        state.watchedFilter = (snap.watchedFilter === "watched" || snap.watchedFilter === "unwatched")
+          ? snap.watchedFilter : "all";
         state.page = snap.page || 1;
         syncWatchedFilter();
         renderPersonas();
@@ -4925,8 +5069,8 @@
         state.onlyEnglish = false;
         var oeG = document.getElementById("onlyEnglish"); if (oeG) oeG.setAttribute("aria-pressed", "false");
         state.query = ""; var qG = document.getElementById("query"); if (qG) qG.value = "";
+        state.listScope = null;
         if (state.mode === "simple") state.watchedFilter = "unwatched";
-        else if (state.watchedFilter === "favorites" || state.watchedFilter === "later") state.watchedFilter = "all";
         state.page = 1;
         syncWatchedFilter();
         markSimplePressed("data-simple-nav", "__none__");
@@ -5069,7 +5213,8 @@
         if ((name === "fav" || name === "later") && !opts.keepScope) {
           /* メニューの「★ お気に入り」「後で見る」は、前の絞り込みを引き継がず全部を出す */
           resetListScope();
-          state.watchedFilter = name === "fav" ? "favorites" : "later";
+          state.listScope = name === "fav" ? "favorites" : "later";
+          state.watchedFilter = "all";
           state.page = 1;
           syncWatchedFilter();
           renderList();
@@ -5108,6 +5253,7 @@
         state.onlyEnglish = false;
         var oeR = document.getElementById("onlyEnglish"); if (oeR) oeR.setAttribute("aria-pressed", "false");
         state.query = ""; var qR = document.getElementById("query"); if (qR) qR.value = "";
+        state.listScope = null;
         state.watchedFilter = "all";
         state.page = 1;
         syncWatchedFilter();
@@ -5156,7 +5302,7 @@
         document.documentElement.classList.remove("simple-first-on");
         if (state.mode === "simple" && !document.documentElement.classList.contains("simple-step-on")) showSimplePanel("top");
         updateModeButtons();
-        if (state.mode === "simple" && !state.onlyFresh) {
+        if (state.mode === "simple" && !state.onlyFresh && !state.listScope) {
           state.watchedFilter = "unwatched";
           syncWatchedFilter();
         }
@@ -5215,7 +5361,7 @@
         state.catOnly = null;
         state.subOnly = null;
         if (kind === "watched") {
-          state.persona = "all"; state.onlyFresh = false; state.watchedFilter = "watched";
+          state.persona = "all"; state.onlyFresh = false; state.listScope = null; state.watchedFilter = "watched";
           state.onlyEnglish = false;
           var oeW = document.getElementById("onlyEnglish"); if (oeW) oeW.setAttribute("aria-pressed", "false");
           state.query = ""; var qW = document.getElementById("query"); if (qW) qW.value = "";
@@ -5226,7 +5372,7 @@
           return;
         }
         if (kind === "favorites" || kind === "later") {
-          state.persona = "all"; state.onlyFresh = false; state.watchedFilter = kind;
+          state.persona = "all"; state.onlyFresh = false; state.listScope = kind; state.watchedFilter = "all";
           state.onlyEnglish = false;
           var oeF = document.getElementById("onlyEnglish"); if (oeF) oeF.setAttribute("aria-pressed", "false");
           state.query = ""; var qF = document.getElementById("query"); if (qF) qF.value = "";
@@ -5236,6 +5382,7 @@
           renderPersonas(); renderList(); enterStep(kind);
           return;
         }
+        state.listScope = null;
         state.onlyEnglish = false;
         var oe = document.getElementById("onlyEnglish"); if (oe) oe.setAttribute("aria-pressed", "false");
         state.query = ""; var q = document.getElementById("query"); if (q) q.value = "";
@@ -5267,6 +5414,7 @@
         state.subOnly = null;
         state.persona = MOOD_TO_PERSONA[kind] || "all";
         state.onlyFresh = false;
+        state.listScope = null;
         state.watchedFilter = "unwatched";
         state.onlyEnglish = false;
         var oe2 = document.getElementById("onlyEnglish"); if (oe2) oe2.setAttribute("aria-pressed", "false");
@@ -5470,11 +5618,22 @@
       applyMode();
       applyLang();
       showHelloBubble();
-      /* 最初の画面を履歴の起点にする（メモ55） */
-      navCurrent = navSnapshot();
-      navCurrent.i = 0;
-      try { history.replaceState(navCurrent, ""); } catch (e) {}
-      navReady = true;
+      /* 引っ張って再読み込みしたときは、履歴に残っている「いまの画面」の
+         控えから元の画面に戻す（2026-12-18 本人指摘：お気に入り表示中に
+         再読み込みすると探すタブのトップに戻ってしまった）。
+         以前はここで控えを新しい画面で上書きしていたため、戻れなかった。
+         控えが無い最初の表示だけ、いまの画面を履歴の起点にする（メモ55） */
+      var savedNav = null;
+      try { savedNav = history.state; } catch (e) {}
+      if (savedNav && typeof savedNav.i === "number" && savedNav.view) {
+        navRestore(savedNav);
+        navReady = true;
+      } else {
+        navCurrent = navSnapshot();
+        navCurrent.i = 0;
+        try { history.replaceState(navCurrent, ""); } catch (e) {}
+        navReady = true;
+      }
     </script>
     <script>
       /* リモコンの十字キー（矢印キー）対応：今選んでいる要素から、押した方向に一番近いボタン・リンクへ選択を移す */
