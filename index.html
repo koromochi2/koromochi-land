@@ -190,13 +190,15 @@
           --ink-soft: #c4b2ad;
           --line: #4b434a;
           --rose: #ef9db4;
-          /* 選択中・戻るボタンの地。以前の #50333f は小豆色で濁って
-             見えたため、明るいピンク文字（--rose-ink）と合う、澄んだ
-             深いローズにする（2026-12-18 本人指摘） */
-          --rose-soft: #74324e;
-          /* 押した瞬間だけの色（暗い画面）。明るい画面と同じ決まり */
-          --rose-press: #8a435f;
-          --rose-ink: #ef9db4;
+          /* 選択中・戻るボタンの地（2026-12-18 本人決定）。以前の
+             #74324e は小豆色で暗く、白い画面の薄ピンクをそのまま
+             持ってくると黒い画面で眩しく浮くため、その中間の
+             澄んだローズにする。灰色は混ぜない。文字は白
+             （--rose-ink）、もどるボタンに縁は付けない */
+          --rose-soft: #c24a6d;
+          /* 押した瞬間・ホバーだけ一段明るい同系色（暗い画面） */
+          --rose-press: #cd5578;
+          --rose-ink: #ffffff;
           /* YouTube帯の赤は暗い画面でも同じ濃さ（白文字が読める濃さ） */
           --yt-red: #e62117;
           /* まとめは暗い画面でも濃淡分けをせず、全部同じ標準の
@@ -263,15 +265,18 @@
           --matome-week-frame: linear-gradient(155deg, #e56b8c 0%, #ffc2d4 30%, #ffffff 48%, #ffc2d4 66%, #e56b8c 100%);
           --anim: #f9b8d9;
           --anim-soft: #523145;
-          /* 絵タイルだけ明るく澄んだ色に（月のネイビーはそのまま） */
-          --tile-sky: #3d7dab;
-          --tile-rose: #93405f;
-          --tile-amber: #93762a;
-          --tile-green: #35663f;
-          --tile-wisteria: #55457a;
-          --tile-teal: #2f5f58;
-          --tile-anim: #46337a;
-          --tile-short: #14586b;
+          /* 絵タイルだけ明るく澄んだ色に（2026-12-18 本人指摘：
+             黒い画面で絵文字の背景が暗かった）。灰色を混ぜて
+             濁らせず、色そのものを明るくする。月のネイビーは
+             好評のためそのまま */
+          --tile-sky: #55a8dc;
+          --tile-rose: #d96b8c;
+          --tile-amber: #d9a821;
+          --tile-green: #55a868;
+          --tile-wisteria: #8668c7;
+          --tile-teal: #3fae9d;
+          --tile-anim: #7758d6;
+          --tile-short: #1b9ab5;
           --shadow: 0 2px 10px rgba(0,0,0,.35);
           /* 暗い画面の「面」には色を付けない。ピンクを暗くすると小豆色に、
              青灰にするとネズミ色に濁って見え、写真の薄ピンクとも合わない
@@ -361,8 +366,8 @@
       /* 履歴ページの一番上に出す、一番新しい1件の大きなカード。
          その下は通常のカードの一覧が続き、全体で1本のリストにする */
       .recent-top-card { background: var(--surface); border-radius: 16px; box-shadow: var(--shadow); padding: 14px; margin: 0 0 12px; }
-      /* さっき見ていた動画は、見た印の曇りを付けずくっきり見せる
-         （2026-12-18 本人指摘）。お気に入り一覧も同じ */
+      /* さっき見ていた動画には「✓ 見た」印を付けず、写真を
+         くっきり見せる（2026-12-18 本人指摘）。お気に入り一覧も同じ */
       .recent-top-card .rt-thumb { display: block; position: relative; }
       .recent-top-card .rt-thumb img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; border-radius: 12px; background: var(--surface-2); }
       .recent-top-card .rt-meta { font-size: .85rem; color: var(--ink-soft); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 10px; }
@@ -446,6 +451,20 @@
         padding: 12px 20px; margin: 0 0 14px; box-shadow: var(--shadow);
       }
       @media (hover: hover) { .back-simple-btn:hover { background: var(--rose-press); } }
+      /* 暗い画面のもどる系ボタンは中間ローズ＋白文字・縁なし
+         （2026-12-18 本人決定）。他のもどるボタンは元から縁なし */
+      @media (prefers-color-scheme: dark) {
+        .back-simple-btn { border: none; }
+        .nav-mark.new-mark { background: #c24a6d; }
+        /* ローズの地にホバーで変わるボタンは、暗い画面では
+           文字を白にして読みやすくする */
+        .recent-big-btn:hover, .big-nav-btn:hover, .big-mood-btn:hover,
+        .d-menu-btn:hover, .persona-main:hover, .playlist-btn:hover { color: #ffffff; }
+        .big-nav-btn:hover .pocket-sub, .big-nav-btn:hover .know-sub,
+        .big-nav-btn:hover .p-to, .recent-big-btn:hover .rb-when { color: #ffe3ec; }
+        /* 面の色の上に乗るローズ文字は白にせず明るいピンクのまま */
+        .watched-move-btn { color: var(--rose); }
+      }
       .simple-only { display: none !important; }
       html.mode-simple .simple-only { display: block !important; }
       html.mode-simple .simple-only.simple-nav, html.mode-simple .simple-only.simple-mood { display: grid !important; }
@@ -861,8 +880,21 @@
         background: var(--surface); border-radius: 14px;
         box-shadow: var(--shadow); overflow: hidden; display: flex; flex-direction: column;
       }
-      .shelf-card.watched { opacity: .62; }
       .shelf-card a.thumb-link { display: block; position: relative; }
+      /* 見た動画の印（2026-12-18 本人決定で試行）：写真にも
+         カード全体にも、もや（半透明）をかけない。代わりに
+         写真の左上の隅へ小さな「✓ 見た」印を付ける。写真は
+         くっきりしたまま、見たかどうかが感覚で分かる */
+      .watched-mark {
+        position: absolute; left: 6px; top: 6px; z-index: 1;
+        pointer-events: none; white-space: nowrap;
+        background: var(--mint-bg); color: var(--mint-ink);
+        border: 2px solid #ffffff; border-radius: 999px;
+        padding: 1px 8px; font-size: .78rem; font-weight: 900; line-height: 1.5;
+        box-shadow: 0 1px 5px rgba(0, 0, 0, .35);
+      }
+      .shelf-card .watched-mark { left: 4px; top: 4px; padding: 0 6px; font-size: .72rem; }
+      html.mode-simple .v-thumb .watched-mark { font-size: .85rem; }
 
       /* ---------- Play overlay on thumbnails ---------- */
       /* A small round ▶ button in the bottom-right corner only — the same spot
@@ -1147,7 +1179,7 @@
          朝・夜・まとめ・お庭・ストアの枠は各バッジ側の指定が上書きする */
       button.badge-link { font-family: inherit; cursor: pointer; line-height: 1.7; border: 1.5px solid transparent; }
       @media (hover: hover) { button.badge-link:hover { filter: brightness(.97); text-decoration: underline; text-underline-offset: 2px; } }
-      html.using-keys button.badge-link:focus-visible { outline: 3px solid var(--rose); outline-offset: 2px; }
+      html.using-keys button.badge-link:focus-visible { outline: 3px solid var(--rose); outline-offset: 0; }
 
       /* ---------- Schedule badges that jump to a video list ---------- */
       button.badge-btn {
@@ -1158,7 +1190,7 @@
       }
       button.badge-btn.sm { font-size: .7rem; }
       @media (hover: hover) { button.badge-btn:hover { filter: brightness(.96); text-decoration-thickness: 2px; } }
-      html.using-keys button.badge-btn:focus-visible { outline: 3px solid var(--rose); outline-offset: 2px; }
+      html.using-keys button.badge-btn:focus-visible { outline: 3px solid var(--rose); outline-offset: 0; }
       button.badge-btn::after { content: " →"; font-weight: 900; text-decoration: none; }
       /* リンク型のマーク。見た目はボタン型マークと揃える */
       a.badge-btn {
@@ -1598,7 +1630,6 @@
           "title title actions"
           "desc desc actions";
       }
-      .vitem.watched { opacity: .62; }
       .vitem .v-main { display: contents; }
       .vitem .v-meta { grid-area: meta; font-size: .8rem; color: var(--ink-soft); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
       .vitem .v-title { grid-area: title; font-weight: 700; font-size: .98rem; margin-top: 2px; overflow-wrap: break-word; }
@@ -1740,11 +1771,11 @@
       /* 見てない一覧で「見た？」を押したカードが、約5秒たって外れるときの
          ふわっと閉じる動き。下の動画が少しずつ上がってくるので、
          画面が上へ跳ねてどこを見ていたか分からなくならない */
-      .vitem.linger-out {
+      .vitem.linger-out, .shelf-card.linger-out {
         overflow: hidden; pointer-events: none;
         transition: height .45s ease, padding .45s ease, opacity .45s ease, border-width .45s ease;
       }
-      @media (prefers-reduced-motion: reduce) { .vitem.linger-out { transition: none; } }
+      @media (prefers-reduced-motion: reduce) { .vitem.linger-out, .shelf-card.linger-out { transition: none; } }
       .filter-btn[aria-pressed="true"] { background: var(--mint-bg); color: var(--mint-ink); }
       .reset-area { margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--line); }
       /* 「見た」を全部消す操作は、必要な人だけがページの一番下で使うものとして置く */
@@ -1808,11 +1839,13 @@
         background: var(--rose-press) !important;
         background-image: none !important;
         color: var(--ink) !important;
-        /* 枠も同系色の濃いピンクに統一する（2026-12-18 本人指摘：
+        /* 枠のあるボタンは枠も同系色に統一する（2026-12-18 本人指摘：
            薄ピンクの地に水色や緑の枠が出るとちぐはぐだった）。
-           枠の無いボタンにも内側の線で同じ枠を出す */
+           枠の無いボタン（もどる等）には内側の線も出さない：
+           縁なしで決めたボタンに、押した瞬間だけ縁が付いて
+           見えてしまうため（2026-12-18 本人指摘） */
         border-color: var(--rose) !important;
-        box-shadow: inset 0 0 0 2px var(--rose) !important;
+        box-shadow: none !important;
       }
       /* ボタンの中の小さい説明文も、押した色の上で読めるよう文字色に合わせる。
          ここでルールを閉じること：閉じ忘れると下のフォーカス枠の指定と
@@ -1838,19 +1871,34 @@
       html:not(.using-keys) a:focus {
         outline: none;
       }
+      /* 検索欄などをタップした時、端末既定の水色の枠や二重枠を
+         出さない（2026-12-18 本人指摘）。すでにあるローズの枠を
+         同じ色のまま内側へ太くするだけにする */
+      input:focus, textarea:focus, select:focus {
+        outline: none;
+        border-color: var(--rose);
+        box-shadow: inset 0 0 0 2px var(--rose);
+      }
 
       /* ---------- フォーカス表示（リモコンの十字キー・キーボード操作用） ---------- */
-      /* 離れた場所からでも「今どこを選んでいるか」が分かるよう、太い輪郭＋
-         二重の輪で示す。ただし枠が出るのはキー／リモコンで操作している
-         時だけ（html.using-keys）。指で押して画面を開いただけでは、
+      /* 離れた場所からでも「今どこを選んでいるか」が分かるよう、
+         太い輪郭1本で示す。二重の輪にはしない（2026-12-18 本人指摘）。
+         ただし枠が出るのはキー／リモコンで操作している時だけ
+         （html.using-keys）。指で押して画面を開いただけでは、
          どのボタンにも枠はつかない（2026-12-17 本人指摘：太いピンク枠が
-         出る時と出ない時があり、もどるボタンでも同じだった） */
+         出る時と出ない時があり、もどるボタンでも同じだった）。
+         入力欄は上の決まり通り、枠を太くするだけにする */
       html.using-keys a:focus-visible, html.using-keys button:focus-visible,
-      html.using-keys input:focus-visible, html.using-keys [tabindex]:focus-visible {
+      html.using-keys [tabindex]:focus-visible {
         outline: 4px solid var(--rose);
-        outline-offset: 3px;
-        box-shadow: 0 0 0 7px var(--bg), 0 0 0 11px var(--rose);
+        outline-offset: 0;
+        box-shadow: none;
         position: relative; z-index: 2;
+      }
+      html.using-keys input:focus-visible, html.using-keys textarea:focus-visible {
+        outline: none;
+        border-color: var(--rose);
+        box-shadow: inset 0 0 0 2px var(--rose);
       }
       a, button, input, [tabindex] { scroll-margin: 30px; }
       /* メニューから飛んだ先の見出し・連続再生ボタンは、画面の
@@ -1951,7 +1999,7 @@
       @media (prefers-color-scheme: dark) and (hover: hover) {
         .playlist-btn:hover { background: #372a30; }
       }
-      html.using-keys .playlist-btn:focus-visible { outline: 3px solid var(--rose); outline-offset: 2px; }
+      html.using-keys .playlist-btn:focus-visible { outline: 3px solid var(--rose); outline-offset: 0; }
       .playlist-btn .pl-play {
         flex: none; width: 40px; height: 40px; border-radius: 50%;
         background: #e62117; display: inline-flex; align-items: center; justify-content: center;
@@ -3178,24 +3226,30 @@
       }
       function finishWatchedLinger(id) {
         delete watchedLingerTimers[id];
-        var li = document.querySelector('#vlist .vitem[data-vid="' + id + '"]');
+        /* 探す一覧と新着の棚、両方に出ている時は両方を閉じる */
+        var cards = document.querySelectorAll(
+          '#vlist .vitem[data-vid="' + id + '"], #shelf .shelf-card[data-vid="' + id + '"]');
         var reduced = false;
         try { reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
-        if (!li || reduced) {
+        if (!cards.length || reduced) {
           delete state.watchedLinger[id];
           renderList();
           renderShelf();
           return;
         }
         /* 高さをなめらかに縮めて、下の動画が少しずつ上がってくるようにする */
-        li.classList.add("linger-out");
-        li.style.height = li.offsetHeight + "px";
-        void li.offsetHeight;
-        li.style.height = "0px";
-        li.style.paddingTop = "0px";
-        li.style.paddingBottom = "0px";
-        li.style.borderWidth = "0px";
-        li.style.opacity = "0";
+        cards.forEach(function (li) {
+          li.classList.add("linger-out");
+          li.style.height = li.offsetHeight + "px";
+        });
+        void document.body.offsetHeight;
+        cards.forEach(function (li) {
+          li.style.height = "0px";
+          li.style.paddingTop = "0px";
+          li.style.paddingBottom = "0px";
+          li.style.borderWidth = "0px";
+          li.style.opacity = "0";
+        });
         setTimeout(function () {
           delete state.watchedLinger[id];
           renderList();
@@ -3214,6 +3268,7 @@
       var STR = {
         watchedYes:   { ja: "見てないに戻す", en: "Mark unwatched" },
         watchedNo:    { ja: "見た？", en: "Watched?" },
+        watchedMark:  { ja: "✓ 見た", en: "✓ Watched" },
         favYes:       { ja: "★ お気に入り", en: "★ Favorite" },
         favNo:        { ja: "☆ お気に入り", en: "☆ Favorite" },
         enBadge:      { ja: "英語版あり", en: "English" },
@@ -3236,6 +3291,12 @@
         olderVideo:   { ja: "昔の動画", en: "Older video" }
       };
       function L(key) { return STR[key][state.lang]; }
+      /* 見た動画の印：写真の隅の小さな「✓ 見た」。もやはかけない
+         （2026-12-18 本人決定で試行）。ボタン文字（見てないに戻す）と
+         同じ意味の重ね表示なので、読み上げからは外す */
+      function watchedMarkHtml(show) {
+        return show ? '<span class="watched-mark" aria-hidden="true">' + L("watchedMark") + "</span>" : "";
+      }
       function catLabel(c) { return state.lang === "en" ? CATS[c].en : CATS[c].label; }
       /* バッジなど小さい場所用の短い名前（無ければ通常の名前） */
       function catShortLabel(c) {
@@ -3687,9 +3748,16 @@
         /* 押したボタンの位置は再描画前に控える（見てない一覧では、押した
            カード自体が再描画で消えるため、後から測ると場所が分からなくなる） */
         var rect = btnEl && btnEl.getBoundingClientRect ? btnEl.getBoundingClientRect() : null;
-        /* 見てない一覧の中で「見た？」を押したときだけ、その場に約5秒残す。
-           残っている間に★お気に入りも押せる。「見てないに戻す」を押したら
-           残すのはやめて、そのまま見てない動画として居続ける */
+        /* 消える動きは「見てない表示」の時だけ（2026-12-18 本人決定）。
+           見てない表示の中で「見た？」を押したときだけ、その場に
+           約5秒残してから「見た動画」へ移動させる。残っている間に
+           ★お気に入りも押せる。新着（両方表示）や見た・見てない
+           両方表示では消さず、その場に残して「✓ 見た」印と
+           「見てないに戻す」ボタンで分かるようにする。判定は、
+           押したボタンが実際にいる一覧の絞り込みで見る（新着の棚と
+           探す一覧の絞り込みは別々に持っているため）。
+           「見てないに戻す」を押したら残すのはやめて、そのまま
+           見てない動画として居続ける */
         var inUnwatchedList = marking && btnEl && btnEl.closest &&
           ((state.watchedFilter === "unwatched" && btnEl.closest("#vlist")) ||
            (state.shelfFilter === "unwatched" && btnEl.closest("#shelf")));
@@ -3851,15 +3919,17 @@
 
       /* カード1枚分の組み立て（メインの一覧と同じ見た目・同じボタン）。
          お母さん用ページと履歴ページで使う */
-      function buildVideoCard(v, extraMetaHtml, ctx, noHaze) {
+      function buildVideoCard(v, extraMetaHtml, ctx, hideWatchedMark) {
         var li = document.createElement("li");
-        /* さっき見ていた動画の一覧では、見た印の曇りを付けない
-           （2026-12-18 本人指摘：もう一度見たい画面はくっきりと） */
-        li.className = "vitem" + (!noHaze && state.watched[v.id] ? " watched" : "") + (state.favorites[v.id] ? " favorite" : "");
+        /* さっき見ていた動画の一覧では「✓ 見た」印を付けない
+           （2026-12-18 本人指摘：もう一度見たい画面はすっきりと）。
+           それ以外は、見た動画の写真の隅に印を付ける。もやは無し */
+        li.className = "vitem" + (state.favorites[v.id] ? " favorite" : "");
         var meta = dateBadgeHtml(v, false) + badgeFor(v, false, ctx) + (extraMetaHtml || "");
         li.innerHTML =
           '<a class="v-thumb" href="' + v.url + '" target="_blank" rel="noopener" aria-label="' + esc(titleOf(v)) + L("watchOnYt") + '">' +
           '<img src="https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg" alt="' + esc(titleOf(v)) + L("thumbAlt") + '" loading="lazy" />' +
+          watchedMarkHtml(!hideWatchedMark && state.watched[v.id]) +
           '<span class="play-mark" aria-hidden="true"><span class="play-circle"></span></span></a>' +
           '<div class="v-main"><div class="v-meta">' + meta + "</div>" +
           '<div class="v-title"><a href="' + v.url + '" target="_blank" rel="noopener" aria-label="' + esc(titleOf(v)) + '">' + esc(displayTitle(v)) + "</a></div></div>";
@@ -4157,13 +4227,16 @@
           });
         shown.forEach(function (v) {
           var card = document.createElement("div");
-          /* 見た動画だけを表示しているときは、見た印の曇りを付けず
-             写真をくっきり見せる（2026-12-18 本人指摘） */
-          card.className = "shelf-card" + (state.shelfFilter !== "watched" && state.watched[v.id] ? " watched" : "");
+          /* 見た・見てない両方表示でも、もやはかけない。見た動画は
+             写真の隅の「✓ 見た」印で分かるようにする。見た動画だけの
+             表示では全部見たものなので印は付けない（2026-12-18 本人決定） */
+          card.className = "shelf-card";
+          card.setAttribute("data-vid", v.id);
           var meta = dateBadgeHtml(v, true) + badgeFor(v, true, "all");
           card.innerHTML =
             '<a class="thumb-link" href="' + v.url + '" target="_blank" rel="noopener" aria-label="' + esc(titleOf(v)) + L("watchOnYt") + '">' +
             '<img src="https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg" alt="' + esc(titleOf(v)) + L("thumbAlt") + '" loading="lazy" />' +
+            watchedMarkHtml(state.shelfFilter !== "watched" && state.watched[v.id]) +
             '<span class="play-mark" aria-hidden="true"><span class="play-circle"></span></span></a>' +
             '<div class="s-body"><div class="s-meta">' + meta + "</div>" +
             '<div class="s-title"><a href="' + v.url + '" target="_blank" rel="noopener" aria-label="' + esc(titleOf(v)) + '">' + esc(displayTitle(v)) + "</a></div></div>";
@@ -4541,18 +4614,20 @@
           }
           prevCat = v.cat;
           var li = document.createElement("li");
-          /* お気に入り・後で見る・見た動画の一覧では、見た印の曇りを
-             付けず写真をくっきり見せる（2026-12-18 本人指摘：
-             もう一度見たい動画を探す画面で、曇ると見えにくい。
-             さっき見ていた動画も同じく曇りなし） */
-          var noHaze = state.listScope === "favorites" || state.listScope === "later" ||
+          /* 見た・見てない両方表示でも、もやはかけない。見た動画は
+             写真の隅の「✓ 見た」印で分かるようにする（2026-12-18
+             本人決定で試行）。お気に入り・後で見る・見た動画だけの
+             一覧では印を付けない（もう一度見たい画面はすっきりと。
+             さっき見ていた動画も同じ） */
+          var hideWatchedMark = state.listScope === "favorites" || state.listScope === "later" ||
             state.watchedFilter === "watched";
-          li.className = "vitem" + (!noHaze && state.watched[v.id] ? " watched" : "") + (state.favorites[v.id] ? " favorite" : "");
+          li.className = "vitem" + (state.favorites[v.id] ? " favorite" : "");
           li.setAttribute("data-vid", v.id);
           var meta = dateBadgeHtml(v, false) + badgeFor(v, false);
           li.innerHTML =
             '<a class="v-thumb" href="' + v.url + '" target="_blank" rel="noopener" aria-label="' + esc(titleOf(v)) + L("watchOnYt") + '">' +
             '<img src="https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg" alt="' + esc(titleOf(v)) + L("thumbAlt") + '" loading="lazy" />' +
+            watchedMarkHtml(!hideWatchedMark && state.watched[v.id]) +
             '<span class="play-mark" aria-hidden="true"><span class="play-circle"></span></span></a>' +
             '<div class="v-main"><div class="v-meta">' + meta + "</div>" +
             '<div class="v-title"><a href="' + v.url + '" target="_blank" rel="noopener" aria-label="' + esc(titleOf(v)) + '">' + esc(displayTitle(v)) + "</a></div>" +
