@@ -422,16 +422,21 @@
       .simple-stepbar { display: none; }
       html.mode-simple.simple-step-on .simple-stepbar { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 16px; }
       .simple-stepbar.bottom { margin: 22px 0 0; }
-      /* 一覧画面の「もどる」は、他の画面の「もどる」（.panel-back-btn）と
-         同じ大きさ・形・色に揃える（2026-12-17 本人指摘）。以前は
-         一覧画面だけ濃いピンクで大きく、強調されすぎていた */
+      /* 「もどる」は全画面で同じ大きさ・形・色に揃える
+         （2026-12-18 本人指摘）。基準はポケット・最初に覚えよう・
+         投稿時間・お着替えの「← 動画ガイドに戻る」（.back-btn）：
+         うっすらローズの地＋ローズの文字、文字にぴったり細め。
+         かんたんの動画を見る／動画を探す／知る、はじめての方へ、
+         後で見る・お気に入りの一覧、くわしくモードの各ページも
+         全部この形にする（以前は大きく色なしで、画面ごとに違っていた） */
       .step-back-btn {
-        font: inherit; font-weight: 900; font-size: 1.05rem; cursor: pointer;
-        background: var(--surface); color: var(--ink); border: none;
-        border-radius: 999px; padding: 10px 24px; min-height: 56px; flex: none;
-        box-shadow: var(--shadow);
+        font: inherit; font-weight: 900; font-size: 1rem; cursor: pointer;
+        background: var(--rose-soft); color: var(--rose-ink); border: none;
+        border-radius: 999px; padding: 6px 18px; min-height: 44px; flex: none;
+        box-shadow: none;
       }
-      @media (hover: hover) { .step-back-btn:hover { background: var(--rose-soft); } }
+      @media (hover: hover) { .step-back-btn:hover { background: var(--rose); color: #fff; } }
+      @media (prefers-color-scheme: dark) and (hover: hover) { .step-back-btn:hover { color: #2a1d22; } }
       .step-now { font-weight: 900; font-size: 1.18rem; }
       /* 一覧画面の見出しは、「もどる」の横の .step-now だけにする
          （2026-12-17 本人指摘）。一覧側の見出し #listHead も同じ名前を
@@ -439,8 +444,9 @@
          くわしいモードでは今までどおり #listHead を出す */
       html.mode-simple.simple-step-on #listHead { display: none; }
       /* かんたんモード：分岐パネル内の「もどる」と、主役ボタンの強調 */
-      .panel-back-btn { font: inherit; font-weight: 900; font-size: 1.05rem; cursor: pointer; justify-self: start; background: var(--surface); color: var(--ink); border: none; border-radius: 999px; padding: 10px 24px; min-height: 56px; box-shadow: var(--shadow); }
-      @media (hover: hover) { .panel-back-btn:hover { background: var(--rose-soft); } }
+      .panel-back-btn { font: inherit; font-weight: 900; font-size: 1rem; cursor: pointer; justify-self: start; background: var(--rose-soft); color: var(--rose-ink); border: none; border-radius: 999px; padding: 6px 18px; min-height: 44px; box-shadow: none; }
+      @media (hover: hover) { .panel-back-btn:hover { background: var(--rose); color: #fff; } }
+      @media (prefers-color-scheme: dark) and (hover: hover) { .panel-back-btn:hover { color: #2a1d22; } }
       /* 大きなメニューボタンは、開いただけではどれも色なしの普通の
          状態にする（2026-12-17 本人指摘）。以前は「見てない動画を
          探す」だけ全体がピンクで、他のボタンと見え方が違っていた */
@@ -464,6 +470,20 @@
       .mk-sky { background: var(--sky-soft); }
       .mk-night { background: var(--night-soft); }
       .mk-amber { background: var(--amber-soft); }
+      /* ストア動画・ストアショートまとめの絵タイルは、平坦な黄土色の
+         地（--amber-soft）にせず、お気に入りと同じ金属の金で塗って
+         白い帯を流し、やわらかく光らせる（2026-12-18 本人指摘）。
+         かんたん・くわしく両方のストアの入口で共通に使う。
+         知る・困った時の黄土色タイルは今まで通り変えない */
+      .mk-store {
+        background: linear-gradient(115deg, #d9a400 0%, #f7dc7a 30%, #ffffff 48%, #f5cf4d 64%, #d9a400 100%);
+        background-size: 220% 100%;
+        box-shadow: 0 0 16px rgba(255, 196, 40, .65), inset 0 0 0 2px rgba(255, 247, 204, .8);
+        animation: favGoldSheen 3.2s ease-in-out infinite alternate;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .mk-store { animation: none; }
+      }
       .mk-green { background: var(--green-soft); }
       .mk-wisteria { background: var(--wisteria-soft); }
       .mk-teal { background: var(--teal-soft); }
@@ -582,16 +602,16 @@
       /* くわしいモードの各ページの「もどる」（メモ47）。
          メニューが画面にくっつかなくなった分、ページの中にも戻り口を置く。
          色・大きさは他の画面の「もどる」（.panel-back-btn / .step-back-btn /
-         .back-btn）と完全に同じにする（2026-12-17 本人指摘）。以前はこの
-         画面だけ薄いピンクで小さく、目立ち方が画面で違っていた */
+         .back-btn）と完全に同じにする（2026-12-18 本人指摘で全画面統一） */
       .dpage-back-btn {
-        font: inherit; font-weight: 900; font-size: 1.05rem; cursor: pointer;
-        background: var(--surface); color: var(--ink);
+        font: inherit; font-weight: 900; font-size: 1rem; cursor: pointer;
+        background: var(--rose-soft); color: var(--rose-ink);
         border: none; border-radius: 999px;
-        padding: 10px 24px; min-height: 56px; margin: 0 0 14px;
-        box-shadow: var(--shadow);
+        padding: 6px 18px; min-height: 44px; margin: 0 0 14px;
+        box-shadow: none;
       }
-      @media (hover: hover) { .dpage-back-btn:hover { background: var(--rose-soft); } }
+      @media (hover: hover) { .dpage-back-btn:hover { background: var(--rose); color: #fff; } }
+      @media (prefers-color-scheme: dark) and (hover: hover) { .dpage-back-btn:hover { color: #2a1d22; } }
       .dpage-back-btn.bottom { margin: 22px 0 0; }
       html.mode-simple .dpage-back-btn { display: none; }
       html.mode-detailed .dpage { display: none; }
@@ -638,7 +658,8 @@
       @media (prefers-color-scheme: dark) { .open-btn { color: #2a1d22; } }
       /* 「← 動画ガイドに戻る」は文字にぴったりで細めにし、うっすら
          色を付けて目立たせる（2026-12-18 本人指摘：縦幅がありすぎた）。
-         他の画面の「もどる」とは分けて、このボタンだけ細くする */
+         この形が全画面の「もどる」の基準で、.panel-back-btn /
+         .step-back-btn / .dpage-back-btn も同じ大きさ・色に揃えてある */
       .back-btn { width: fit-content; max-width: 100%; background: var(--rose-soft); color: var(--rose-ink); font-size: 1rem; padding: 6px 18px; min-height: 44px; box-shadow: none; margin-bottom: 16px; }
       @media (hover: hover) { .back-btn:hover { background: var(--rose); color: #fff; } }
       @media (prefers-color-scheme: dark) and (hover: hover) { .back-btn:hover { color: #2a1d22; } }
@@ -838,7 +859,10 @@
          max-width で止める。再生マークも白い丸＋赤い三角で
          YouTubeらしくする。メモ93で一度タイル型にしたが、本人が
          古い表示を見ていたための訂正で、小さい小判型の今の形で
-         十分とのことなので、この形のまま残す */
+         十分とのことなので、この形のまま残す。文は、かんたんモードでは
+         「写真をタップすると、YouTubeで再生します」、くわしくモードでは
+         「YouTubeで再生します」（2026-12-18 本人指摘：何を押すか書かないと
+         案内の意味がない。出し分けは .simple-only / .detailed-only） */
       .play-hint {
         display: flex; align-items: center; gap: 10px;
         width: fit-content; max-width: 100%;
@@ -847,7 +871,7 @@
         font-size: 1rem; font-weight: 900; line-height: 1.55;
         box-shadow: 0 3px 12px rgba(160, 20, 10, .25);
       }
-      .play-hint > span:last-child { min-width: 0; overflow-wrap: break-word; }
+      .play-hint > span:not(.ph-icon) { min-width: 0; overflow-wrap: break-word; }
       .play-hint .ph-icon {
         flex: none; width: 26px; height: 26px; border-radius: 50%;
         background: #fff;
@@ -1678,8 +1702,8 @@
         /* 大画面でも小判型にならないよう、細長い楕円の比率を保つ */
         .watch-btn, .fav-btn, .later-btn { min-height: 52px; }
         .more-btn, .open-btn, .collapse-btn, .reset-btn { min-height: 60px; }
-        /* 「もどる」は大画面でも全画面で同じ高さにする（2026-12-17 本人指摘） */
-        .panel-back-btn, .step-back-btn, .dpage-back-btn { min-height: 60px; }
+        /* 「もどる」は大画面でも全画面で同じ高さにする（2026-12-18 本人指摘） */
+        .panel-back-btn, .step-back-btn, .dpage-back-btn, .back-btn { min-height: 60px; }
         .big-nav-btn, .big-mood-btn { min-height: 84px; }
         .simple-tab { min-height: 76px; }
         .subscribe-btn { min-height: 68px; }
@@ -1697,7 +1721,7 @@
         .chip, .mode-btn, .lang-btn { min-height: 58px; }
         .watch-btn, .fav-btn, .later-btn { min-height: 58px; }
         .more-btn, .open-btn, .collapse-btn, .reset-btn { min-height: 68px; }
-        .panel-back-btn, .step-back-btn, .dpage-back-btn { min-height: 68px; }
+        .panel-back-btn, .step-back-btn, .dpage-back-btn, .back-btn { min-height: 68px; }
         .big-nav-btn, .big-mood-btn { min-height: 96px; }
         .simple-tab { min-height: 88px; }
         .subscribe-btn { min-height: 76px; }
@@ -1761,6 +1785,34 @@
          背景色付きタイル（.nav-mark）を付ける。朝まとめ＝☀️🎁、
          夜まとめ＝🌙🎁のように、まとめの絵に朝・夜の絵を添える */
       html.mode-simple .playlist-btn { font-size: 1.18rem; min-height: 72px; }
+      /* 一覧の先頭に出る連続再生ボタンだけは、全ページ共通で小さくする
+         （2026-12-18 本人指摘）。まとめ一覧の先頭に大きなボタンが3つ
+         並ぶと場所を取り、1本だけ見たい人が間違えて触ってしまうため。
+         上に見出しを置いて、連続で見たい人のためのボタンだと分かる形にする。
+         「いっぱい見たい」や投稿時間のページの大きなボタンは、そのページの
+         主役なので今まで通り大きく残す */
+      #playlistBox { gap: 8px; }
+      #playlistBox .playlist-lead {
+        font-weight: 900; font-size: 1rem; color: var(--ink-soft);
+        margin: 2px 0 0; overflow-wrap: break-word;
+      }
+      #playlistBox .playlist-btn {
+        min-height: 48px; padding: 8px 12px; gap: 10px;
+        font-size: .98rem; border-radius: 12px;
+      }
+      html.mode-simple #playlistBox .playlist-btn { min-height: 52px; font-size: 1.02rem; }
+      #playlistBox .playlist-btn .pl-play { width: 28px; height: 28px; }
+      #playlistBox .playlist-btn .pl-play::after {
+        margin-left: 3px;
+        border-left-width: 10px; border-top-width: 7px; border-bottom-width: 7px;
+      }
+      #playlistBox .nav-mark { width: 46px; height: 36px; font-size: 20px; border-radius: 10px; }
+      #playlistBox .nav-mark.duo { font-size: 15px; }
+      @media (min-width: 1200px) {
+        #playlistBox .playlist-btn { min-height: 56px; font-size: 1.05rem; }
+        #playlistBox .nav-mark { width: 56px; height: 44px; font-size: 24px; }
+        #playlistBox .nav-mark.duo { font-size: 18px; }
+      }
       /* 投稿時間ページの続けて再生ボタン（メモ72） */
       .sched-play-head { font-weight: 900; font-size: 1.05rem; margin: 20px 0 4px; }
       .sched-play-note { margin: 0 0 10px; font-size: .92rem; font-weight: 700; color: var(--ink-soft); }
@@ -2059,11 +2111,13 @@
           <h3 class="subhead" id="simpleWatchHead">どれを見ますか？</h3>
           <button type="button" class="big-nav-btn mark-btn" data-simple-nav="new" id="simpleNavNew"><span class="nav-mark new-mark" aria-hidden="true">NEW</span><span class="nav-label">新しい動画 →</span></button>
           <button type="button" class="big-nav-btn mark-btn" data-simple-mood="iyashi" id="simpleMoodIyashi"><span class="nav-mark mk-duo duo" aria-hidden="true">☀️🌙</span><span class="nav-label">朝と夜の動画（おはよう・おやすみ）</span></button>
-          <button type="button" class="big-nav-btn mark-btn" data-simple-nav="store" id="simpleNavStore"><span class="nav-mark mk-amber" aria-hidden="true">⭐</span><span class="nav-label">ストア動画 →</span></button>
+          <button type="button" class="big-nav-btn mark-btn" data-simple-nav="store" id="simpleNavStore"><span class="nav-mark mk-store" aria-hidden="true">⭐</span><span class="nav-label">ストア動画 →</span></button>
           <button type="button" class="big-nav-btn mark-btn" data-simple-nav="garden" id="simpleNavGarden"><span class="nav-mark mk-green" aria-hidden="true">🌿</span><span class="nav-label">お庭動画 →</span></button>
           <button type="button" class="big-nav-btn mark-btn" data-simple-nav="matome" id="simpleNavMatome"><span class="nav-mark mk-rose" aria-hidden="true">🎁</span><span class="nav-label">まとめ動画 →</span></button>
           <button type="button" class="big-nav-btn mark-btn" data-simple-nav="animation" id="simpleNavAnim"><span class="nav-mark mk-anim" aria-hidden="true">🌈</span><span class="nav-label">アニメーション →</span></button>
-          <button type="button" class="big-nav-btn mark-btn" data-simple-nav="shorts" id="simpleNavShort"><span class="nav-mark mk-short" aria-hidden="true">⚡</span><span class="nav-label">ショート →</span></button>
+          <!-- ショートの入口はここに置かない（2026-12-18 本人指摘）。
+               1本10秒ほどでYouTubeへ飛んで戻るのが大変なため、
+               ショートは「いっぱい見たい」の3種の再生リストから続けて見る形にする -->
           <button type="button" class="big-nav-btn mark-btn know-btn" data-open-view="playlists" id="simpleGoPlaylists"><span class="nav-mark mk-teal" aria-hidden="true">🔁</span><span class="nav-label">いっぱい見たい →<span class="know-sub" id="simplePlaylistsSub">種類を選ぶと、全部続けて見られます</span></span></button>
         </div>
         <div class="simple-nav simple-only panel-off" id="simplePanelCheck" role="group" aria-label="動画を探す">
@@ -2125,7 +2179,7 @@
         </div>
 
         <p class="shown-count" id="shownCount"></p>
-        <p class="play-hint" id="playHint"><span class="ph-icon" aria-hidden="true"></span><span>YouTubeで再生します</span></p>
+        <p class="play-hint" id="playHint"><span class="ph-icon" aria-hidden="true"></span><span class="simple-only">写真をタップすると、YouTubeで再生します</span><span class="detailed-only">YouTubeで再生します</span></p>
         <div class="playlist-box" id="playlistBox" hidden></div>
         <!-- 絞り込みは結果のすぐ上に置く（2026-12-18 本人指摘）。
              お気に入り・後で見るへの入口は上のメニュー／ポケットに
@@ -2332,7 +2386,7 @@
               <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLIT1JUj10cxJnqoEZrfVlfrhgmaDB9K9d" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-mark nav-mark mk-duo-asa duo" aria-hidden="true">☀️🎁</span><span class="pl-text"><span id="schedPlayAsaMatome">おはようまとめの再生リストに行く</span></span></a>
               <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLIT1JUj10cxKlkZ22TCWRh7DPf5dJvx1i" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-mark nav-mark mk-duo-yoru duo" aria-hidden="true">🌙🎁</span><span class="pl-text"><span id="schedPlayYoruMatome">おやすみまとめの再生リストに行く</span></span></a>
               <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLIT1JUj10cxL17zaMZCHwsNrJefgfrHoH" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-mark nav-mark mk-rose" aria-hidden="true">🎁</span><span class="pl-text"><span id="schedPlayWeekMatome">1週間まとめの再生リストに行く</span></span></a>
-              <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLIT1JUj10cxIdS5U57QbNFDpV6IMggM-X" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-mark nav-mark mk-amber" aria-hidden="true">⭐</span><span class="pl-text"><span id="schedPlayStore">ストア動画の再生リストに行く</span></span></a>
+              <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLIT1JUj10cxIdS5U57QbNFDpV6IMggM-X" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-mark nav-mark mk-store" aria-hidden="true">⭐</span><span class="pl-text"><span id="schedPlayStore">ストア動画の再生リストに行く</span></span></a>
               <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLaEJ52HT9l_M" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-mark nav-mark mk-green" aria-hidden="true">🌿</span><span class="pl-text"><span id="schedPlayGarden">お庭動画の再生リストに行く</span></span></a>
               <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLIT1JUj10cxLJ7vqVRJ9UPeLyZjrtRExH" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-mark nav-mark mk-anim" aria-hidden="true">🌈</span><span class="pl-text"><span id="schedPlayAnim">アニメーションの再生リストに行く</span></span></a>
             </div>
@@ -2362,7 +2416,7 @@
           <div class="sec-head"><h2 id="recentHead">さっき見ていた動画</h2></div>
           <p class="sec-lead no-num" id="recentLead">このガイドから開いた動画が、新しい順に残ります。タイトルを覚えていなくても、写真で見て選べます。止まってしまった動画も、ここから開き直せます。</p>
           <!-- 動画一覧のページ全部に、同じ赤い小判型の再生案内を出す（メモ95） -->
-          <p class="play-hint" id="recentPlayHint"><span class="ph-icon" aria-hidden="true"></span><span>YouTubeで再生します</span></p>
+          <p class="play-hint" id="recentPlayHint"><span class="ph-icon" aria-hidden="true"></span><span class="simple-only">写真をタップすると、YouTubeで再生します</span><span class="detailed-only">YouTubeで再生します</span></p>
           <div id="recentTop"></div>
           <ul class="vlist" id="recentList"></ul>
           <p class="empty-msg" id="recentEmpty" hidden>まだ動画を開いていません。動画を見ると、ここに残ります。</p>
@@ -2547,11 +2601,11 @@
             <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLIT1JUj10cxJnqoEZrfVlfrhgmaDB9K9d" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-mark nav-mark mk-duo-asa duo" aria-hidden="true">☀️🎁</span><span class="pl-text"><span id="plAsaMatome">おはようまとめ</span></span></a>
             <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLIT1JUj10cxKlkZ22TCWRh7DPf5dJvx1i" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-mark nav-mark mk-duo-yoru duo" aria-hidden="true">🌙🎁</span><span class="pl-text"><span id="plYoruMatome">おやすみまとめ</span></span></a>
             <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLIT1JUj10cxL17zaMZCHwsNrJefgfrHoH" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-mark nav-mark mk-rose" aria-hidden="true">🎁</span><span class="pl-text"><span id="plWeekMatome">1週間まとめ</span></span></a>
-            <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLIT1JUj10cxIdS5U57QbNFDpV6IMggM-X" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-mark nav-mark mk-amber" aria-hidden="true">⭐</span><span class="pl-text"><span id="plStore">ストア動画</span></span></a>
+            <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLIT1JUj10cxIdS5U57QbNFDpV6IMggM-X" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-mark nav-mark mk-store" aria-hidden="true">⭐</span><span class="pl-text"><span id="plStore">ストア動画</span></span></a>
             <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLaEJ52HT9l_M" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-mark nav-mark mk-green" aria-hidden="true">🌿</span><span class="pl-text"><span id="plGarden">お庭動画</span></span></a>
             <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLIT1JUj10cxLJ7vqVRJ9UPeLyZjrtRExH" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-mark nav-mark mk-anim" aria-hidden="true">🌈</span><span class="pl-text"><span id="plAnim">アニメーション</span></span></a>
             <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLegN7mPX1dyo" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-mark nav-mark mk-short" aria-hidden="true">🍒</span><span class="pl-text"><span id="plShortsAll">ころともちのショート</span></span></a>
-            <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLGj5Vb9LPy8I" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-mark nav-mark mk-amber" aria-hidden="true">💫</span><span class="pl-text"><span id="plStoreShorts">ストアショートまとめ</span></span></a>
+            <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLGj5Vb9LPy8I" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-mark nav-mark mk-store" aria-hidden="true">💫</span><span class="pl-text"><span id="plStoreShorts">ストアショートまとめ</span></span></a>
             <a class="playlist-btn" href="https://www.youtube.com/playlist?list=PLIT1JUj10cxIr9iBmIj6siIaaadVQpnDT" target="_blank" rel="noopener"><span class="pl-play" aria-hidden="true"></span><span class="pl-mark nav-mark mk-anim" aria-hidden="true">🌙</span><span class="pl-text"><span id="plDreamShorts">ころともちの夢【ショート版】</span></span></a>
           </div>
         </section>
@@ -2612,11 +2666,11 @@
         asaMatome:  { mark: "☀️🎁", tile: "mk-duo-asa duo", id: "PLIT1JUj10cxJnqoEZrfVlfrhgmaDB9K9d", ja: "おはようまとめ", en: "Good-morning compilations" },
         yoruMatome: { mark: "🌙🎁", tile: "mk-duo-yoru duo", id: "PLIT1JUj10cxKlkZ22TCWRh7DPf5dJvx1i", ja: "おやすみまとめ", en: "Good-night compilations" },
         weekMatome: { mark: "🎁", tile: "mk-rose", id: "PLIT1JUj10cxL17zaMZCHwsNrJefgfrHoH", ja: "1週間まとめ", en: "Weekly compilations" },
-        store:    { mark: "⭐", tile: "mk-amber", id: "PLIT1JUj10cxIdS5U57QbNFDpV6IMggM-X", ja: "ストア動画", en: "Store videos" },
+        store:    { mark: "⭐", tile: "mk-store", id: "PLIT1JUj10cxIdS5U57QbNFDpV6IMggM-X", ja: "ストア動画", en: "Store videos" },
         garden:   { mark: "🌿", tile: "mk-green", id: "PLaEJ52HT9l_M", ja: "お庭動画", en: "Garden videos" },
         animation:{ mark: "🌈", tile: "mk-anim", id: "PLIT1JUj10cxLJ7vqVRJ9UPeLyZjrtRExH", ja: "アニメーション", en: "Animations" },
         shortsAll:  { mark: "🍒", tile: "mk-short", id: "PLegN7mPX1dyo", ja: "ころともちのショート", en: "Koro & Mochi Shorts" },
-        storeShorts:{ mark: "💫", tile: "mk-amber", id: "PLGj5Vb9LPy8I", ja: "ストアショートまとめ", en: "Store Shorts collection" },
+        storeShorts:{ mark: "💫", tile: "mk-store", id: "PLGj5Vb9LPy8I", ja: "ストアショートまとめ", en: "Store Shorts collection" },
         /* 夢ショートの再生リストは最新作まで入っていないため（2026-12-18確認、
            先頭はショートVol.73）、一番新しい夢ショートから始めると再生リストの
            外の動画になって続けて再生されない。先頭動画を固定する */
@@ -2685,6 +2739,14 @@
         var keys = playlistKeysForList();
         box.innerHTML = "";
         box.hidden = keys.length === 0;
+        if (keys.length) {
+          var lead = document.createElement("p");
+          lead.className = "playlist-lead";
+          lead.textContent = state.lang === "en"
+            ? "🔁 To watch one after another, tap here"
+            : "🔁 連続で見たい方はこちら";
+          box.appendChild(lead);
+        }
         keys.forEach(function (k) {
           var p = PLAYLISTS[k];
           var a = document.createElement("a");
@@ -4073,7 +4135,7 @@
         { id: "h-sched", ja: "いつ、何が投稿される？", en: "When is each video posted?" },
         { id: "schedLead", ja: "毎日の動画と、週3回のまとめ動画のスケジュールです。", en: "The schedule for the daily videos and the three weekly compilations." },
         { id: "schedHint", ja: "色のついたボタンを押すと、その種類の動画に移動します。", en: "Tap a colored button to jump to that kind of video." },
-        { id: "playHint", html: true, ja: "<span class=\"ph-icon\" aria-hidden=\"true\"></span><span>YouTubeで再生します</span>", en: "<span class=\"ph-icon\" aria-hidden=\"true\"></span><span>Plays on YouTube</span>" },
+        { id: "playHint", html: true, ja: "<span class=\"ph-icon\" aria-hidden=\"true\"></span><span class=\"simple-only\">写真をタップすると、YouTubeで再生します</span><span class=\"detailed-only\">YouTubeで再生します</span>", en: "<span class=\"ph-icon\" aria-hidden=\"true\"></span><span class=\"simple-only\">Tap a photo to play it on YouTube</span><span class=\"detailed-only\">Plays on YouTube</span>" },
         { id: "irregular1", html: true, ja: "ストア動画は土曜の夜が目標です。<br />お庭は、お庭からのおはよう・おやすみです。", en: "Store videos aim for Saturday nights.<br />Garden videos are the good-morning and good-night greetings from the garden." },
         { id: "irregular2", ja: "とぅーたんのお話・ショート・アニメーションは不定期です。", en: "Tootaan's Tales, Shorts and animations are posted irregularly." },
         { id: "pillShort", ja: "ショート", en: "Shorts" },
@@ -4121,10 +4183,9 @@
         { id: "simpleNavCheck", html: true, ja: "<span class=\"nav-mark mk-rose\" aria-hidden=\"true\">👀</span><span class=\"nav-label\">見てない動画を探す →</span>", en: "<span class=\"nav-mark mk-rose\" aria-hidden=\"true\">👀</span><span class=\"nav-label\">Find unwatched videos →</span>" },
         { id: "simpleNavAll", html: true, ja: "<span class=\"nav-mark mk-wisteria\" aria-hidden=\"true\">📚</span><span class=\"nav-label\">全部の動画から探す →</span>", en: "<span class=\"nav-mark mk-wisteria\" aria-hidden=\"true\">📚</span><span class=\"nav-label\">Find from all videos →</span>" },
         { id: "simpleNavMatome", html: true, ja: "<span class=\"nav-mark mk-rose\" aria-hidden=\"true\">🎁</span><span class=\"nav-label\">まとめ動画 →</span>", en: "<span class=\"nav-mark mk-rose\" aria-hidden=\"true\">🎁</span><span class=\"nav-label\">Compilations →</span>" },
-        { id: "simpleNavStore", html: true, ja: "<span class=\"nav-mark mk-amber\" aria-hidden=\"true\">⭐</span><span class=\"nav-label\">ストア動画 →</span>", en: "<span class=\"nav-mark mk-amber\" aria-hidden=\"true\">⭐</span><span class=\"nav-label\">Store videos →</span>" },
+        { id: "simpleNavStore", html: true, ja: "<span class=\"nav-mark mk-store\" aria-hidden=\"true\">⭐</span><span class=\"nav-label\">ストア動画 →</span>", en: "<span class=\"nav-mark mk-store\" aria-hidden=\"true\">⭐</span><span class=\"nav-label\">Store videos →</span>" },
         { id: "simpleNavGarden", html: true, ja: "<span class=\"nav-mark mk-green\" aria-hidden=\"true\">🌿</span><span class=\"nav-label\">お庭動画 →</span>", en: "<span class=\"nav-mark mk-green\" aria-hidden=\"true\">🌿</span><span class=\"nav-label\">Garden videos →</span>" },
         { id: "simpleNavAnim", html: true, ja: "<span class=\"nav-mark mk-anim\" aria-hidden=\"true\">🌈</span><span class=\"nav-label\">アニメーション →</span>", en: "<span class=\"nav-mark mk-anim\" aria-hidden=\"true\">🌈</span><span class=\"nav-label\">Animations →</span>" },
-        { id: "simpleNavShort", html: true, ja: "<span class=\"nav-mark mk-short\" aria-hidden=\"true\">⚡</span><span class=\"nav-label\">ショート →</span>", en: "<span class=\"nav-mark mk-short\" aria-hidden=\"true\">⚡</span><span class=\"nav-label\">Shorts →</span>" },
         { id: "simpleMoodHead", ja: "気分に合わせて選ぶ", en: "Or pick by how you feel" },
         { id: "simpleMoodLead", ja: "「わたしはどれを見ればいいの？」と思ったら、今の気分を押してください。あなたに向いている動画だけを表示します。", en: "Not sure what to watch? Tap how you feel today, and we'll show you the videos that suit you." },
         { id: "simpleMoodIyashi", html: true, ja: "<span class=\"nav-mark mk-duo duo\" aria-hidden=\"true\">☀️🌙</span><span class=\"nav-label\">朝と夜の動画（おはよう・おやすみ）</span>", en: "<span class=\"nav-mark mk-duo duo\" aria-hidden=\"true\">☀️🌙</span><span class=\"nav-label\">Morning &amp; night videos</span>" },
@@ -4169,7 +4230,7 @@
         { id: "motherEmpty", ja: "動画はこれから追加されます。", en: "Videos will be added here soon." },
         { id: "recentHead", ja: "さっき見ていた動画", en: "The video you were just watching" },
         { id: "recentLead", ja: "このガイドから開いた動画が、新しい順に残ります。タイトルを覚えていなくても、写真で見て選べます。止まってしまった動画も、ここから開き直せます。", en: "Videos you opened from this guide stay here, newest first. You can pick by the photo, even if you do not remember the title. A video that got stuck can be reopened from here, too." },
-        { id: "recentPlayHint", html: true, ja: "<span class=\"ph-icon\" aria-hidden=\"true\"></span><span>YouTubeで再生します</span>", en: "<span class=\"ph-icon\" aria-hidden=\"true\"></span><span>Plays on YouTube</span>" },
+        { id: "recentPlayHint", html: true, ja: "<span class=\"ph-icon\" aria-hidden=\"true\"></span><span class=\"simple-only\">写真をタップすると、YouTubeで再生します</span><span class=\"detailed-only\">YouTubeで再生します</span>", en: "<span class=\"ph-icon\" aria-hidden=\"true\"></span><span class=\"simple-only\">Tap a photo to play it on YouTube</span><span class=\"detailed-only\">Plays on YouTube</span>" },
         { id: "recentEmpty", ja: "まだ動画を開いていません。動画を見ると、ここに残ります。", en: "You have not opened any videos yet. Once you watch one, it will stay here." },
         { id: "helpHead", ja: "お手伝いしてくださる方へ", en: "For the person helping" },
         { id: "helpIntro", ja: "このページを見せている方が、YouTubeで「ふたごLOVOTころともち」の動画を見られるように、設定をお願いしています。本人の代わりに、このページが「してほしいこと」をお伝えします。", en: "The person showing you this page would like to watch the “Futago LOVOT Korotomochi” videos on YouTube. This page explains what to set up, on their behalf." },
